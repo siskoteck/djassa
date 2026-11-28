@@ -19,6 +19,7 @@ export default function PublierAnnonceDjassaPage() {
   const [commune, setCommune] = useState("Treichville");
   const [quartier, setQuartier] = useState("");
   const [telephone, setTelephone] = useState("");
+  const [piegeBot, setPiegeBot] = useState("");
   const [description, setDescription] = useState("");
 
   const [fichiersPhotos, setFichiersPhotos] = useState<File[]>([]);
@@ -118,6 +119,22 @@ export default function PublierAnnonceDjassaPage() {
 
     if (!titre.trim()) {
       setErreur("Veuillez saisir le titre de votre article.");
+      return;
+    }
+
+    if (piegeBot.trim() !== "") {
+      return;
+    }
+
+    const uneHeureAvant = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const { count: nbRecentes } = await supabase
+      .from("annonces")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .gte("created_at", uneHeureAvant);
+
+    if ((nbRecentes ?? 0) >= 5) {
+      setErreur("Limite anti-spam : vous pouvez publier au maximum 5 annonces par heure. Réessayez plus tard.");
       return;
     }
 
@@ -428,7 +445,17 @@ export default function PublierAnnonceDjassaPage() {
             />
           </div>
 
-          {erreur && (
+          <div className="hidden" aria-hidden="true">
+          <input
+            type="text"
+            name="site_web_verif"
+            tabIndex={-1}
+            autoComplete="off"
+            value={piegeBot}
+            onChange={(e) => setPiegeBot(e.target.value)}
+          />
+        </div>
+        {erreur && (
             <div className="bg-red-50 border border-red-200 text-red-700 text-sm font-medium px-4 py-3 rounded-xl">
               {erreur}
             </div>
