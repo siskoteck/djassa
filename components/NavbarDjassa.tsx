@@ -16,13 +16,13 @@ function NavbarDjassaContenu() {
     supabase.auth.getSession().then(({ data }) => {
       const user = data.session?.user;
       setConnecte(Boolean(user));
-      setEstAdmin(user?.email?.toLowerCase() === ADMIN_EMAIL);
+      setEstAdmin(user?.email?.toLowerCase() === "admin");
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       const user = session?.user;
       setConnecte(Boolean(user));
-      setEstAdmin(user?.email?.toLowerCase() === ADMIN_EMAIL);
+      setEstAdmin(user?.email?.toLowerCase() === "admin");
     });
 
     function majFavoris() {
