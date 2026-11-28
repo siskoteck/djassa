@@ -84,12 +84,14 @@ export default function HomeDjassaPage() {
   return (
     <div className="bg-gray-50/60">
       {/* Hero Abidjan */}
-      <section className="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-600 text-white pt-10 pb-12 px-4 relative overflow-hidden">
+      <section className={`bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-600 text-white px-4 relative overflow-hidden transition-all ${aUnFiltreActif ? "pt-3 pb-4" : "pt-6 pb-7"}`}>
         <div className="animate-djassa-fade-up max-w-5xl mx-auto text-center relative z-10">
           <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-xs border border-white/20 text-xs font-extrabold px-3.5 py-1 rounded-full mb-3">
             🇨🇮 LE GRAND MARCHÉ EN LIGNE D&apos;ABIDJAN
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          {!aUnFiltreActif && (
+          <>
+          <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
             Achetez et vendez près de chez vous sur{" "}
             <span className="text-amber-300">DJASSA</span>
           </h1>
@@ -97,6 +99,10 @@ export default function HomeDjassaPage() {
             Téléphones, voitures, meubles, vêtements ou logements à Treichville,
             Cocody, Yopougon, Marcory et partout à Abidjan.
           </p>
+
+          </p>
+          </>
+          )}
 
           <SearchBarDjassa
             recherche={recherche}
@@ -110,17 +116,18 @@ export default function HomeDjassaPage() {
             }}
           />
 
-          {/* Indicateurs de confiance rapides */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-emerald-100 font-semibold">
+          {!aUnFiltreActif && (
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-emerald-100 font-semibold">
             <span>✅ Publication 100 % gratuite</span>
             <span>💬 Discussion WhatsApp directe</span>
             <span>📍 Remise en main propre à Abidjan</span>
           </div>
+          )}
         </div>
       </section>
 
       {/* Accès rapide par communes d'Abidjan */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
         <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
           <span className="text-xs font-extrabold text-gray-500 shrink-0">
             📍 Communes :
@@ -146,7 +153,7 @@ export default function HomeDjassaPage() {
       </section>
 
       {/* Catégories */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
         <CategoriesGrid
           categories={categories}
           categorieId={categorieId}
@@ -154,9 +161,9 @@ export default function HomeDjassaPage() {
         />
       </section>
 
-      {/* Section Annonces à la une (si présentes) */}
-      {!loading && annoncesAlaUne.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+      {/* Section Annonces à la une (uniquement quand aucun filtre actif pour ne pas masquer les résultats) */}
+      {!aUnFiltreActif && !loading && annoncesAlaUne.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg sm:text-xl font-black text-gray-900 flex items-center gap-2">
               <span className="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-lg text-sm">
@@ -175,7 +182,7 @@ export default function HomeDjassaPage() {
       )}
 
       {/* Bonnes affaires récentes */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pb-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5 pb-12">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-gray-900">
