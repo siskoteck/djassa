@@ -22,7 +22,17 @@ function formaterDateRelative(dateIso: string): string {
 }
 
 export function AnnonceCard({ annonce }: { annonce: Annonce }) {
-  const photos = Array.isArray(annonce.photos) ? annonce.photos : [];
+  let photos: string[] = [];
+  if (Array.isArray(annonce.photos)) {
+    photos = annonce.photos.filter((u): u is string => typeof u === "string" && u.trim().length > 0);
+  } else if (typeof annonce.photos === "string" && annonce.photos.trim()) {
+    try {
+      const parsed = JSON.parse(annonce.photos);
+      photos = Array.isArray(parsed) ? parsed : [annonce.photos.trim()];
+    } catch {
+      photos = [annonce.photos.trim()];
+    }
+  }
   const photoPrincipale = photos[0] || null;
   const [animeCoeur, setAnimeCoeur] = useState(false);
   const [estFavori, setEstFavori] = useState<boolean>(() =>
@@ -63,6 +73,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
               src={photoPrincipale}
               alt={annonce.titre}
               fill
+              unoptimized
               className="object-cover group-hover:scale-105 transition duration-300"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             />
