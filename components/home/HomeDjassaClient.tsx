@@ -98,6 +98,8 @@ export function HomeDjassaClient({
 
           {!aUnFiltreActif && (
             <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-emerald-100 font-semibold">
+              <span>{annoncesInitiales.length} bonnes affaires actives à Abidjan</span>
+              <span>•</span>
               <span>Publication 100 % gratuite</span>
               <span>•</span>
               <span>Discussion WhatsApp directe</span>
