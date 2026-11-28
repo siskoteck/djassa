@@ -6,6 +6,7 @@ import { COMMUNES_ABIDJAN, ETATS_ARTICLE } from "@/lib/constantes";
 import { AnnonceCard } from "@/components/annonces/AnnonceCard";
 import { AnnonceSkeleton } from "@/components/annonces/AnnonceSkeleton";
 import { EmptyAnnonces } from "@/components/annonces/EmptyAnnonces";
+import { AlertesRecherche } from "@/components/annonces/AlertesRecherche";
 import type { Annonce, Categorie } from "@/lib/types";
 
 export default function CatalogueAnnoncesPage() {
@@ -197,6 +198,20 @@ export default function CatalogueAnnoncesPage() {
           >
             Réinitialiser tous les filtres
           </button>
+        <AlertesRecherche
+          annonces={annonces}
+          categories={categories}
+          recherche={recherche}
+          commune={commune}
+          categorieId={categorieId}
+          prixMax={prixMax}
+          onAppliquerAlerte={({ recherche: r, commune: c, categorieId: cat, prixMax: max }) => {
+            setRecherche(r);
+            setCommune(c);
+            setCategorieId(cat);
+            setPrixMax(max);
+          }}
+        />
         </div>
       </div>
 
