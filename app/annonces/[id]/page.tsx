@@ -427,6 +427,18 @@ function ContenuDetailAnnonce() {
                 </a>
               </div>
             )}
+            {!annonce.telephone && (
+              <div className="mt-6">
+                <a
+                  href="https://wa.me"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-2xl text-sm flex items-center justify-center gap-2 transition shadow-sm"
+                >
+                  <span>💬</span> Contacter le support DJASSA
+                </a>
+              </div>
+            )}
           </div>
 
           <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm">
