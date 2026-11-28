@@ -152,14 +152,16 @@ export default function HomeDjassaPage() {
         </div>
       </section>
 
-      {/* Catégories */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
-        <CategoriesGrid
-          categories={categories}
-          categorieId={categorieId}
-          setCategorieId={setCategorieId}
-        />
-      </section>
+      {/* Catégories (masquées pendant une recherche pour afficher les résultats immédiatement) */}
+      {!aUnFiltreActif && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
+          <CategoriesGrid
+            categories={categories}
+            categorieId={categorieId}
+            setCategorieId={setCategorieId}
+          />
+        </section>
+      )}
 
       {/* Section Annonces à la une (uniquement quand aucun filtre actif pour ne pas masquer les résultats) */}
       {!aUnFiltreActif && !loading && annoncesAlaUne.length > 0 && (
