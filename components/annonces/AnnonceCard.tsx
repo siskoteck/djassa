@@ -22,17 +22,7 @@ function formaterDateRelative(dateIso: string): string {
 }
 
 export function AnnonceCard({ annonce }: { annonce: Annonce }) {
-  let photos: string[] = [];
-  if (Array.isArray(annonce.photos)) {
-    photos = annonce.photos.filter((u): u is string => typeof u === "string" && u.trim().length > 0);
-  } else if (typeof annonce.photos === "string" && annonce.photos.trim()) {
-    try {
-      const parsed = JSON.parse(annonce.photos);
-      photos = Array.isArray(parsed) ? parsed : [annonce.photos.trim()];
-    } catch {
-      photos = [annonce.photos.trim()];
-    }
-  }
+  const rawPhotos: unknown = annonce.photos; const photos: string[] = Array.isArray(rawPhotos) ? rawPhotos.filter((u): u is string => typeof u === "string" && u.trim().length > 0) : typeof rawPhotos === "string" && rawPhotos.trim() ? [rawPhotos.trim()] : [];
   const photoPrincipale = photos[0] || null;
   const [animeCoeur, setAnimeCoeur] = useState(false);
   const [estFavori, setEstFavori] = useState<boolean>(() =>
