@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#064e3b"/>
+        <stop offset="100%" stop-color="#047857"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="600" fill="url(#g)"/>
+    <rect x="44" y="44" width="220" height="44" rx="22" fill="rgba(255,255,255,0.16)"/>
+    <text x="154" y="72" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#fde68a" text-anchor="middle">DJASSA ABIDJAN</text>
+    <text x="400" y="295" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff" text-anchor="middle">Toyota Corolla 2016 Auto</text>
+    <text x="400" y="355" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#a7f3d0" text-anchor="middle">Plateau - 4 850 000 FCFA</text>
+  </svg>
