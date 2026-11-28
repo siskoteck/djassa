@@ -265,7 +265,7 @@ export default function CatalogueAnnoncesPage() {
           ))}
         </div>
       ) : annoncesFiltrees.length === 0 ? (
-        <EmptyAnnonces onReset={reinitialiserTout} />
+        <EmptyAnnonces />
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
           {annoncesFiltrees.map((annonce) => (
