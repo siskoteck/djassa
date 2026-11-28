@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import type { Annonce } from "@/lib/types";
 import { formaterPrixFCFA } from "@/lib/utils";
 import { basculerFavoriId, obtenirFavorisIds } from "@/lib/favoris";
@@ -59,13 +58,12 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
       <Link href={`/annonces/${annonce.id}`} className="flex-1 flex flex-col">
         <div className="relative h-48 bg-gray-100 overflow-hidden">
           {photoPrincipale ? (
-            <Image
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
               src={photoPrincipale}
               alt={annonce.titre}
-              fill
-              unoptimized
-              className="object-cover group-hover:scale-105 transition duration-300"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              loading="lazy"
+              className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center text-gray-400 text-xs gap-1">
