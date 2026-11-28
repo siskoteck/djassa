@@ -3,6 +3,7 @@
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
+      { protocol: "https", hostname: "://unsplash.com" },
       {
         protocol: "https",
         hostname: "znmastaqdaplodjspmgr.supabase.co",
