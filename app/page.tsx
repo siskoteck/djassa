@@ -100,7 +100,6 @@ export default function HomeDjassaPage() {
             Cocody, Yopougon, Marcory et partout à Abidjan.
           </p>
 
-          </p>
           </>
           )}
 
