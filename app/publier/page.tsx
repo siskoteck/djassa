@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { validerNumeroTelephoneCIDjassa, compresserImageDjassa } from "@/lib/validation";
 import { COMMUNES_ABIDJAN, ETATS_ARTICLE } from "@/lib/constantes";
 import type { Categorie } from "@/lib/types";
 
@@ -120,6 +121,11 @@ export default function PublierAnnonceDjassaPage() {
       return;
     }
 
+    const checkTel = validerNumeroTelephoneCIDjassa(telephone);
+    if (!checkTel.valide) {
+      setErreur(checkTel.message || "Numéro WhatsApp invalide.");
+      return;
+    }
     if (!telephone.trim()) {
       setErreur("Le numéro de téléphone est obligatoire.");
       return;

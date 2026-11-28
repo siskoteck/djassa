@@ -6,10 +6,6 @@ import { Suspense, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { obtenirFavorisIds } from "@/lib/favoris";
 
-const ADMIN_EMAIL = (
-  process.env.NEXT_PUBLIC_ADMIN_EMAIL || "siskoteck@gmail.com"
-).toLowerCase();
-
 function NavbarDjassaContenu() {
   const pathname = usePathname() || "/";
   const [connecte, setConnecte] = useState(false);

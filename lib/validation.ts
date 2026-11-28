@@ -15,3 +15,57 @@ export function validerNumeroTelephoneCIDjassa(tel: string): {
   }
   return { valide: true };
 }
+
+export async function compresserImageDjassa(
+  fichier: File,
+  largeurMax = 1280,
+  qualite = 0.82
+): Promise<File> {
+  if (typeof window === "undefined" || !fichier.type.startsWith("image/")) {
+    return fichier;
+  }
+
+  return new Promise((resolve) => {
+    const img = new Image();
+    const url = URL.createObjectURL(fichier);
+
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let { width, height } = img;
+      if (width > largeurMax) {
+        height = Math.round((height * largeurMax) / width);
+        width = largeurMax;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        resolve(fichier);
+        return;
+      }
+
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(
+        (blob) => {
+          if (!blob || blob.size >= fichier.size) {
+            resolve(fichier);
+            return;
+          }
+          const nomSansExt = fichier.name.replace(/\.[^.]+$/, "");
+          resolve(new File([blob], `${nomSansExt}.webp`, { type: "image/webp" }));
+        },
+        "image/webp",
+        qualite
+      );
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(fichier);
+    };
+
+    img.src = url;
+  });
+}
