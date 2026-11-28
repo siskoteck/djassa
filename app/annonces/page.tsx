@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
+import { SlidersHorizontal, X } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { COMMUNES_ABIDJAN, ETATS_ARTICLE } from "@/lib/constantes";
 import { AnnonceCard } from "@/components/annonces/AnnonceCard";
@@ -13,6 +14,7 @@ export default function CatalogueAnnoncesPage() {
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
   const [categories, setCategories] = useState<Categorie[]>([]);
   const [loading, setLoading] = useState(true);
+  const [filtresOuverts, setFiltresOuverts] = useState(false);
 
   const [recherche, setRecherche] = useState("");
   const [commune, setCommune] = useState("Toutes");
@@ -84,150 +86,188 @@ export default function CatalogueAnnoncesPage() {
         return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
       });
   }, [annonces, recherche, commune, categorieId, etatFiltre, prixMin, prixMax, tri]);
+  const nbFiltresActifs =
+    (commune !== "Toutes" ? 1 : 0) +
+    (categorieId !== "Toutes" ? 1 : 0) +
+    (etatFiltre !== "Tous" ? 1 : 0) +
+    (prixMin ? 1 : 0) +
+    (prixMax ? 1 : 0);
+
+  function reinitialiserTout() {
+    setRecherche("");
+    setCommune("Toutes");
+    setCategorieId("Toutes");
+    setEtatFiltre("Tous");
+    setPrixMin("");
+    setPrixMax("");
+    setTri("recentes");
+  }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-gray-900">
-            Toutes les annonces DJASSA
-          </h1>
-          <p className="text-xs sm:text-sm text-gray-600 mt-1">
-            {annoncesFiltrees.length} bonne(s) affaire(s) disponible(s) à Abidjan
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <label htmlFor="tri-prix" className="text-xs font-bold text-gray-600 shrink-0">
-            Trier par :
-          </label>
-          <select
-            id="tri-prix"
-            value={tri}
-            onChange={(e) =>
-              setTri(e.target.value as "recentes" | "prix_asc" | "prix_desc")
-            }
-            className="border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold bg-white"
-          >
-            <option value="recentes">✨ Plus récentes</option>
-            <option value="prix_asc">💰 Prix croissant</option>
-            <option value="prix_desc">💎 Prix décroissant</option>
-          </select>
-        </div>
-      </div>
-
-      <div className="bg-white rounded-3xl border border-gray-200 p-4 sm:p-5 shadow-sm mb-8 space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <input
-            type="text"
-            value={recherche}
-            onChange={(e) => setRecherche(e.target.value)}
-            placeholder="Mot-clé, quartier..."
-            className="border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm"
-          />
-          <select
-            value={categorieId}
-            onChange={(e) =>
-              setCategorieId(e.target.value === "Toutes" ? "Toutes" : Number(e.target.value))
-            }
-            className="border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm bg-white"
-          >
-            <option value="Toutes">Toutes les catégories</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>
-                {cat.icone ? `${cat.icone} ` : ""}
-                {cat.nom}
-              </option>
-            ))}
-          </select>
-          <select
-            value={commune}
-            onChange={(e) => setCommune(e.target.value)}
-            className="border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm bg-white"
-          >
-            <option value="Toutes">Toutes les communes</option>
-            {COMMUNES_ABIDJAN.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
-          <select
-            value={etatFiltre}
-            onChange={(e) => setEtatFiltre(e.target.value)}
-            className="border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm bg-white"
-          >
-            <option value="Tous">Tous les états</option>
-            {ETATS_ARTICLE.map((item) => (
-              <option key={item} value={item}>{item}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-gray-600">Budget (FCFA) :</span>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+      <div className="bg-white rounded-2xl border border-gray-200 p-3 shadow-xs mb-4 space-y-2.5">
+        <div className="flex flex-col sm:flex-row gap-2">
+          <div className="relative flex-1">
             <input
-              type="number"
-              min={0}
-              value={prixMin}
-              onChange={(e) => setPrixMin(e.target.value)}
-              placeholder="Min"
-              className="w-28 border border-gray-300 rounded-xl px-3 py-1.5 text-xs"
+              type="text"
+              value={recherche}
+              onChange={(e) => setRecherche(e.target.value)}
+              placeholder="Rechercher un article, quartier..."
+              className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-2 text-sm pr-8"
             />
-            <span className="text-gray-400 text-xs">—</span>
-            <input
-              type="number"
-              min={0}
-              value={prixMax}
-              onChange={(e) => setPrixMax(e.target.value)}
-              placeholder="Max"
-              className="w-28 border border-gray-300 rounded-xl px-3 py-1.5 text-xs"
+            {recherche && (
+              <button
+                type="button"
+                aria-label="Effacer la recherche"
+                onClick={() => setRecherche("")}
+                className="absolute right-2.5 top-2.5 text-gray-400 hover:text-gray-700"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex gap-2">
+            <select
+              aria-label="Catégorie"
+              value={categorieId}
+              onChange={(e) =>
+                setCategorieId(e.target.value === "Toutes" ? "Toutes" : Number(e.target.value))
+              }
+              className="flex-1 sm:w-44 border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-2.5 py-2 text-xs sm:text-sm bg-white"
+            >
+              <option value="Toutes">Catégories</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.nom}
+                </option>
+              ))}
+            </select>
+
+            <select
+              aria-label="Commune"
+              value={commune}
+              onChange={(e) => setCommune(e.target.value)}
+              className="flex-1 sm:w-40 border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-2.5 py-2 text-xs sm:text-sm bg-white"
+            >
+              <option value="Toutes">Communes</option>
+              {COMMUNES_ABIDJAN.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              onClick={() => setFiltresOuverts((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-extrabold shrink-0 transition ${
+                filtresOuverts || nbFiltresActifs > 0
+                  ? "bg-emerald-50 border-emerald-500 text-emerald-800"
+                  : "bg-gray-50 border-gray-300 text-gray-700 hover:bg-gray-100"
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Filtres</span>
+              {nbFiltresActifs > 0 && (
+                <span className="bg-emerald-600 text-white text-[10px] px-1.5 py-0.2 rounded-full">
+                  {nbFiltresActifs}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {filtresOuverts && (
+          <div className="pt-2.5 border-t border-gray-100 space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <select
+                aria-label="État de l'article"
+                value={etatFiltre}
+                onChange={(e) => setEtatFiltre(e.target.value)}
+                className="border border-gray-300 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white"
+              >
+                <option value="Tous">Tous les états</option>
+                {ETATS_ARTICLE.map((item) => (
+                  <option key={item} value={item}>{item}</option>
+                ))}
+              </select>
+
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="number"
+                  min={0}
+                  value={prixMin}
+                  onChange={(e) => setPrixMin(e.target.value)}
+                  placeholder="Prix min (F)"
+                  className="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs sm:text-sm"
+                />
+                <span className="text-gray-400 text-xs">—</span>
+                <input
+                  type="number"
+                  min={0}
+                  value={prixMax}
+                  onChange={(e) => setPrixMax(e.target.value)}
+                  placeholder="Prix max (F)"
+                  className="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs sm:text-sm"
+                />
+              </div>
+
+              <select
+                aria-label="Trier par"
+                value={tri}
+                onChange={(e) =>
+                  setTri(e.target.value as "recentes" | "prix_asc" | "prix_desc")
+                }
+                className="border border-gray-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold bg-white"
+              >
+                <option value="recentes">Trier : Plus récentes</option>
+                <option value="prix_asc">Trier : Prix croissant</option>
+                <option value="prix_desc">Trier : Prix décroissant</option>
+              </select>
+            </div>
+
+            <AlertesRecherche
+              annonces={annonces}
+              categories={categories}
+              recherche={recherche}
+              commune={commune}
+              categorieId={categorieId}
+              prixMax={prixMax}
+              onAppliquerAlerte={({ recherche: r, commune: c, categorieId: cat, prixMax: max }) => {
+                setRecherche(r);
+                setCommune(c);
+                setCategorieId(cat);
+                setPrixMax(max);
+              }}
             />
           </div>
+        )}
+      </div>
+
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <h1 className="text-sm sm:text-base font-black text-gray-900">
+          {annoncesFiltrees.length} annonce(s) disponible(s) à Abidjan
+        </h1>
+        {(nbFiltresActifs > 0 || recherche) && (
           <button
             type="button"
-            onClick={() => {
-              setRecherche("");
-              setCommune("Toutes");
-              setCategorieId("Toutes");
-              setEtatFiltre("Tous");
-              setPrixMin("");
-              setPrixMax("");
-              setTri("recentes");
-            }}
-            className="text-xs font-bold text-emerald-700 hover:underline"
+            onClick={reinitialiserTout}
+            className="text-xs font-bold text-amber-700 hover:underline"
           >
-            Réinitialiser tous les filtres
+            Réinitialiser
           </button>
-        <AlertesRecherche
-          annonces={annonces}
-          categories={categories}
-          recherche={recherche}
-          commune={commune}
-          categorieId={categorieId}
-          prixMax={prixMax}
-          onAppliquerAlerte={({ recherche: r, commune: c, categorieId: cat, prixMax: max }) => {
-            setRecherche(r);
-            setCommune(c);
-            setCategorieId(cat);
-            setPrixMax(max);
-          }}
-        />
-        </div>
+        )}
       </div>
 
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
           {Array.from({ length: 8 }).map((_, i) => (
             <AnnonceSkeleton key={i} />
           ))}
         </div>
       ) : annoncesFiltrees.length === 0 ? (
-        <EmptyAnnonces
-          message="Aucune annonce ne correspond à vos critères"
-          sousMessage="Élargissez votre budget ou sélectionnez « Toutes les communes »."
-        />
+        <EmptyAnnonces onReset={reinitialiserTout} />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
           {annoncesFiltrees.map((annonce) => (
             <AnnonceCard key={annonce.id} annonce={annonce} />
           ))}
