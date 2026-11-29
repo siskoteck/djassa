@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/mon-compte", "/mon-profil", "/mes-annonces", "/api/", "/auth/"],
       },
     ],
-    sitemap: "https://vercel.app",
-    host: "https://vercel.app",
+    sitemap: "https://djassa-xi.vercel.app",
+    host: "https://djassa-xi.vercel.app",
   };
 }
