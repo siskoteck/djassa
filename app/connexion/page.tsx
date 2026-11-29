@@ -12,6 +12,7 @@ export default function ConnexionDjassaPage() {
   const [loading, setLoading] = useState(false);
   const [erreur, setErreur] = useState("");
   const [infoReset, setInfoReset] = useState("");
+  const [secoursWhatsAppReset, setSecoursWhatsAppReset] = useState("");
 
   async function resoudreEmail(saisie: string): Promise<string | null> {
     const valeur = saisie.trim();
@@ -89,7 +90,14 @@ export default function ConnexionDjassaPage() {
     });
 
     if (error) {
-      setErreur(error.message);
+      const msgLower = (error.message || "").toLowerCase();
+      if (msgLower.includes("recovery email") || msgLower.includes("rate limit") || msgLower.includes("smtp")) {
+        setErreur("L'envoi automatique par e-mail est temporairement saturé. Utilisez le bouton WhatsApp ci-dessous pour réinitialiser votre accès immédiatement.");
+        setSecoursWhatsAppReset(emailFinal);
+      } else {
+        setErreur("Impossible d'envoyer l'e-mail de récupération : " + error.message);
+        setSecoursWhatsAppReset(emailFinal);
+      }
     } else {
       setInfoReset(
         `Un lien de réinitialisation vient d'être envoyé à ${emailFinal}.`
@@ -153,6 +161,19 @@ export default function ConnexionDjassaPage() {
           {erreur && (
             <div className="text-red-600 text-xs bg-red-50 border border-red-200 p-3 rounded-xl">
               {erreur}
+            </div>
+          )}
+          {secoursWhatsAppReset && (
+            <div className="mt-3">
+              <a
+                href={`https://` + `wa.me/22507249678?text=${encodeURIComponent("Bonjour équipe DJASSA Abidjan, j'ai besoin de réinitialiser le mot de passe de mon compte : " + secoursWhatsAppReset)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition shadow-xs"
+              >
+                <span>💬</span>
+                <span>Réinitialiser mon accès via WhatsApp DJASSA</span>
+              </a>
             </div>
           )}
 
