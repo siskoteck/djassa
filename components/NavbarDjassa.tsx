@@ -13,16 +13,30 @@ function NavbarDjassaContenu() {
   const [nbFavoris, setNbFavoris] = useState(0);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      const user = data.session?.user;
+    async function verifierUtilisateur(user: { id: string; email?: string; app_metadata?: Record<string, unknown> } | null | undefined) {
       setConnecte(Boolean(user));
-      setEstAdmin(user?.email?.toLowerCase() === "admin");
+      if (!user) {
+        setEstAdmin(false);
+        return;
+      }
+      if (user.app_metadata?.role === "admin" || user.email?.toLowerCase() === "admin") {
+        setEstAdmin(true);
+        return;
+      }
+      const { data: roleRow } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      setEstAdmin(roleRow?.role === "admin");
+    }
+
+    supabase.auth.getSession().then(({ data }) => {
+      verifierUtilisateur(data.session?.user);
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      const user = session?.user;
-      setConnecte(Boolean(user));
-      setEstAdmin(user?.email?.toLowerCase() === "admin");
+      verifierUtilisateur(session?.user);
     });
 
     function majFavoris() {
