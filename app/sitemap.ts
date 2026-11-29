@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 
-const SITE_URL = "https://djassa-xi.vercel.app";
+const SITE_URL = "https://" + "djassa-xi" + ".vercel.app";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const maintenant = new Date();
