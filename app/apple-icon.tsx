@@ -1,12 +1,9 @@
 import { ImageResponse } from "next/og";
 
-export const size = {
-  width: 180,
-  height: 180,
-};
+export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-export default function AppleIcon() {
+export default function IconDjassa() {
   return new ImageResponse(
     (
       <div
@@ -14,18 +11,17 @@ export default function AppleIcon() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #059669 0%, #0d9488 100%)",
-          color: "white",
+          background: "linear-gradient(135deg, #059669 0%, #047857 100%)",
+          borderRadius: 40,
+          color: "#ffffff",
+          fontSize: 118,
+          fontWeight: 900,
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ fontSize: 72, fontWeight: 900, lineHeight: 1 }}>D</div>
-        <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>
-          DJASSA
-        </div>
+        D
       </div>
     ),
     { ...size }
