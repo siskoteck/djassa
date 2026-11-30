@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
+import { TrackerVisite } from "@/components/TrackerVisite";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -73,6 +75,7 @@ export default function RootLayout({
           </div>
         </footer>
               <Analytics />
+        <Suspense fallback={null}><TrackerVisite /></Suspense>
       </body>
     </html>
   );

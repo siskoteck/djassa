@@ -1,3 +1,4 @@
+import { StatistiquesVisiteursAdmin } from "@/components/admin/StatistiquesVisiteursAdmin";
 "use client";
 
 import { useEffect, useState } from "react";
@@ -351,6 +352,7 @@ export default function AdminDjassaPage() {
         <h1 className="text-3xl font-black text-gray-900 mt-2">
           Tableau de bord Administrateur
         </h1>
+      <div className="my-6"><StatistiquesVisiteursAdmin couleur="emerald" /></div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
