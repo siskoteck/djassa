@@ -1,5 +1,6 @@
-import { StatistiquesVisiteursAdmin } from "@/components/admin/StatistiquesVisiteursAdmin";
 "use client";
+
+import { StatistiquesVisiteursAdmin } from "@/components/admin/StatistiquesVisiteursAdmin";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
