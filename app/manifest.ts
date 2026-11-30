@@ -2,27 +2,18 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "DJASSA Abidjan — Bonnes affaires",
+    name: "DJASSA Abidjan — Petites annonces & Bonnes affaires",
     short_name: "DJASSA",
-    description:
-      "Achetez et vendez rapidement téléphones, voitures, meubles et vêtements à Abidjan.",
+    description: "Achetez et vendez facilement à Abidjan avec contact direct sur WhatsApp.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f9fafb",
+    background_color: "#ffffff",
     theme_color: "#059669",
-    orientation: "portrait",
+    lang: "fr-CI",
     icons: [
-      {
-        src: "/icon",
-        sizes: "512x512",
-        type: "image/png",
-        purpose: "any",
-      },
-      {
-        src: "/apple-icon",
-        sizes: "180x180",
-        type: "image/png",
-      },
+      { src: "/pwa-icon/192", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/pwa-icon/512", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/pwa-icon/maskable", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }
