@@ -1,7 +1,17 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
+import { COMMUNES_ABIDJAN } from "@/lib/constantes";
 
 const SITE_URL = "https://" + "djassa-xi" + ".vercel.app";
+
+function slugifier(texte: string): string {
+  return texte
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const maintenant = new Date();
@@ -23,19 +33,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!url || !key) return routesStatiques;
 
   const sb = createClient(url, key);
-  const { data } = await sb
-    .from("annonces")
-    .select("id, created_at")
-    .or("statut.eq.active,statut.is.null")
-    .order("created_at", { ascending: false })
-    .limit(1000);
 
-  const routesAnnonces: MetadataRoute.Sitemap = (data || []).map((a) => ({
-    url: `${SITE_URL}/annonces/${a.id}`,
-    lastModified: a.created_at ? new Date(a.created_at) : maintenant,
+  const [resCats, resAnnonces] = await Promise.all([
+    sb.from("categories").select("id, nom").order("id"),
+    sb
+      .from("annonces")
+      .select("id, created_at")
+      .order("created_at", { ascending: false })
+      .limit(1000),
+  ]);
+
+  const routesMarcheLocales: MetadataRoute.Sitemap = [];
+  for (const cat of resCats.data || []) {
+    const sc = slugifier(cat.nom);
+    for (const comm of COMMUNES_ABIDJAN) {
+      if (comm.startsWith("Hors Abidjan")) continue;
+      routesMarcheLocales.push({
+        url: `${SITE_URL}/marche/${sc}-${slugifier(comm)}`,
+        lastModified: maintenant,
+        changeFrequency: "weekly",
+        priority: 0.8,
+      });
+    }
+  }
+
+  const routesAnnonces: MetadataRoute.Sitemap = (resAnnonces.data || []).map((ann) => ({
+    url: `${SITE_URL}/annonces/${ann.id}`,
+    lastModified: ann.created_at ? new Date(ann.created_at) : maintenant,
     changeFrequency: "daily",
     priority: 0.85,
   }));
 
-  return [...routesStatiques, ...routesAnnonces];
+  return [...routesStatiques, ...routesMarcheLocales, ...routesAnnonces];
 }
