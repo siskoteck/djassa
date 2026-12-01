@@ -24,23 +24,11 @@ export default function ConnexionDjassaPage() {
     const chiffresSaisis = valeur.replace(/\D/g, "");
     if (chiffresSaisis.length < 8) return null;
 
-    const { data } = await supabase
-      .from("utilisateurs")
-      .select("email, telephone")
-      .not("email", "is", null);
-
-    if (!data) return null;
-
-    const trouve = data.find((u) => {
-      const telBase = (u.telephone || "").replace(/\D/g, "");
-      return (
-        telBase === chiffresSaisis ||
-        telBase.endsWith(chiffresSaisis) ||
-        chiffresSaisis.endsWith(telBase)
-      );
+    const { data: emailRpc } = await supabase.rpc("resoudre_email_par_telephone", {
+      p_chiffres: chiffresSaisis,
     });
 
-    if (trouve?.email) return trouve.email;
+    if (typeof emailRpc === "string" && emailRpc) return emailRpc;
     const norm = chiffresSaisis.startsWith("225") && chiffresSaisis.length >= 13 ? chiffresSaisis : chiffresSaisis.length === 10 ? "225" + chiffresSaisis : chiffresSaisis;
     return `${norm}@whatsapp.djassa.ci`;
   }
