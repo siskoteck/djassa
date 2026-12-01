@@ -40,7 +40,9 @@ export default function ConnexionDjassaPage() {
       );
     });
 
-    return trouve?.email || null;
+    if (trouve?.email) return trouve.email;
+    const norm = chiffresSaisis.startsWith("225") && chiffresSaisis.length >= 13 ? chiffresSaisis : chiffresSaisis.length === 10 ? "225" + chiffresSaisis : chiffresSaisis;
+    return `${norm}@whatsapp.djassa.ci`;
   }
 
   async function handleConnexion(e: React.FormEvent) {

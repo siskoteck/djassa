@@ -6,51 +6,86 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { COMMUNES_ABIDJAN } from "@/lib/constantes";
 
+function normaliserNumeroCI(saisie: string): string {
+  const chiffres = saisie.replace(/\D/g, "");
+  if (chiffres.startsWith("225") && chiffres.length >= 13) return chiffres;
+  if (chiffres.length === 10) return "225" + chiffres;
+  return chiffres;
+}
+
 export default function RegisterDjassaPage() {
   const router = useRouter();
+  const [modeIdentifiant, setModeIdentifiant] = useState<"whatsapp" | "email">("whatsapp");
   const [nom, setNom] = useState("");
   const [telephone, setTelephone] = useState("");
   const [commune, setCommune] = useState("Treichville");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [afficherMdp, setAfficherMdp] = useState(false);
+  const [afficherConfirmMdp, setAfficherConfirmMdp] = useState(false);
   const [loading, setLoading] = useState(false);
   const [erreur, setErreur] = useState("");
 
   async function handleRegister(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
     setErreur("");
 
+    if (password !== confirmPassword) {
+      setErreur("Les deux mots de passe ne correspondent pas. Vérifiez votre saisie.");
+      return;
+    }
+
+    const telNettoye = telephone.trim();
+    const digits = normaliserNumeroCI(telNettoye);
+    if (digits.length < 10) {
+      setErreur("Veuillez saisir un numéro WhatsApp valide à 10 chiffres (ex: 07 00 00 00 00).");
+      return;
+    }
+
+    const emailFinal =
+      modeIdentifiant === "email" && email.trim()
+        ? email.trim().toLowerCase()
+        : `${digits}@whatsapp.djassa.ci`;
+
+    setLoading(true);
+
     const { data, error } = await supabase.auth.signUp({
-      email: email.trim(),
+      email: emailFinal,
       password,
       options: {
         data: {
           nom: nom.trim(),
-          telephone: telephone.trim(),
+          telephone: telNettoye,
           commune,
         },
       },
     });
 
     if (error) {
-      setErreur(error.message);
+      setErreur(
+        error.message.toLowerCase().includes("already registered")
+          ? "Ce numéro WhatsApp ou cet e-mail possède déjà un compte. Connectez-vous."
+          : error.message
+      );
       setLoading(false);
       return;
     }
 
-        if (data.user) {
-      await supabase.from("utilisateurs").upsert([
-        {
-          id: data.user.id,
-          nom: nom.trim(),
-          telephone: telephone.trim(),
-          email: email.trim().toLowerCase(),
-          commune,
-        },
-      ]);
+    if (data.user) {
+      await supabase.from("utilisateurs").upsert(
+        [
+          {
+            id: data.user.id,
+            nom: nom.trim(),
+            telephone: telNettoye,
+            email: emailFinal,
+            commune,
+          },
+        ],
+        { onConflict: "id" }
+      );
     }
-
 
     router.push("/mon-compte");
     router.refresh();
@@ -66,7 +101,7 @@ export default function RegisterDjassaPage() {
             Créer mon compte <span className="text-emerald-600">DJASSA</span>
           </h1>
           <p className="text-xs sm:text-sm text-gray-600 mt-1">
-            Publiez vos annonces gratuitement et vendez vite près de chez vous.
+            Inscrivez-vous avec votre numéro WhatsApp ou votre adresse e-mail.
           </p>
         </div>
 
@@ -84,6 +119,7 @@ export default function RegisterDjassaPage() {
               className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-4 py-2.5 text-sm"
             />
           </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold text-gray-700 mb-1">
@@ -117,34 +153,85 @@ export default function RegisterDjassaPage() {
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1">
-              Adresse e-mail *
-            </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="vous@exemple.com"
-              className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-4 py-2.5 text-sm"
-            />
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] text-emerald-700 font-semibold">
+              Ce numéro remplira automatiquement votre contact WhatsApp.
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                setModeIdentifiant((m) => (m === "whatsapp" ? "email" : "whatsapp"))
+              }
+              className="text-xs font-bold text-emerald-700 hover:underline shrink-0 ml-2"
+            >
+              {modeIdentifiant === "whatsapp" ? "+ Ajouter un e-mail" : "WhatsApp seul"}
+            </button>
           </div>
+
+          {modeIdentifiant === "email" && (
+            <div>
+              <label className="block text-xs font-bold text-gray-700 mb-1">
+                Adresse e-mail *
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="vous@exemple.com"
+                className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-4 py-2.5 text-sm"
+              />
+            </div>
+          )}
 
           <div>
             <label className="block text-xs font-bold text-gray-700 mb-1">
               Mot de passe (6 caractères min.) *
             </label>
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Choisissez un mot de passe"
-              className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-4 py-2.5 text-sm"
-            />
+            <div className="relative">
+              <input
+                type={afficherMdp ? "text" : "password"}
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Choisissez un mot de passe"
+                className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl pl-4 pr-12 py-2.5 text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => setAfficherMdp((v) => !v)}
+                className="absolute inset-y-0 right-0 px-3.5 flex items-center text-xs font-bold text-gray-500 hover:text-emerald-700"
+              >
+                {afficherMdp ? "🙈" : "👁️"}
+              </button>
+            </div>
           </div>
+
+          <div>
+            <label className="block text-xs font-bold text-gray-700 mb-1">
+              Confirmer le mot de passe *
+            </label>
+            <div className="relative">
+              <input
+                type={afficherConfirmMdp ? "text" : "password"}
+                required
+                minLength={6}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Retapez le même mot de passe"
+                className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl pl-4 pr-12 py-2.5 text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => setAfficherConfirmMdp((v) => !v)}
+                className="absolute inset-y-0 right-0 px-3.5 flex items-center text-xs font-bold text-gray-500 hover:text-emerald-700"
+              >
+                {afficherConfirmMdp ? "🙈" : "👁️"}
+              </button>
+            </div>
+          </div>
+
           {erreur && (
             <div className="text-red-600 text-xs bg-red-50 border border-red-200 p-3 rounded-xl">
               {erreur}
