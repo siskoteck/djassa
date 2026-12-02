@@ -100,7 +100,7 @@ export default function RegisterDjassaPage() {
           <h1 className="text-2xl font-black text-gray-900 mt-2">
             Créer mon compte <span className="text-emerald-600">DJASSA</span>
           </h1>
-          <p className="text-xs sm:text-sm text-gray-600 mt-1">
+          <div className="mt-2"><Link href="/qr-inscription" className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1 rounded-full transition">📱 Afficher le QR Code d&apos;inscription</Link></div><p className="text-xs sm:text-sm text-gray-600 mt-2">
             Inscrivez-vous avec votre numéro WhatsApp ou votre adresse e-mail.
           </p>
         </div>
