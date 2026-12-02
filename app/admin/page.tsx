@@ -353,6 +353,14 @@ export default function AdminDjassaPage() {
         <h1 className="text-3xl font-black text-gray-900 mt-2">
           Tableau de bord Administrateur
         </h1>
+      <div className="mt-3 mb-4">
+        <Link
+          href="/qr-inscription"
+          className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition"
+        >
+          <span>📱 Ouvrir &amp; télécharger le QR Code d&apos;inscription</span>
+        </Link>
+      </div>
       <div className="my-6"><StatistiquesVisiteursAdmin couleur="emerald" /></div>
       </div>
 
