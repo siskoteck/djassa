@@ -1,3 +1,4 @@
+import { AdminResetPasswordBox } from "@/components/admin/AdminResetPasswordBox";
 "use client";
 
 import { StatistiquesVisiteursAdmin } from "@/components/admin/StatistiquesVisiteursAdmin";
@@ -361,6 +362,7 @@ export default function AdminDjassaPage() {
           <span>📱 Ouvrir &amp; télécharger le QR Code d&apos;inscription</span>
         </Link>
       </div>
+      <AdminResetPasswordBox />
       <div className="my-6"><StatistiquesVisiteursAdmin couleur="emerald" /></div>
       </div>
 
