@@ -1,5 +1,5 @@
-import { AdminResetPasswordBox } from "@/components/admin/AdminResetPasswordBox";
 "use client";
+import { AdminResetPasswordBox } from "@/components/admin/AdminResetPasswordBox";
 
 import { StatistiquesVisiteursAdmin } from "@/components/admin/StatistiquesVisiteursAdmin";
 
