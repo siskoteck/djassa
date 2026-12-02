@@ -28,7 +28,7 @@ export function CategoriesGrid({
         )}
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {categories.map((cat) => {
           const estActive = categorieId === cat.id;
           return (
@@ -36,14 +36,22 @@ export function CategoriesGrid({
               key={cat.id}
               type="button"
               onClick={() => setCategorieId(estActive ? "Toutes" : cat.id)}
-              className={`p-3.5 rounded-2xl border transition-all duration-200 hover:-translate-y-1 active:scale-95 text-center transition flex flex-col items-center justify-center gap-1.5 ${
+              className={`min-h-[98px] sm:min-h-[106px] px-3 py-3.5 rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 active:scale-95 text-center flex flex-col items-center justify-center gap-2 ${
                 estActive
                   ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
-                  : "bg-white hover:border-emerald-400 text-gray-800 border-gray-200"
+                  : "bg-white hover:border-emerald-400 hover:shadow-xs text-gray-800 border-gray-200/90"
               }`}
             >
-              <span className="text-2xl">{cat.icone || "🛍️"}</span>
-              <span className="text-xs font-bold leading-tight">{cat.nom}</span>
+              <span
+                className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 transition-colors ${
+                  estActive ? "bg-white/20" : "bg-emerald-50"
+                }`}
+              >
+                {cat.icone || "🛍️"}
+              </span>
+              <span className="text-xs font-bold leading-snug line-clamp-2">
+                {cat.nom}
+              </span>
             </button>
           );
         })}
