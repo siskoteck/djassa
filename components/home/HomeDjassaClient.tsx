@@ -1,3 +1,4 @@
+import { BannierePromoOraimo } from "@/components/BannierePromoOraimo";
 "use client";
 
 import { useState, useMemo } from "react";
@@ -68,7 +69,8 @@ export function HomeDjassaClient({
         }`}
       >
         <div className="animate-djassa-fade-up max-w-5xl mx-auto text-center relative z-10">
-          {!aUnFiltreActif && (
+          <BannierePromoOraimo />
+      {!aUnFiltreActif && (
             <>
               <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-xs border border-white/20 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
                 LE GRAND MARCHÉ EN LIGNE D&apos;ABIDJAN
@@ -96,7 +98,8 @@ export function HomeDjassaClient({
             }}
           />
 
-          {!aUnFiltreActif && (
+          <BannierePromoOraimo />
+      {!aUnFiltreActif && (
             <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-emerald-100 font-semibold">
               <span>{annoncesInitiales.length} bonnes affaires actives à Abidjan</span>
               <span>•</span>
@@ -135,6 +138,7 @@ export function HomeDjassaClient({
         </div>
       </section>
 
+      <BannierePromoOraimo />
       {!aUnFiltreActif && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
           <CategoriesGrid
