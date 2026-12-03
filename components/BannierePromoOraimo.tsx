@@ -18,7 +18,7 @@ export function BannierePromoOraimo() {
             src="/promo/oraimo-abidjan.html?embed=1"
             title="Offre Flash Accessoires Oraimo Abidjan"
             className="w-full h-full border-0 block"
-            loading="lazy"
+            loading="lazy" decoding="async"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center text-center px-4 bg-gradient-to-br from-[#141f11] to-[#090c0f]">

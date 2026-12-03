@@ -69,7 +69,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
             <img
               src={photoPrincipale}
               alt={annonce.titre}
-              loading="lazy"
+              loading="lazy" decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
             />
           ) : (
