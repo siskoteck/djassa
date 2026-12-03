@@ -334,18 +334,18 @@ export default function MesAnnoncesPage() {
 
                     <div className="flex justify-end gap-2">
                       
-                    <div className="space-y-3 pt-1">
-                      <div className="rounded-xl border border-gray-200 bg-gray-50/70 p-3 space-y-2.5">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-gray-700">
-                            Photos ({editPhotos.length + nouveauxFichiersPhotos.length}/5)
+                    <div className="w-full space-y-3 pt-1">
+                      <div className="w-full rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-extrabold text-gray-800">
+                            🖼️ Photos ({editPhotos.length + nouveauxFichiersPhotos.length}/5)
                           </span>
-                          <span className="text-[10px] text-gray-400">
-                            Touchez une photo pour la mettre en 1re
+                          <span className="text-[11px] text-gray-500">
+                            Cliquez sur une photo pour la mettre en 1re
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2 overflow-x-auto py-0.5">
+                        <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 w-full">
                           {editPhotos.map((url, idx) => (
                             <div
                               key={url + idx}
@@ -356,14 +356,14 @@ export default function MesAnnoncesPage() {
                                 copie.unshift(choisie);
                                 setEditPhotos(copie);
                               }}
-                              className={`relative w-14 h-14 rounded-xl overflow-hidden shrink-0 cursor-pointer bg-white ${
+                              className={`relative aspect-square w-full rounded-xl overflow-hidden cursor-pointer bg-white ${
                                 idx === 0 ? "ring-2 ring-emerald-600" : "border border-gray-200"
                               }`}
                             >
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img src={url} alt="" className="w-full h-full object-cover" />
                               {idx === 0 && (
-                                <span className="absolute bottom-0.5 left-0.5 bg-emerald-600/95 text-white text-[8px] font-bold px-1 rounded">
+                                <span className="absolute bottom-1 left-1 bg-emerald-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
                                   1re
                                 </span>
                               )}
@@ -373,7 +373,7 @@ export default function MesAnnoncesPage() {
                                   e.stopPropagation();
                                   setEditPhotos((prev) => prev.filter((_, i) => i !== idx));
                                 }}
-                                className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/70 text-white text-[9px] flex items-center justify-center"
+                                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 text-white text-[10px] flex items-center justify-center"
                                 aria-label="Supprimer"
                               >
                                 ✕
@@ -384,7 +384,7 @@ export default function MesAnnoncesPage() {
                           {nouveauxApercusPhotos.map((blobUrl, idx) => (
                             <div
                               key={blobUrl}
-                              className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 border-emerald-500 bg-white"
+                              className="relative aspect-square w-full rounded-xl overflow-hidden border-2 border-emerald-500 bg-white"
                             >
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img src={blobUrl} alt="" className="w-full h-full object-cover" />
@@ -394,7 +394,7 @@ export default function MesAnnoncesPage() {
                                   setNouveauxFichiersPhotos((prev) => prev.filter((_, i) => i !== idx));
                                   setNouveauxApercusPhotos((prev) => prev.filter((_, i) => i !== idx));
                                 }}
-                                className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/70 text-white text-[9px] flex items-center justify-center"
+                                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 text-white text-[10px] flex items-center justify-center"
                                 aria-label="Retirer"
                               >
                                 ✕
@@ -403,9 +403,9 @@ export default function MesAnnoncesPage() {
                           ))}
 
                           {editPhotos.length + nouveauxFichiersPhotos.length < 5 && (
-                            <label className="w-14 h-14 rounded-xl border border-dashed border-emerald-400 bg-white text-emerald-700 flex flex-col items-center justify-center shrink-0 cursor-pointer hover:bg-emerald-50 transition">
-                              <span className="text-base leading-none font-bold">+</span>
-                              <span className="text-[9px] font-semibold mt-0.5">Ajouter</span>
+                            <label className="aspect-square w-full rounded-xl border-2 border-dashed border-emerald-400 bg-white text-emerald-700 flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-50 transition">
+                              <span className="text-xl leading-none font-bold">+</span>
+                              <span className="text-[10px] font-bold mt-1">Ajouter</span>
                               <input
                                 type="file"
                                 accept="image/*"
@@ -427,23 +427,22 @@ export default function MesAnnoncesPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-end gap-2">
+                      <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-end gap-2.5 w-full">
                         <button
                           type="button"
                           onClick={() => setAnnonceEnEdition(null)}
-                          className="px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-gray-600 text-xs font-bold hover:bg-gray-50"
+                          className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 text-xs font-bold hover:bg-gray-50 text-center"
                         >
                           Annuler
                         </button>
                         <button
                           type="submit"
                           disabled={savingEdit}
-                          className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold disabled:opacity-50"
+                          className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold disabled:opacity-50 text-center"
                         >
                           {savingEdit ? "Enregistrement..." : "Enregistrer"}
                         </button>
                       </div>
-                    </div>
                     </div>
                   </form>
                 ) : (
