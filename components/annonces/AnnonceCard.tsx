@@ -58,7 +58,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
     const texte = encodeURIComponent(
       `🛍️ *${annonce.titre}*\n💰 Prix : *${formaterPrixFCFA(annonce.prix)}*\n📍 ${annonce.commune}${annonce.quartier ? ` (${annonce.quartier})` : ""}\n👉 Voir l'annonce sur DJASSA Abidjan : ${urlAnnonce}`
     );
-    window.open(`https://wa.me{texte}`, "_blank", "noopener,noreferrer");
+    window.location.href = `https://whatsapp.com${texte}`;
   }
 
   return (
