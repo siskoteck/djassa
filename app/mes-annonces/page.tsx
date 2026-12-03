@@ -53,7 +53,7 @@ export default function MesAnnoncesPage() {
       }
 
       const { data: liste } = await supabase
-        .from("annonces-photos")
+        .from("annonces")
         .select("*")
         .eq("user_id", user.id)
         .order("created_at", { ascending: false });
@@ -97,7 +97,7 @@ export default function MesAnnoncesPage() {
     };
 
     const { error } = await supabase
-      .from("annonces-photos")
+      .from("annonces")
       .update(miseAJour)
       .eq("id", id);
 
@@ -115,7 +115,7 @@ export default function MesAnnoncesPage() {
   async function toggleStatut(id: string, statutActuel: string) {
     const nouveauStatut = statutActuel === "active" ? "vendue" : "active";
     const { error } = await supabase
-      .from("annonces-photos")
+      .from("annonces")
       .update({ statut: nouveauStatut })
       .eq("id", id);
 
@@ -128,7 +128,7 @@ export default function MesAnnoncesPage() {
 
   async function supprimerAnnonce(id: string, titre: string) {
     if (!confirm(`Supprimer définitivement l'annonce "${titre}" ?`)) return;
-    const { error } = await supabase.from("annonces-photos").delete().eq("id", id);
+    const { error } = await supabase.from("annonces").delete().eq("id", id);
     if (!error) {
       setAnnonces((prev) => prev.filter((a) => a.id !== id));
     }
