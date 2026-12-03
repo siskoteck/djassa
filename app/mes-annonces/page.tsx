@@ -106,6 +106,7 @@ export default function MesAnnoncesPage() {
         prev.map((a) => (a.id === id ? { ...a, ...miseAJour } : a))
       );
       setAnnonceEnEdition(null);
+      router.refresh();
     } else {
       alert("Erreur lors de la modification : " + error.message);
     }
