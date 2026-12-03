@@ -240,13 +240,7 @@ export default function MesAnnoncesPage() {
                       <h2 className="text-sm font-extrabold text-emerald-700">
                         ✏️ Modifier l&apos;annonce
                       </h2>
-                      <button
-                        type="button"
-                        onClick={() => setAnnonceEnEdition(null)}
-                        className="text-xs font-bold text-gray-500 hover:text-gray-800"
-                      >
-                        ✕ Annuler
-                      </button>
+                      
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
