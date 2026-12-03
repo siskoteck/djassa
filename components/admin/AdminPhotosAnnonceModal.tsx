@@ -34,7 +34,7 @@ export function AdminPhotosAnnonceModal({
       const compresse = await compresserImageDjassa(fichier);
       const chemin = `${uid}/${annonceId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}.jpg`;
       const { error: upErr } = await supabase.storage
-        .from("annonces")
+        .from("annonces-photos")
         .upload(chemin, compresse, { contentType: "image/jpeg", upsert: true });
 
       if (upErr) {
@@ -43,13 +43,13 @@ export function AdminPhotosAnnonceModal({
         return;
       }
 
-      const { data: pub } = supabase.storage.from("annonces").getPublicUrl(chemin);
+      const { data: pub } = supabase.storage.from("annonces-photos").getPublicUrl(chemin);
       if (pub?.publicUrl) urlsAjoutees.push(pub.publicUrl);
     }
 
     const photosFinales = [...photos, ...urlsAjoutees].slice(0, 5);
     const { error } = await supabase
-      .from("annonces")
+      .from("annonces-photos")
       .update({ photos: photosFinales })
       .eq("id", annonceId);
 

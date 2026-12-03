@@ -115,15 +115,15 @@ export function AdminAjoutRapideAnnonce() {
       const ext = file.name.split(".").pop() || "jpg";
       const chemin = `${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
       const { error: upErr } = await supabase.storage
-        .from("annonces")
+        .from("annonces-photos")
         .upload(chemin, file, { upsert: true });
       if (!upErr) {
-        const { data: pub } = supabase.storage.from("annonces").getPublicUrl(chemin);
+        const { data: pub } = supabase.storage.from("annonces-photos").getPublicUrl(chemin);
         if (pub?.publicUrl) urlsPhotos.push(pub.publicUrl);
       }
     }
 
-    const { error: insErr } = await supabase.from("annonces").insert([
+    const { error: insErr } = await supabase.from("annonces-photos").insert([
       {
         user_id: uid,
         categorie_id: categorieId ? Number(categorieId) : null,
