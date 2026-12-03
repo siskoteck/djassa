@@ -1,6 +1,7 @@
 "use client";
 import { AdminResetPasswordBox } from "@/components/admin/AdminResetPasswordBox";
 import { AdminAjoutRapideAnnonce } from "@/components/admin/AdminAjoutRapideAnnonce";
+import { AdminPhotosAnnonceModal } from "@/components/admin/AdminPhotosAnnonceModal";
 
 import { StatistiquesVisiteursAdmin } from "@/components/admin/StatistiquesVisiteursAdmin";
 
@@ -65,6 +66,7 @@ export default function AdminDjassaPage() {
   const [messages, setMessages] = useState<MessageContactAdmin[]>([]);
   const [bannieres, setBannieres] = useState<BanniereAdmin[]>([]);
   const [recherche, setRecherche] = useState("");
+  const [annoncePhotosActive, setAnnoncePhotosActive] = useState<AnnonceAdmin | null>(null);
 
   const [banTitre, setBanTitre] = useState("");
   const [banSousTitre, setBanSousTitre] = useState("");
@@ -107,7 +109,7 @@ export default function AdminDjassaPage() {
       const [resAnn, resVend, resMsg, resBan] = await Promise.all([
         supabase
           .from("annonces")
-          .select("id, created_at, titre, prix, commune, telephone, statut, booste")
+          .select("id, created_at, titre, prix, commune, telephone, statut, booste, photos")
           .order("created_at", { ascending: false }),
         supabase
           .from("utilisateurs")
@@ -472,6 +474,22 @@ export default function AdminDjassaPage() {
               className="w-full sm:w-96 border border-gray-300 rounded-xl px-4 py-2 text-sm"
             />
           </div>
+
+          {annoncePhotosActive && (
+            <AdminPhotosAnnonceModal
+              annonceId={annoncePhotosActive.id}
+              titre={annoncePhotosActive.titre}
+              photosInitiales={Array.isArray(annoncePhotosActive.photos) ? annoncePhotosActive.photos : []}
+              onClose={() => setAnnoncePhotosActive(null)}
+              onSaved={(nouvellesPhotos) => {
+                setAnnonces((prev) =>
+                  prev.map((item) =>
+                    item.id === annoncePhotosActive.id ? { ...item, photos: nouvellesPhotos } : item
+                  )
+                );
+              }}
+            />
+          )}
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
