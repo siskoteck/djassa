@@ -913,19 +913,20 @@
   body.embed-mode .ticker-track { font-size: 10px; }
   body.embed-mode .controls { display: none !important; }
 
-  /* Bouton flottant Activer le son / Voix off en mode bannière */
+    /* Bouton flottant Activer le son / Voix off en mode bannière */
   .embed-sound-btn {
     display: none;
   }
   body.embed-mode .embed-sound-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 5px;
     position: absolute;
     top: 9px;
     right: 12px;
     z-index: 25;
-    background: #82d400;
+    background: rgba(130, 212, 0, 0.92);
     color: #090d04;
     border: none;
     border-radius: 999px;
@@ -933,13 +934,39 @@
     font-size: 11px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(130, 212, 0, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: all 0.2s ease;
   }
   body.embed-mode .embed-sound-btn.active {
     background: rgba(255, 255, 255, 0.16);
     color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow: none;
+  }
+
+  /* Sur mobile (< 640px) : uniquement une petite icône ronde discrète (30x30px) qui ne gêne pas le texte */
+  @media (max-width: 640px) {
+    body.embed-mode .top-bar { top: 8px; left: 10px; right: 48px; }
+    body.embed-mode .embed-sound-btn {
+      top: 7px;
+      right: 9px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      font-size: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #9ef01a;
+      border: 1px solid rgba(158, 240, 26, 0.45);
+      backdrop-filter: blur(6px);
+    }
+    body.embed-mode .embed-sound-btn.active {
+      background: rgba(130, 212, 0, 0.92);
+      color: #090d04;
+      border-color: transparent;
+    }
+    body.embed-mode .embed-sound-btn .sound-label {
+      display: none;
+    }
   }
 
   /* Affichage smartphone confortable et bien aéré (< 640px) */
@@ -1007,7 +1034,7 @@
         soundBtn.id = "embedSoundBtn";
         soundBtn.type = "button";
         soundBtn.className = "embed-sound-btn";
-        soundBtn.textContent = "🔊 Activer le son";
+        soundBtn.innerHTML = '<span>🔇</span><span class="sound-label">Activer le son</span>'; soundBtn.setAttribute("aria-label", "Activer le son");
         stage.appendChild(soundBtn);
       }
 
@@ -1018,12 +1045,12 @@
         soundBtn.addEventListener("click", () => {
           sonActif = !sonActif;
           if (sonActif) {
-            soundBtn.textContent = "🔇 Couper le son";
+            soundBtn.innerHTML = '<span>🔊</span><span class="sound-label">Couper le son</span>'; soundBtn.setAttribute("aria-label", "Couper le son");
             soundBtn.classList.add("active");
             if (btnBeatOrig && btnBeatOrig.textContent.includes("OFF")) btnBeatOrig.click();
             if (btnPlayOrig) btnPlayOrig.click();
           } else {
-            soundBtn.textContent = "🔊 Activer le son";
+            soundBtn.innerHTML = '<span>🔇</span><span class="sound-label">Activer le son</span>'; soundBtn.setAttribute("aria-label", "Activer le son");
             soundBtn.classList.remove("active");
             if ("speechSynthesis" in window) window.speechSynthesis.cancel();
             if (btnBeatOrig && btnBeatOrig.textContent.includes("ON")) btnBeatOrig.click();
