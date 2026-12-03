@@ -26,11 +26,13 @@ export function AdminPhotosAnnonceModal({
 
   async function enregistrer() {
     setSaving(true);
+    const { data: userData } = await supabase.auth.getUser();
+    const uid = userData.user?.id || "admin";
     const urlsAjoutees: string[] = [];
 
     for (const fichier of fichiers) {
       const compresse = await compresserImageDjassa(fichier);
-      const chemin = `admin/${annonceId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}.jpg`;
+      const chemin = `${uid}/${annonceId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}.jpg`;
       const { error: upErr } = await supabase.storage
         .from("annonces")
         .upload(chemin, compresse, { contentType: "image/jpeg", upsert: true });
