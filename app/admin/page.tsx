@@ -1,5 +1,6 @@
 "use client";
 import { AdminResetPasswordBox } from "@/components/admin/AdminResetPasswordBox";
+import { AdminAjoutRapideAnnonce } from "@/components/admin/AdminAjoutRapideAnnonce";
 
 import { StatistiquesVisiteursAdmin } from "@/components/admin/StatistiquesVisiteursAdmin";
 
@@ -363,6 +364,7 @@ export default function AdminDjassaPage() {
         </Link>
       </div>
       <AdminResetPasswordBox />
+      <AdminAjoutRapideAnnonce />
       <div className="my-6"><StatistiquesVisiteursAdmin couleur="emerald" /></div>
       </div>
 
