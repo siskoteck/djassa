@@ -19,6 +19,7 @@ interface AnnonceAdmin {
   telephone: string | null;
   statut: string;
   booste: boolean;
+  photos?: string[];
 }
 
 interface VendeurAdmin {
