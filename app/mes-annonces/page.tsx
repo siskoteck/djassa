@@ -87,6 +87,31 @@ export default function MesAnnoncesPage() {
     setSavingEdit(true);
     const prixNumerique = parseInt(editPrix.replace(/\D/g, ""), 10) || 0;
 
+    const { data: sess } = await supabase.auth.getSession();
+    const uid = sess.session?.user?.id || "vendeur";
+    const urlsAjoutees: string[] = [];
+
+    for (const fichier of nouveauxFichiersPhotos) {
+      const compresse = await compresserImageDjassa(fichier);
+      const chemin = `${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+      const { error: upErr } = await supabase.storage
+        .from("annonces-photos")
+        .upload(chemin, compresse, { contentType: "image/jpeg", upsert: true });
+
+      if (upErr) {
+        alert("Erreur envoi photo : " + upErr.message);
+        setSavingEdit(false);
+        return;
+      }
+
+      const { data: pub } = supabase.storage
+        .from("annonces-photos")
+        .getPublicUrl(chemin);
+      if (pub?.publicUrl) urlsAjoutees.push(pub.publicUrl);
+    }
+
+    const photosFinales = [...editPhotos, ...urlsAjoutees].slice(0, 5);
+
     const miseAJour = {
       titre: editTitre.trim(),
       prix: prixNumerique,
@@ -94,6 +119,7 @@ export default function MesAnnoncesPage() {
       commune: editCommune,
       quartier: editQuartier.trim() || null,
       description: editDescription.trim() || null,
+      photos: photosFinales,
     };
 
     const { error } = await supabase
@@ -105,6 +131,8 @@ export default function MesAnnoncesPage() {
       setAnnonces((prev) =>
         prev.map((a) => (a.id === id ? { ...a, ...miseAJour } : a))
       );
+      setNouveauxFichiersPhotos([]);
+      setNouveauxApercusPhotos([]);
       setAnnonceEnEdition(null);
       router.refresh();
     } else {
