@@ -333,13 +333,6 @@ export default function MesAnnoncesPage() {
                     </div>
 
                     <div className="flex justify-end gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setAnnonceEnEdition(null)}
-                        className="text-xs font-bold px-4 py-2 rounded-xl border border-gray-300 hover:bg-gray-50"
-                      >
-                        Annuler
-                      </button>
                       
                     <div className="space-y-3 pt-1">
                       <div className="rounded-xl border border-gray-200 bg-gray-50/70 p-3 space-y-2.5">
@@ -519,15 +512,6 @@ export default function MesAnnoncesPage() {
                         className="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition text-center"
                       >
                         ✏️ Modifier
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => toggleStatut(ann.id, ann.statut)}
-                        className="text-xs font-bold px-3 py-1.5 rounded-xl border border-gray-300 hover:bg-gray-50 transition text-center"
-                      >
-                        {ann.statut === "active"
-                          ? "Marquer vendu"
-                          : "Remettre en ligne"}
                       </button>
                       <button
                         type="button"
