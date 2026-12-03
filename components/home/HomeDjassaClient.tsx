@@ -1,5 +1,5 @@
-import { BannierePromoOraimo } from "@/components/BannierePromoOraimo";
 "use client";
+import { BannierePromoOraimo } from "@/components/BannierePromoOraimo";
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
