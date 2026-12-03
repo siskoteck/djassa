@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { COMMUNES_ABIDJAN, ETATS_ARTICLE } from "@/lib/constantes";
+import { compresserImageDjassa } from "@/lib/validation";
 
 interface MonAnnonceItem {
   id: string;
@@ -36,6 +37,9 @@ export default function MesAnnoncesPage() {
   const [editCommune, setEditCommune] = useState("");
   const [editQuartier, setEditQuartier] = useState("");
   const [editDescription, setEditDescription] = useState("");
+  const [editPhotos, setEditPhotos] = useState<string[]>([]);
+  const [nouveauxFichiersPhotos, setNouveauxFichiersPhotos] = useState<File[]>([]);
+  const [nouveauxApercusPhotos, setNouveauxApercusPhotos] = useState<string[]>([]);
   const [savingEdit, setSavingEdit] = useState(false);
 
   useEffect(() => {
@@ -71,6 +75,9 @@ export default function MesAnnoncesPage() {
     setEditCommune(ann.commune || "Treichville");
     setEditQuartier(ann.quartier || "");
     setEditDescription(ann.description || "");
+    setEditPhotos(Array.isArray(ann.photos) ? ann.photos : []);
+    setNouveauxFichiersPhotos([]);
+    setNouveauxApercusPhotos([]);
   }
 
   async function enregistrerModification(e: React.FormEvent, id: string) {
