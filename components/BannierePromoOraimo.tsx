@@ -7,7 +7,7 @@ export function BannierePromoOraimo() {
         <iframe
           src="/promo/oraimo-abidjan.html?embed=1"
           title="Offre Flash Accessoires Oraimo Abidjan"
-          className="w-full h-[210px] sm:h-[260px] md:h-[300px] border-0 block"
+          className="w-full h-[350px] sm:h-[265px] md:h-[295px] border-0 block"
           loading="lazy"
         />
       </div>
