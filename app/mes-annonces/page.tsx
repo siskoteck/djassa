@@ -443,6 +443,7 @@ export default function MesAnnoncesPage() {
                         {savingEdit ? "Enregistrement..." : "💾 Enregistrer"}
                       </button>
                     </div>
+                    </div>
                   </form>
                 ) : (
                   <div className="flex flex-col sm:flex-row gap-4 justify-between">
