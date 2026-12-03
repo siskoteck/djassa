@@ -347,64 +347,47 @@ export default function MesAnnoncesPage() {
                         Annuler
                       </button>
                       
-                    <div className="space-y-2.5 bg-gray-50 p-3.5 rounded-xl border border-gray-200">
-                      <div className="flex items-center justify-between">
-                        <label className="text-xs font-extrabold text-gray-800">
-                          🖼️ Photos de l&apos;annonce ({editPhotos.length + nouveauxFichiersPhotos.length}/5)
-                        </label>
-                        {editPhotos.length + nouveauxFichiersPhotos.length < 5 && (
-                          <label className="cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition">
-                            + Ajouter / Remplacer
-                            <input
-                              type="file"
-                              accept="image/*"
-                              multiple
-                              className="hidden"
-                              onChange={(e) => {
-                                const files = Array.from(e.target.files || []);
-                                const dispo = Math.max(0, 5 - editPhotos.length - nouveauxFichiersPhotos.length);
-                                const retenus = files.slice(0, dispo);
-                                setNouveauxFichiersPhotos((prev) => [...prev, ...retenus]);
-                                setNouveauxApercusPhotos((prev) => [
-                                  ...prev,
-                                  ...retenus.map((f) => URL.createObjectURL(f)),
-                                ]);
-                              }}
-                            />
-                          </label>
-                        )}
-                      </div>
+                    <div className="space-y-3 pt-1">
+                      <div className="rounded-xl border border-gray-200 bg-gray-50/70 p-3 space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-gray-700">
+                            Photos ({editPhotos.length + nouveauxFichiersPhotos.length}/5)
+                          </span>
+                          <span className="text-[10px] text-gray-400">
+                            Touchez une photo pour la mettre en 1re
+                          </span>
+                        </div>
 
-                      {editPhotos.length === 0 && nouveauxApercusPhotos.length === 0 ? (
-                        <p className="text-xs text-gray-500">Aucune photo. Cliquez sur « + Ajouter / Remplacer » pour en ajouter.</p>
-                      ) : (
-                        <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
+                        <div className="flex items-center gap-2 overflow-x-auto py-0.5">
                           {editPhotos.map((url, idx) => (
-                            <div key={url + idx} className="relative rounded-xl overflow-hidden border border-gray-300 bg-white aspect-square">
+                            <div
+                              key={url + idx}
+                              onClick={() => {
+                                if (idx === 0) return;
+                                const copie = [...editPhotos];
+                                const [choisie] = copie.splice(idx, 1);
+                                copie.unshift(choisie);
+                                setEditPhotos(copie);
+                              }}
+                              className={`relative w-14 h-14 rounded-xl overflow-hidden shrink-0 cursor-pointer bg-white ${
+                                idx === 0 ? "ring-2 ring-emerald-600" : "border border-gray-200"
+                              }`}
+                            >
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img src={url} alt="" className="w-full h-full object-cover" />
-                              {idx === 0 ? (
-                                <span className="absolute bottom-1 left-1 bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded">
-                                  ★ Principale
+                              {idx === 0 && (
+                                <span className="absolute bottom-0.5 left-0.5 bg-emerald-600/95 text-white text-[8px] font-bold px-1 rounded">
+                                  1re
                                 </span>
-                              ) : (
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    const copie = [...editPhotos];
-                                    const [choisie] = copie.splice(idx, 1);
-                                    copie.unshift(choisie);
-                                    setEditPhotos(copie);
-                                  }}
-                                  className="absolute bottom-1 left-1 bg-black/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded hover:bg-emerald-600"
-                                >
-                                  ★ Principale
-                                </button>
                               )}
                               <button
                                 type="button"
-                                onClick={() => setEditPhotos((prev) => prev.filter((_, i) => i !== idx))}
-                                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setEditPhotos((prev) => prev.filter((_, i) => i !== idx));
+                                }}
+                                className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/70 text-white text-[9px] flex items-center justify-center"
+                                aria-label="Supprimer"
                               >
                                 ✕
                               </button>
@@ -412,37 +395,67 @@ export default function MesAnnoncesPage() {
                           ))}
 
                           {nouveauxApercusPhotos.map((blobUrl, idx) => (
-                            <div key={blobUrl} className="relative rounded-xl overflow-hidden border-2 border-emerald-500 bg-white aspect-square">
+                            <div
+                              key={blobUrl}
+                              className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 border-emerald-500 bg-white"
+                            >
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img src={blobUrl} alt="" className="w-full h-full object-cover" />
-                              <span className="absolute bottom-1 left-1 bg-emerald-700 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded">
-                                Nouvelle
-                              </span>
                               <button
                                 type="button"
                                 onClick={() => {
                                   setNouveauxFichiersPhotos((prev) => prev.filter((_, i) => i !== idx));
                                   setNouveauxApercusPhotos((prev) => prev.filter((_, i) => i !== idx));
                                 }}
-                                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center"
+                                className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/70 text-white text-[9px] flex items-center justify-center"
+                                aria-label="Retirer"
                               >
                                 ✕
                               </button>
                             </div>
                           ))}
-                        </div>
-                      )}
-                    </div>
 
-                    <div className="flex items-center gap-3 pt-1">
-                      <button
-                        type="submit"
-                        disabled={savingEdit}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-5 py-2 rounded-xl transition disabled:opacity-50"
-                      >
-                        {savingEdit ? "Enregistrement..." : "💾 Enregistrer"}
-                      </button>
-                    </div>
+                          {editPhotos.length + nouveauxFichiersPhotos.length < 5 && (
+                            <label className="w-14 h-14 rounded-xl border border-dashed border-emerald-400 bg-white text-emerald-700 flex flex-col items-center justify-center shrink-0 cursor-pointer hover:bg-emerald-50 transition">
+                              <span className="text-base leading-none font-bold">+</span>
+                              <span className="text-[9px] font-semibold mt-0.5">Ajouter</span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                multiple
+                                className="hidden"
+                                onChange={(e) => {
+                                  const files = Array.from(e.target.files || []);
+                                  const dispo = Math.max(0, 5 - editPhotos.length - nouveauxFichiersPhotos.length);
+                                  const retenus = files.slice(0, dispo);
+                                  setNouveauxFichiersPhotos((prev) => [...prev, ...retenus]);
+                                  setNouveauxApercusPhotos((prev) => [
+                                    ...prev,
+                                    ...retenus.map((f) => URL.createObjectURL(f)),
+                                  ]);
+                                }}
+                              />
+                            </label>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setAnnonceEnEdition(null)}
+                          className="px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-gray-600 text-xs font-bold hover:bg-gray-50"
+                        >
+                          Annuler
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={savingEdit}
+                          className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold disabled:opacity-50"
+                        >
+                          {savingEdit ? "Enregistrement..." : "Enregistrer"}
+                        </button>
+                      </div>
                     </div>
                   </form>
                 ) : (
