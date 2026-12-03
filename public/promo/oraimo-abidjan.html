@@ -899,6 +899,19 @@
 <script>
   if (new URLSearchParams(window.location.search).get("embed") === "1") {
     document.body.classList.add("embed-mode");
+    window.addEventListener("DOMContentLoaded", () => {
+      const scenes = Array.from(document.querySelectorAll(".scene"));
+      const fill = document.querySelector(".progress-fill");
+      if (scenes.length > 1) {
+        let idx = 0;
+        setInterval(() => {
+          scenes[idx].classList.remove("active");
+          idx = (idx + 1) % scenes.length;
+          scenes[idx].classList.add("active");
+          if (fill) fill.style.width = `${((idx + 1) / scenes.length) * 100}%`;
+        }, 4500);
+      }
+    });
   }
 </script>
 </body>
