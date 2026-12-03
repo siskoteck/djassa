@@ -538,6 +538,13 @@ export default function AdminDjassaPage() {
                     <td className="py-3 px-2 text-right">
                       <button
                         type="button"
+                        onClick={() => setAnnoncePhotosActive(a)}
+                        className="text-xs font-bold text-emerald-700 hover:underline mr-3"
+                      >
+                        🖼️ Photos ({Array.isArray(a.photos) ? a.photos.length : 0})
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => supprimerAnnonceAdmin(a.id, a.titre)}
                         className="text-xs font-bold text-red-600 hover:underline"
                       >
