@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   if (!token) return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+  const anonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)!;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!serviceKey) {
@@ -76,10 +76,21 @@ export async function POST(req: Request) {
     }
   }
 
-  const { data: listeUsers, error: listErr } = await sbAdmin.auth.admin.listUsers({ perPage: 1000 });
-  if (listErr) return NextResponse.json({ error: listErr.message }, { status: 500 });
-
-  const cible = listeUsers.users.find((u) => (u.email || "").toLowerCase() === emailCible);
+  let cible: { id: string; email?: string } | undefined;
+  const { data: userMatch } = await sbAdmin
+    .from("utilisateurs")
+    .select("id")
+    .ilike("telephone", `%${identifiant.replace(/\D/g, "").slice(-8)}`)
+    .maybeSingle();
+  if (userMatch?.id) {
+    const { data: uById } = await sbAdmin.auth.admin.getUserById(userMatch.id);
+    if (uById?.user) cible = uById.user;
+  }
+  if (!cible) {
+    const { data: pageUsers, error: listErr } = await sbAdmin.auth.admin.listUsers({ page: 1, perPage: 200 });
+    if (listErr) return NextResponse.json({ error: listErr.message }, { status: 500 });
+    cible = pageUsers.users.find((u) => (u.email || "").toLowerCase() === emailCible);
+  }
   if (!cible) {
     return NextResponse.json({ error: `Aucun compte trouvé pour ${emailCible}.` }, { status: 404 });
   }
