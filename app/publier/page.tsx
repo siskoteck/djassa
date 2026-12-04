@@ -462,7 +462,7 @@ export default function PublierAnnonceDjassaPage() {
               {apercusPhotos.length > 0 && (
                 <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5 mt-4">
                   {apercusPhotos.map((src, idx) => (
-                    <div key={src} className="relative aspect-square rounded-xl overflow-hidden border border-gray-200 bg-white">
+                    <div key={src} className="relative aspect-square rounded-xl overflow-hidden relative border border-gray-200 bg-white">
                       <Image src={src} alt={`Photo ${idx + 1}`} className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                       {idx === 0 && (
                         <span className="absolute bottom-1 left-1 bg-emerald-700 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">

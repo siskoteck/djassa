@@ -297,7 +297,7 @@ function ContenuDetailAnnonce() {
           <div className="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm aspect-[4/3] relative flex items-center justify-center">
             {photos.length > 0 ? (
               <button type="button" onClick={() => setVisionneuseOuverte(true)} title="Agrandir la photo" className="w-full h-full block cursor-zoom-in relative group">
-                                <Image src={String(photos[photoActive] || photos)}
+                                <Image src={String(photos[photoActive] || photos[0] || "")}
                   alt={annonce.titre}
                   className="w-full h-full object-contain bg-gray-900" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   <span className="absolute top-3 right-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">🔍 Agrandir</span>
@@ -322,7 +322,7 @@ function ContenuDetailAnnonce() {
                   key={url + index}
                   type="button"
                   onClick={() => setPhotoActive(index)}
-                  className={`aspect-square rounded-xl overflow-hidden border-2 transition ${
+                  className={`relative aspect-square rounded-xl overflow-hidden border-2 transition ${
                     photoActive === index
                       ? "border-emerald-600 ring-2 ring-emerald-200"
                       : "border-gray-200 opacity-75 hover:opacity-100"
@@ -330,7 +330,7 @@ function ContenuDetailAnnonce() {
                 >
                                     <Image src={url}
                     alt={`Miniature ${index + 1}`}
-                    className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+                    className="w-full h-full object-cover" fill sizes="96px" />
                 </button>
               ))}
             </div>

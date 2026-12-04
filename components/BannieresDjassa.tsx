@@ -47,7 +47,7 @@ export function BannieresDjassa() {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-      <div className="relative rounded-3xl overflow-hidden border border-emerald-200 shadow-sm bg-gray-900 min-h-[190px] sm:min-h-[240px] flex items-center">
+      <div className="relative rounded-3xl overflow-hidden relative border border-emerald-200 shadow-sm bg-gray-900 min-h-[190px] sm:min-h-[240px] flex items-center">
                 <Image src={courante.image_url}
           alt={courante.titre}
           className="absolute inset-0 w-full h-full object-cover opacity-55" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
