@@ -98,8 +98,7 @@ export function HomeDjassaClient({
             }}
           />
 
-          <BannierePromoOraimo />
-      {!aUnFiltreActif && (
+                {!aUnFiltreActif && (
             <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-emerald-100 font-semibold">
               <span>{annoncesInitiales.length} bonnes affaires actives à Abidjan</span>
               <span>•</span>
@@ -138,8 +137,7 @@ export function HomeDjassaClient({
         </div>
       </section>
 
-      <BannierePromoOraimo />
-      {!aUnFiltreActif && (
+            {!aUnFiltreActif && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
           <CategoriesGrid
             categories={categoriesInitiales}
