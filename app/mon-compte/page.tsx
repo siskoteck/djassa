@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -171,12 +172,9 @@ export default function MonCompteDjassaPage() {
               >
                 <div className="flex items-center gap-3 min-w-0">
                   {Array.isArray(ann.photos) && ann.photos.length > 0 ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={String(ann.photos[0])}
+                                        <Image src={String(ann.photos[0])}
                       alt={ann.titre}
-                      className="w-14 h-14 rounded-xl object-cover border border-gray-200 shrink-0"
-                    />
+                      className="w-14 h-14 rounded-xl object-cover border border-gray-200 shrink-0" width={160} height={160} />
                   ) : (
                     <div className="w-14 h-14 rounded-xl bg-gray-100 flex items-center justify-center text-xs text-gray-400 shrink-0">
                       Sans photo

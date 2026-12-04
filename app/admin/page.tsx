@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { AdminResetPasswordBox } from "@/components/admin/AdminResetPasswordBox";
 import { AdminAjoutRapideAnnonce } from "@/components/admin/AdminAjoutRapideAnnonce";
 import { AdminPhotosAnnonceModal } from "@/components/admin/AdminPhotosAnnonceModal";
@@ -773,12 +774,9 @@ export default function AdminDjassaPage() {
                 className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm flex flex-col"
               >
                 <div className="h-36 bg-gray-900 relative">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={b.image_url}
+                                    <Image src={b.image_url}
                     alt={b.titre}
-                    className="w-full h-full object-cover opacity-80"
-                  />
+                    className="w-full h-full object-cover opacity-80" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   <span
                     className={`absolute top-2.5 left-2.5 text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
                       b.active

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
@@ -236,12 +237,9 @@ function ContenuBoutiqueVendeur() {
               >
                 <div className="h-48 bg-gray-100 relative">
                   {Array.isArray(art.photos) && art.photos.length > 0 ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={String(art.photos[0])}
+                                        <Image src={String(art.photos[0])}
                       alt={art.titre}
-                      className="w-full h-full object-cover"
-                    />
+                      className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">
                       Aucune photo

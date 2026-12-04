@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
@@ -296,12 +297,9 @@ function ContenuDetailAnnonce() {
           <div className="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm aspect-[4/3] relative flex items-center justify-center">
             {photos.length > 0 ? (
               <button type="button" onClick={() => setVisionneuseOuverte(true)} title="Agrandir la photo" className="w-full h-full block cursor-zoom-in relative group">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={String(photos[photoActive] || photos)}
+                                <Image src={String(photos[photoActive] || photos)}
                   alt={annonce.titre}
-                  className="w-full h-full object-contain bg-gray-900"
-                />
+                  className="w-full h-full object-contain bg-gray-900" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   <span className="absolute top-3 right-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">🔍 Agrandir</span>
                 </button>
             ) : (
@@ -330,12 +328,9 @@ function ContenuDetailAnnonce() {
                       : "border-gray-200 opacity-75 hover:opacity-100"
                   }`}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={url}
+                                    <Image src={url}
                     alt={`Miniature ${index + 1}`}
-                    className="w-full h-full object-cover"
-                  />
+                    className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                 </button>
               ))}
             </div>
@@ -533,12 +528,9 @@ function ContenuDetailAnnonce() {
               >
                 <div className="h-44 bg-gray-100 relative">
                   {Array.isArray(sim.photos) && sim.photos.length > 0 ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={String(sim.photos[0])}
+                                        <Image src={String(sim.photos[0])}
                       alt={sim.titre}
-                      className="w-full h-full object-cover"
-                    />
+                      className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">
                       Aucune photo
@@ -618,12 +610,9 @@ function ContenuDetailAnnonce() {
             onClick={(e) => e.stopPropagation()}
             className="max-w-5xl max-h-[88vh] flex flex-col items-center gap-3"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={String(photos[photoActive] || photos[0])}
+                        <Image src={String(photos[photoActive] || photos[0])}
               alt={annonce.titre}
-              className="max-h-[78vh] max-w-full object-contain rounded-2xl shadow-2xl"
-            />
+              className="max-h-[78vh] max-w-full object-contain rounded-2xl shadow-2xl" width={160} height={160} />
             <span className="text-xs font-bold text-gray-200 bg-white/15 px-3.5 py-1 rounded-full">
               Photo {photoActive + 1} / {photos.length} • Touchez à côté pour fermer
             </span>

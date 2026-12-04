@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -389,8 +390,7 @@ export default function MesAnnoncesPage() {
                                 idx === 0 ? "ring-2 ring-emerald-600" : "border border-gray-200"
                               }`}
                             >
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={url} alt="" className="w-full h-full object-cover" />
+                                                            <Image src={url} alt="" className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                               {idx === 0 && (
                                 <span className="absolute bottom-1 left-1 bg-emerald-600/95 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
                                   1re
@@ -415,8 +415,7 @@ export default function MesAnnoncesPage() {
                               key={blobUrl}
                               className="relative aspect-square w-full rounded-xl overflow-hidden border-2 border-emerald-500 bg-white"
                             >
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={blobUrl} alt="" className="w-full h-full object-cover" />
+                                                            <img src={blobUrl} alt="" className="w-full h-full object-cover" />
                               <button
                                 type="button"
                                 onClick={() => {
@@ -479,12 +478,9 @@ export default function MesAnnoncesPage() {
                   <div className="flex flex-col sm:flex-row gap-4 justify-between">
                     <div className="flex gap-3.5 min-w-0">
                       {Array.isArray(ann.photos) && ann.photos.length > 0 ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={String(ann.photos[0])}
+                                                <Image src={String(ann.photos[0])}
                           alt={ann.titre}
-                          className="w-24 h-24 rounded-xl object-cover border border-gray-200 shrink-0"
-                        />
+                          className="w-24 h-24 rounded-xl object-cover border border-gray-200 shrink-0" width={160} height={160} />
                       ) : (
                         <div className="w-24 h-24 rounded-xl bg-gray-100 flex items-center justify-center text-xs text-gray-400 shrink-0">
                           Aucune photo

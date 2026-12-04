@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -83,8 +84,7 @@ export function AdminPhotosAnnonceModal({
             }`}
             title="Toucher pour mettre en photo principale"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={url} alt="" className="w-full h-full object-cover" />
+                        <Image src={url} alt="" className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
             <button
               type="button"
               onClick={(e) => {
@@ -103,8 +103,7 @@ export function AdminPhotosAnnonceModal({
             key={blobUrl}
             className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-emerald-600"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={blobUrl} alt="" className="w-full h-full object-cover" />
+                        <img src={blobUrl} alt="" className="w-full h-full object-cover" />
             <button
               type="button"
               onClick={() => {
