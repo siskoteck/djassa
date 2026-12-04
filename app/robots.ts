@@ -5,11 +5,11 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/annonces", "/annonces/", "/mentions-legales", "/confidentialite", "/cgu", "/contact"],
+        allow: ["/", "/annonces", "/annonces/", "/marche/", "/mentions-legales", "/confidentialite", "/cgu", "/contact"],
         disallow: ["/admin", "/mon-compte", "/mon-profil", "/mes-annonces", "/api/", "/auth/"],
       },
     ],
-    sitemap: "https://djassa-xi.vercel.app",
+    sitemap: "https://djassa-xi.vercel.app/sitemap.xml",
     host: "https://djassa-xi.vercel.app",
   };
 }
