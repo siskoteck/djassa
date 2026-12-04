@@ -440,7 +440,7 @@ export default function PublierAnnonceDjassaPage() {
           <div className="space-y-5">
             <div className="bg-gray-50 border border-dashed border-gray-300 rounded-2xl p-5">
               <div className="flex items-center justify-between mb-3">
-                <label className="text-sm font-extrabold text-gray-900">
+                <label htmlFor="field-page-1" className="text-sm font-extrabold text-gray-900">
                   📸 Photos de l&apos;article ({fichiersPhotos.length}/8)
                 </label>
                 {fichiersPhotos.length < 8 && (
@@ -449,7 +449,7 @@ export default function PublierAnnonceDjassaPage() {
               </div>
 
               {fichiersPhotos.length < 8 && (
-                <input
+                <input id="field-page-1"
                   type="file"
                   accept="image/*"
                   multiple
@@ -471,7 +471,7 @@ export default function PublierAnnonceDjassaPage() {
                       <button
                         type="button"
                         onClick={() => retirerPhoto(idx)}
-                        className="absolute top-1 right-1 bg-red-600 text-white w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center shadow"
+                        className="absolute top-1 right-1 bg-red-600 text-white w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center shadow"
                       >
                         ✕
                       </button>
@@ -484,7 +484,7 @@ export default function PublierAnnonceDjassaPage() {
 
             <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5">
               <div className="flex items-center justify-between mb-3">
-                <label className="text-sm font-extrabold text-gray-900">
+                <label htmlFor="field-page-2" className="text-sm font-extrabold text-gray-900">
                   🎥 Vidéo (optionnel — 30 Mo max)
                 </label>
                 {videoFichier && (
@@ -495,7 +495,7 @@ export default function PublierAnnonceDjassaPage() {
               </div>
 
               {!videoApercu ? (
-                <input
+                <input id="field-page-2"
                   type="file"
                   accept="video/mp4,video/quicktime,video/webm"
                   onChange={handleSelectionVideo}
@@ -511,8 +511,8 @@ export default function PublierAnnonceDjassaPage() {
         {etape === 2 && (
           <div className="space-y-5">
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1.5">Titre de l&apos;annonce *</label>
-              <input
+              <label htmlFor="field-page-3" className="block text-sm font-bold text-gray-800 mb-1.5">Titre de l&apos;annonce *</label>
+              <input id="field-page-3"
                 type="text"
                 value={titre}
                 onChange={(e) => setTitre(e.target.value)}
@@ -521,8 +521,8 @@ export default function PublierAnnonceDjassaPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1.5">Prix (FCFA)</label>
-              <input
+              <label htmlFor="field-page-4" className="block text-sm font-bold text-gray-800 mb-1.5">Prix (FCFA)</label>
+              <input id="field-page-4"
                 type="text"
                 inputMode="numeric"
                 value={prix}
@@ -537,8 +537,8 @@ export default function PublierAnnonceDjassaPage() {
         {etape === 3 && (
           <div className="space-y-5">
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1.5">Catégorie *</label>
-              <select
+              <label htmlFor="field-page-5" className="block text-sm font-bold text-gray-800 mb-1.5">Catégorie *</label>
+              <select id="field-page-5"
                 value={categorieId}
                 onChange={(e) => setCategorieId(e.target.value)}
                 className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-3.5 text-base bg-white"
@@ -552,8 +552,8 @@ export default function PublierAnnonceDjassaPage() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1.5">État de l&apos;article *</label>
-              <select
+              <label htmlFor="field-page-6" className="block text-sm font-bold text-gray-800 mb-1.5">État de l&apos;article *</label>
+              <select id="field-page-6"
                 value={etat}
                 onChange={(e) => setEtat(e.target.value)}
                 className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-3.5 text-base bg-white"
@@ -569,8 +569,8 @@ export default function PublierAnnonceDjassaPage() {
         {etape === 4 && (
           <div className="space-y-5">
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1.5">Commune *</label>
-              <select
+              <label htmlFor="field-page-7" className="block text-sm font-bold text-gray-800 mb-1.5">Commune *</label>
+              <select id="field-page-7"
                 value={commune}
                 onChange={(e) => setCommune(e.target.value)}
                 className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-3.5 text-base bg-white"
@@ -581,8 +581,8 @@ export default function PublierAnnonceDjassaPage() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1.5">Quartier</label>
-              <input
+              <label htmlFor="field-page-8" className="block text-sm font-bold text-gray-800 mb-1.5">Quartier</label>
+              <input id="field-page-8"
                 type="text"
                 value={quartier}
                 onChange={(e) => setQuartier(e.target.value)}
@@ -591,8 +591,8 @@ export default function PublierAnnonceDjassaPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1.5">Numéro WhatsApp *</label>
-              <input
+              <label htmlFor="field-page-9" className="block text-sm font-bold text-gray-800 mb-1.5">Numéro WhatsApp *</label>
+              <input id="field-page-9"
                 type="tel"
                 inputMode="tel"
                 value={telephone}
@@ -610,8 +610,8 @@ export default function PublierAnnonceDjassaPage() {
         {etape === 5 && (
           <div className="space-y-5">
             <div>
-              <label className="block text-sm font-bold text-gray-800 mb-1.5">Description (optionnel)</label>
-              <textarea
+              <label htmlFor="field-page-10" className="block text-sm font-bold text-gray-800 mb-1.5">Description (optionnel)</label>
+              <textarea id="field-page-10"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={4}

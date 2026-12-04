@@ -175,13 +175,13 @@ export function AdminAjoutRapideAnnonce() {
       {ouvert && (
         <div className="mt-4 pt-4 border-t border-gray-100 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold text-gray-500">Modèles rapides :</span>
+            <span className="text-xs font-bold text-gray-500">Modèles rapides :</span>
             {MODELES_ORAIMO.map((m) => (
               <button
                 key={m.titre}
                 type="button"
                 onClick={() => appliquerModele(m)}
-                className="text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full transition"
+                className="text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full transition"
               >
                 ⚡ {m.titre.split(" ").slice(0, 4).join(" ")} ({m.prix.toLocaleString("fr-FR")} F)
               </button>

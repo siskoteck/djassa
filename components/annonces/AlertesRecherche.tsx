@@ -172,7 +172,7 @@ export function AlertesRecherche({
 
       {alertes.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-bold text-gray-500">
+          <span className="text-xs font-bold text-gray-500">
             Mes recherches sauvegardées :
           </span>
           {alertes.map((al) => {
@@ -207,7 +207,7 @@ export function AlertesRecherche({
                 >
                   <Search className="w-3 h-3 text-emerald-700" />
                   <span>{labelParts.join(" • ") || "Toutes annonces"}</span>
-                  <span className="bg-emerald-600 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">
+                  <span className="bg-emerald-600 text-white text-xs font-extrabold px-1.5 py-0.5 rounded-full">
                     {nb}
                   </span>
                 </button>

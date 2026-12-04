@@ -224,7 +224,7 @@ export function CatalogueAnnoncesClient({
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Filtres</span>
               {nbFiltresActifs > 0 && (
-                <span className="bg-emerald-600 text-white text-[10px] px-1.5 py-0.2 rounded-full">
+                <span className="bg-emerald-600 text-white text-xs px-1.5 py-0.2 rounded-full">
                   {nbFiltresActifs}
                 </span>
               )}

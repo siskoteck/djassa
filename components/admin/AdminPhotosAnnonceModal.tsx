@@ -119,9 +119,9 @@ export function AdminPhotosAnnonceModal({
         ))}
 
         {totalPhotos < 5 && (
-          <label className="w-11 h-11 rounded-lg border border-dashed border-emerald-500 bg-white text-emerald-700 flex items-center justify-center shrink-0 cursor-pointer text-base font-bold hover:bg-emerald-50">
+          <label htmlFor="field-adminphotosannoncemodal-1" className="w-11 h-11 rounded-lg border border-dashed border-emerald-500 bg-white text-emerald-700 flex items-center justify-center shrink-0 cursor-pointer text-base font-bold hover:bg-emerald-50">
             +
-            <input
+            <input id="field-adminphotosannoncemodal-1"
               type="file"
               accept="image/*"
               multiple
@@ -142,7 +142,7 @@ export function AdminPhotosAnnonceModal({
         <button
           type="button"
           onClick={onClose}
-          className="px-2.5 py-1 rounded-md bg-white border border-gray-300 text-gray-600 text-[10px] font-bold"
+          className="px-2.5 py-1 rounded-md bg-white border border-gray-300 text-gray-600 text-xs font-bold"
         >
           Annuler
         </button>
@@ -150,7 +150,7 @@ export function AdminPhotosAnnonceModal({
           type="button"
           disabled={saving}
           onClick={enregistrer}
-          className="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-[10px] font-extrabold disabled:opacity-50"
+          className="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-extrabold disabled:opacity-50"
         >
           {saving ? "..." : "OK"}
         </button>

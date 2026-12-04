@@ -106,7 +106,7 @@ export default function QrInscriptionDjassaPage() {
               Génération du QR Code...
             </div>
           )}
-          <p className="text-[11px] font-mono text-gray-500 break-all">{urlInscription}</p>
+          <p className="text-xs font-mono text-gray-500 break-all">{urlInscription}</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">

@@ -94,19 +94,19 @@ export function StatistiquesVisiteursAdmin({ couleur = "orange" }: { couleur?: "
 
       <div className="grid grid-cols-3 gap-3">
         <div className="bg-gray-50 rounded-xl p-3.5 border border-gray-100">
-          <p className="text-[11px] font-bold text-gray-500">Aujourd&apos;hui</p>
+          <p className="text-xs font-bold text-gray-500">Aujourd&apos;hui</p>
           <p className={`text-2xl font-black mt-0.5 ${accentText}`}>{aujourdhui}</p>
-          <p className="text-[11px] text-gray-400">visiteur(s)</p>
+          <p className="text-xs text-gray-400">visiteur(s)</p>
         </div>
         <div className="bg-gray-50 rounded-xl p-3.5 border border-gray-100">
-          <p className="text-[11px] font-bold text-gray-500">Hier</p>
+          <p className="text-xs font-bold text-gray-500">Hier</p>
           <p className="text-2xl font-black text-gray-900 mt-0.5">{hier}</p>
-          <p className="text-[11px] text-gray-400">visiteur(s)</p>
+          <p className="text-xs text-gray-400">visiteur(s)</p>
         </div>
         <div className="bg-gray-50 rounded-xl p-3.5 border border-gray-100">
-          <p className="text-[11px] font-bold text-gray-500">Cumul 7 jours</p>
+          <p className="text-xs font-bold text-gray-500">Cumul 7 jours</p>
           <p className="text-2xl font-black text-gray-900 mt-0.5">{total7j}</p>
-          <p className="text-[11px] text-gray-400">visites uniques</p>
+          <p className="text-xs text-gray-400">visites uniques</p>
         </div>
       </div>
 
@@ -116,7 +116,7 @@ export function StatistiquesVisiteursAdmin({ couleur = "orange" }: { couleur?: "
           const hauteurPct = Math.max(8, Math.round((j.visiteursUniques / maxJour) * 100));
           return (
             <div key={j.date} className="flex flex-col items-center gap-1 h-full justify-end">
-              <span className="text-[11px] font-extrabold text-gray-800">
+              <span className="text-xs font-extrabold text-gray-800">
                 {j.visiteursUniques}
               </span>
               <div
@@ -124,7 +124,7 @@ export function StatistiquesVisiteursAdmin({ couleur = "orange" }: { couleur?: "
                 className={`w-full max-w-[34px] rounded-t-lg transition-all ${accentBg}`}
                 title={`${j.label} : ${j.visiteursUniques} visiteur(s), ${j.pagesVues} page(s) vue(s)`}
               />
-              <span className="text-[10px] font-semibold text-gray-500 truncate max-w-full">
+              <span className="text-xs font-semibold text-gray-500 truncate max-w-full">
                 {j.label}
               </span>
             </div>
@@ -138,7 +138,7 @@ export function StatistiquesVisiteursAdmin({ couleur = "orange" }: { couleur?: "
           <div className="space-y-1">
             {topPages.map((p) => (
               <div key={p.chemin} className="flex items-center justify-between text-xs text-gray-600">
-                <span className="truncate font-mono text-[11px]">{p.chemin}</span>
+                <span className="truncate font-mono text-xs">{p.chemin}</span>
                 <span className="font-bold text-gray-900 shrink-0 ml-2">{p.vues} vues</span>
               </div>
             ))}

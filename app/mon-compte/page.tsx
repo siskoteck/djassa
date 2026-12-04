@@ -178,7 +178,7 @@ export default function MonCompteDjassaPage() {
                       className="w-14 h-14 rounded-xl object-cover border border-gray-200 shrink-0"
                     />
                   ) : (
-                    <div className="w-14 h-14 rounded-xl bg-gray-100 flex items-center justify-center text-[10px] text-gray-400 shrink-0">
+                    <div className="w-14 h-14 rounded-xl bg-gray-100 flex items-center justify-center text-xs text-gray-400 shrink-0">
                       Sans photo
                     </div>
                   )}
@@ -186,7 +186,7 @@ export default function MonCompteDjassaPage() {
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-0.5">
                       <span
-                        className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                        className={`text-xs font-extrabold px-2 py-0.5 rounded-full ${
                           ann.statut === "active"
                             ? "bg-emerald-100 text-emerald-800"
                             : "bg-gray-200 text-gray-700"
@@ -194,7 +194,7 @@ export default function MonCompteDjassaPage() {
                       >
                         {ann.statut === "active" ? "En ligne" : "Vendu"}
                       </span>
-                      <span className="text-[11px] text-gray-500">
+                      <span className="text-xs text-gray-500">
                         📍 {ann.commune}
                       </span>
                     </div>

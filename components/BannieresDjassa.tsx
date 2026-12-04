@@ -55,7 +55,7 @@ export function BannieresDjassa() {
         />
 
         <div className="relative z-10 p-6 sm:p-10 max-w-2xl text-white">
-          <span className="inline-block bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full mb-2 uppercase">
+          <span className="inline-block bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full mb-2 uppercase">
             Sélection DJASSA Abidjan
           </span>
           <h2 className="text-xl sm:text-3xl font-black leading-tight">

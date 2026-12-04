@@ -88,7 +88,7 @@ export function BoutonInstallerApp() {
           <button
             type="button"
             onClick={lancerInstallation}
-            className="bg-emerald-500 hover:bg-emerald-400 text-gray-950 text-[11px] font-black px-2.5 py-1 rounded-full transition shrink-0"
+            className="bg-emerald-500 hover:bg-emerald-400 text-gray-950 text-xs font-black px-2.5 py-1 rounded-full transition shrink-0"
           >
             {estIOS ? "Aide" : "Installer"}
           </button>

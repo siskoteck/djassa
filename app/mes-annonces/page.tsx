@@ -274,10 +274,10 @@ export default function MesAnnoncesPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="sm:col-span-2">
-                        <label className="block text-xs font-bold text-gray-700 mb-1">
+                        <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
                           Titre *
                         </label>
-                        <input
+                        <input id="field-page-1"
                           type="text"
                           required
                           value={editTitre}
@@ -287,10 +287,10 @@ export default function MesAnnoncesPage() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-gray-700 mb-1">
+                        <label htmlFor="field-page-2" className="block text-xs font-bold text-gray-700 mb-1">
                           Prix (FCFA)
                         </label>
-                        <input
+                        <input id="field-page-2"
                           type="number"
                           min={0}
                           value={editPrix}
@@ -302,10 +302,10 @@ export default function MesAnnoncesPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-xs font-bold text-gray-700 mb-1">
+                        <label htmlFor="field-page-3" className="block text-xs font-bold text-gray-700 mb-1">
                           État
                         </label>
-                        <select
+                        <select id="field-page-3"
                           value={editEtat}
                           onChange={(e) => setEditEtat(e.target.value)}
                           className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-white"
@@ -319,10 +319,10 @@ export default function MesAnnoncesPage() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-gray-700 mb-1">
+                        <label htmlFor="field-page-4" className="block text-xs font-bold text-gray-700 mb-1">
                           Commune
                         </label>
-                        <select
+                        <select id="field-page-4"
                           value={editCommune}
                           onChange={(e) => setEditCommune(e.target.value)}
                           className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-white"
@@ -336,10 +336,10 @@ export default function MesAnnoncesPage() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-gray-700 mb-1">
+                        <label htmlFor="field-page-5" className="block text-xs font-bold text-gray-700 mb-1">
                           Quartier
                         </label>
-                        <input
+                        <input id="field-page-5"
                           type="text"
                           value={editQuartier}
                           onChange={(e) => setEditQuartier(e.target.value)}
@@ -350,10 +350,10 @@ export default function MesAnnoncesPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-gray-700 mb-1">
+                      <label htmlFor="field-page-6" className="block text-xs font-bold text-gray-700 mb-1">
                         Description
                       </label>
-                      <textarea
+                      <textarea id="field-page-6"
                         rows={3}
                         value={editDescription}
                         onChange={(e) => setEditDescription(e.target.value)}
@@ -369,7 +369,7 @@ export default function MesAnnoncesPage() {
                           <span className="text-xs font-extrabold text-gray-800">
                             🖼️ Photos ({editPhotos.length + nouveauxFichiersPhotos.length}/5)
                           </span>
-                          <span className="text-[11px] text-gray-500">
+                          <span className="text-xs text-gray-500">
                             Cliquez sur une photo pour la mettre en 1re
                           </span>
                         </div>
@@ -402,7 +402,7 @@ export default function MesAnnoncesPage() {
                                   e.stopPropagation();
                                   setEditPhotos((prev) => prev.filter((_, i) => i !== idx));
                                 }}
-                                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 text-white text-[10px] flex items-center justify-center"
+                                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 text-white text-xs flex items-center justify-center"
                                 aria-label="Supprimer"
                               >
                                 ✕
@@ -423,7 +423,7 @@ export default function MesAnnoncesPage() {
                                   setNouveauxFichiersPhotos((prev) => prev.filter((_, i) => i !== idx));
                                   setNouveauxApercusPhotos((prev) => prev.filter((_, i) => i !== idx));
                                 }}
-                                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 text-white text-[10px] flex items-center justify-center"
+                                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 text-white text-xs flex items-center justify-center"
                                 aria-label="Retirer"
                               >
                                 ✕
@@ -432,10 +432,10 @@ export default function MesAnnoncesPage() {
                           ))}
 
                           {editPhotos.length + nouveauxFichiersPhotos.length < 5 && (
-                            <label className="aspect-square w-full rounded-xl border-2 border-dashed border-emerald-400 bg-white text-emerald-700 flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-50 transition">
+                            <label htmlFor="field-page-7" className="aspect-square w-full rounded-xl border-2 border-dashed border-emerald-400 bg-white text-emerald-700 flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-50 transition">
                               <span className="text-xl leading-none font-bold">+</span>
-                              <span className="text-[10px] font-bold mt-1">Ajouter</span>
-                              <input
+                              <span className="text-xs font-bold mt-1">Ajouter</span>
+                              <input id="field-page-7"
                                 type="file"
                                 accept="image/*"
                                 multiple
@@ -494,7 +494,7 @@ export default function MesAnnoncesPage() {
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5 mb-1">
                           <span
-                            className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
+                            className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
                               ann.statut === "active"
                                 ? "bg-emerald-100 text-emerald-800"
                                 : "bg-gray-200 text-gray-700"
@@ -505,7 +505,7 @@ export default function MesAnnoncesPage() {
                               : "✅ Vendu"}
                           </span>
                           {ann.booste && (
-                            <span className="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                            <span className="bg-amber-100 text-amber-800 text-xs font-extrabold px-2 py-0.5 rounded-full">
                               ⭐ À la une
                             </span>
                           )}

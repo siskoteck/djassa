@@ -22,7 +22,7 @@ export function BannierePromoOraimo() {
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center text-center px-4 bg-gradient-to-br from-[#141f11] to-[#090c0f]">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-lime-400">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-lime-400">
               100 % Original Oraimo • Treichville Abidjan
             </span>
             <p className="text-white font-black text-lg sm:text-2xl mt-1">

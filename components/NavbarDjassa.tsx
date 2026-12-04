@@ -86,7 +86,7 @@ function NavbarDjassaContenu() {
             <span className="text-2xl font-black tracking-tight text-emerald-600">
               DJASSA
             </span>
-            <span className="text-[11px] font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
               Abidjan
             </span>
           </Link>
@@ -178,7 +178,7 @@ function NavbarDjassaContenu() {
         aria-label="Navigation principale mobile"
         className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-200 px-2 py-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]"
       >
-        <div className="grid grid-cols-5 items-center text-[11px]">
+        <div className="grid grid-cols-5 items-center text-xs">
           <Link href="/" onClick={handleClicAccueil} className={styleOngletMobile("/")}>
             <span className="text-lg leading-none">🏠</span>
             <span>Accueil</span>
@@ -197,7 +197,7 @@ function NavbarDjassaContenu() {
             <span className="w-12 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg flex items-center justify-center text-2xl font-black border-4 border-white active:scale-95 transition">
               +
             </span>
-            <span className="text-[10px] font-extrabold text-emerald-700 mt-0.5">
+            <span className="text-xs font-extrabold text-emerald-700 mt-0.5">
               Vendre
             </span>
           </Link>

@@ -107,10 +107,10 @@ export default function RegisterDjassaPage() {
 
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1">
+            <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
               Nom ou nom de boutique *
             </label>
-            <input
+            <input id="field-page-1"
               type="text"
               required
               value={nom}
@@ -122,10 +122,10 @@ export default function RegisterDjassaPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">
+              <label htmlFor="field-page-2" className="block text-xs font-bold text-gray-700 mb-1">
                 Numéro WhatsApp *
               </label>
-              <input
+              <input id="field-page-2"
                 type="tel"
                 required
                 value={telephone}
@@ -136,10 +136,10 @@ export default function RegisterDjassaPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">
+              <label htmlFor="field-page-3" className="block text-xs font-bold text-gray-700 mb-1">
                 Commune *
               </label>
-              <select
+              <select id="field-page-3"
                 value={commune}
                 onChange={(e) => setCommune(e.target.value)}
                 className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm bg-white"
@@ -154,7 +154,7 @@ export default function RegisterDjassaPage() {
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-[11px] text-emerald-700 font-semibold">
+            <span className="text-xs text-emerald-700 font-semibold">
               Ce numéro remplira automatiquement votre contact WhatsApp.
             </span>
             <button
@@ -170,10 +170,10 @@ export default function RegisterDjassaPage() {
 
           {modeIdentifiant === "email" && (
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">
+              <label htmlFor="field-page-4" className="block text-xs font-bold text-gray-700 mb-1">
                 Adresse e-mail *
               </label>
-              <input
+              <input id="field-page-4"
                 type="email"
                 required
                 value={email}
@@ -185,11 +185,11 @@ export default function RegisterDjassaPage() {
           )}
 
           <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1">
+            <label htmlFor="field-page-5" className="block text-xs font-bold text-gray-700 mb-1">
               Mot de passe (6 caractères min.) *
             </label>
             <div className="relative">
-              <input
+              <input id="field-page-5"
                 type={afficherMdp ? "text" : "password"}
                 required
                 minLength={6}
@@ -209,11 +209,11 @@ export default function RegisterDjassaPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1">
+            <label htmlFor="field-page-6" className="block text-xs font-bold text-gray-700 mb-1">
               Confirmer le mot de passe *
             </label>
             <div className="relative">
-              <input
+              <input id="field-page-6"
                 type={afficherConfirmMdp ? "text" : "password"}
                 required
                 minLength={6}

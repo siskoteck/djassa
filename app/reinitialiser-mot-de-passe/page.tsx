@@ -107,10 +107,10 @@ export default function ReinitialiserMotDePassePage() {
             )}
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">
+              <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
                 Nouveau mot de passe (6 caractères min.) *
               </label>
-              <input
+              <input id="field-page-1"
                 type="password"
                 required
                 minLength={6}
@@ -122,10 +122,10 @@ export default function ReinitialiserMotDePassePage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">
+              <label htmlFor="field-page-2" className="block text-xs font-bold text-gray-700 mb-1">
                 Confirmer le nouveau mot de passe *
               </label>
-              <input
+              <input id="field-page-2"
                 type="password"
                 required
                 minLength={6}

@@ -247,7 +247,7 @@ function ContenuBoutiqueVendeur() {
                       Aucune photo
                     </div>
                   )}
-                  <span className="absolute top-2.5 left-2.5 bg-white/95 text-gray-800 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                  <span className="absolute top-2.5 left-2.5 bg-white/95 text-gray-800 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">
                     {art.etat}
                   </span>
                 </div>
@@ -327,10 +327,10 @@ function ContenuBoutiqueVendeur() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                  <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
                     Votre commentaire (optionnel)
                   </label>
-                  <textarea
+                  <textarea id="field-page-1"
                     rows={3}
                     value={commentaireAvis}
                     onChange={(e) => setCommentaireAvis(e.target.value)}

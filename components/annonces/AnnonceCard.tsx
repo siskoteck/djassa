@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -66,12 +67,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
         <div className="relative h-48 bg-gray-100 overflow-hidden">
           {photoPrincipale ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={photoPrincipale}
-              alt={annonce.titre}
-              loading="lazy" decoding="async"
-              className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-            />
+            <Image src={photoPrincipale} alt={annonce.titre} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center text-gray-400 text-xs gap-1">
               <span className="text-2xl">📷</span>
@@ -82,11 +78,11 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
           {/* Badges haut-gauche */}
           <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 pr-9">
             {annonce.booste && (
-              <span className="animate-djassa-glow bg-amber-400 text-gray-950 text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-xs">
+              <span className="animate-djassa-glow bg-amber-400 text-gray-950 text-xs font-black px-2.5 py-0.5 rounded-full shadow-xs">
                 ⭐ À la une
               </span>
             )}
-            <span className="bg-white/95 backdrop-blur-xs text-gray-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+            <span className="bg-white/95 backdrop-blur-xs text-gray-800 text-xs font-bold px-2.5 py-0.5 rounded-full shadow-xs">
               {annonce.etat}
             </span>
           </div>
@@ -94,7 +90,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
           {/* Compteur photos & vidéo en bas de l'image */}
           <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
             {estNouveau ? (
-              <span className="bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow-xs">
+              <span className="bg-emerald-600 text-white text-xs font-extrabold px-2 py-0.5 rounded-md shadow-xs">
                 ✨ Nouveau
               </span>
             ) : (
@@ -103,12 +99,12 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
 
             <div className="flex items-center gap-1">
               {annonce.video_url && (
-                <span className="bg-black/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                <span className="bg-black/75 text-white text-xs font-bold px-2 py-0.5 rounded-md">
                   🎥 Vidéo
                 </span>
               )}
               {photos.length > 1 && (
-                <span className="bg-black/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                <span className="bg-black/75 text-white text-xs font-bold px-2 py-0.5 rounded-md">
                   📷 {photos.length}
                 </span>
               )}
@@ -126,7 +122,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
             </h3>
           </div>
 
-          <div className="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2 text-[11px] text-gray-500">
+          <div className="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2 text-xs text-gray-500">
             <span className="truncate font-medium">
               📍 {annonce.commune}
               {annonce.quartier ? ` • ${annonce.quartier}` : ""}

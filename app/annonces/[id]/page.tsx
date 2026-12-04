@@ -302,7 +302,7 @@ function ContenuDetailAnnonce() {
                   alt={annonce.titre}
                   className="w-full h-full object-contain bg-gray-900"
                 />
-                  <span className="absolute top-3 right-3 bg-black/65 text-white text-[11px] font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">🔍 Agrandir</span>
+                  <span className="absolute top-3 right-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">🔍 Agrandir</span>
                 </button>
             ) : (
               <div className="text-gray-400 text-sm font-medium">
@@ -544,7 +544,7 @@ function ContenuDetailAnnonce() {
                       Aucune photo
                     </div>
                   )}
-                  <span className="absolute top-2.5 left-2.5 bg-white/95 text-gray-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">
+                  <span className="absolute top-2.5 left-2.5 bg-white/95 text-gray-800 text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm">
                     {sim.etat}
                   </span>
                 </div>

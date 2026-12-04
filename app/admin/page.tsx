@@ -617,7 +617,7 @@ export default function AdminDjassaPage() {
                   <div>
                     <div className="flex items-center gap-2">
                       {!m.lu && (
-                        <span className="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">
+                        <span className="bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">
                           NOUVEAU
                         </span>
                       )}
@@ -683,10 +683,10 @@ export default function AdminDjassaPage() {
             <form onSubmit={handleAjouterBanniere} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                  <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
                     Titre principal de la bannière *
                   </label>
-                  <input
+                  <input id="field-page-1"
                     type="text"
                     required
                     value={banTitre}
@@ -697,10 +697,10 @@ export default function AdminDjassaPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                  <label htmlFor="field-page-2" className="block text-xs font-bold text-gray-700 mb-1">
                     Sous-titre (optionnel)
                   </label>
-                  <input
+                  <input id="field-page-2"
                     type="text"
                     value={banSousTitre}
                     onChange={(e) => setBanSousTitre(e.target.value)}
@@ -712,10 +712,10 @@ export default function AdminDjassaPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                  <label htmlFor="field-page-3" className="block text-xs font-bold text-gray-700 mb-1">
                     Image de la bannière *
                   </label>
-                  <input
+                  <input id="field-page-3"
                     type="file"
                     accept="image/*"
                     required
@@ -728,10 +728,10 @@ export default function AdminDjassaPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                  <label htmlFor="field-page-4" className="block text-xs font-bold text-gray-700 mb-1">
                     Lien de redirection
                   </label>
-                  <input
+                  <input id="field-page-4"
                     type="text"
                     value={banLien}
                     onChange={(e) => setBanLien(e.target.value)}
@@ -741,10 +741,10 @@ export default function AdminDjassaPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">
+                  <label htmlFor="field-page-5" className="block text-xs font-bold text-gray-700 mb-1">
                     Texte du bouton
                   </label>
-                  <input
+                  <input id="field-page-5"
                     type="text"
                     value={banTexteBtn}
                     onChange={(e) => setBanTexteBtn(e.target.value)}
@@ -780,7 +780,7 @@ export default function AdminDjassaPage() {
                     className="w-full h-full object-cover opacity-80"
                   />
                   <span
-                    className={`absolute top-2.5 left-2.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
+                    className={`absolute top-2.5 left-2.5 text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
                       b.active
                         ? "bg-emerald-600 text-white"
                         : "bg-gray-200 text-gray-800"
@@ -800,7 +800,7 @@ export default function AdminDjassaPage() {
                         {b.sous_titre}
                       </p>
                     )}
-                    <p className="text-[11px] text-gray-400 mt-1">
+                    <p className="text-xs text-gray-400 mt-1">
                       Lien : {b.lien_url || "/annonces"}
                     </p>
                   </div>

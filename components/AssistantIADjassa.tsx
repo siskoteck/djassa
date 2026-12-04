@@ -78,7 +78,7 @@ export function AssistantIADjassa() {
               <span className="text-lg">✨</span>
               <div>
                 <p className="text-xs font-extrabold">Assistant IA DJASSA</p>
-                <p className="text-[10px] text-emerald-100">
+                <p className="text-xs text-emerald-100">
                   Aide achat &amp; estimation FCFA
                 </p>
               </div>

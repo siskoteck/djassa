@@ -113,10 +113,10 @@ export default function ConnexionDjassaPage() {
 
         <form onSubmit={handleConnexion} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1">
+            <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
               Adresse e-mail ou Numéro de téléphone *
             </label>
-            <input
+            <input id="field-page-1"
               type="text"
               required
               value={identifiant}
@@ -127,11 +127,11 @@ export default function ConnexionDjassaPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-gray-700 mb-1">
+            <label htmlFor="field-page-2" className="block text-xs font-bold text-gray-700 mb-1">
               Mot de passe
             </label>
             <div className="relative">
-              <input
+              <input id="field-page-2"
                 type={afficherMdp ? "text" : "password"}
                 required
                 value={password}
