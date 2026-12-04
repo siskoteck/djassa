@@ -7,6 +7,7 @@ export const revalidate = 60;
 async function chargerDonneesAccueil(): Promise<{
   categories: Categorie[];
   annonces: Annonce[];
+  totalAnnonces: number;
 }> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
@@ -14,33 +15,36 @@ async function chargerDonneesAccueil(): Promise<{
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !key) {
-    return { categories: [], annonces: [] };
+    return { categories: [], annonces: [], totalAnnonces: 0 };
   }
 
   const sb = createClient(url, key);
   const [resCat, resAnn] = await Promise.all([
-    sb.from("categories").select("*").order("id"),
+    sb.from("categories").select("id, nom, icone").order("id"),
     sb
       .from("annonces")
-      .select("*")
+      .select("*", { count: "exact" })
       .or("statut.eq.active,statut.is.null")
       .order("booste", { ascending: false })
       .order("created_at", { ascending: false })
-      .limit(36),
+      .range(0, 35),
   ]);
 
+  const liste = (resAnn.data as Annonce[]) || [];
   return {
     categories: (resCat.data as Categorie[]) || [],
-    annonces: (resAnn.data as Annonce[]) || [],
+    annonces: liste,
+    totalAnnonces: typeof resAnn.count === "number" ? resAnn.count : liste.length,
   };
 }
 
 export default async function HomeDjassaPage() {
-  const { categories, annonces } = await chargerDonneesAccueil();
+  const { categories, annonces, totalAnnonces } = await chargerDonneesAccueil();
   return (
     <HomeDjassaClient
       categoriesInitiales={categories}
       annoncesInitiales={annonces}
+      totalAnnonces={totalAnnonces}
     />
   );
 }

@@ -25,10 +25,13 @@ const COMMUNES_POPULAIRES = [
 export function HomeDjassaClient({
   categoriesInitiales,
   annoncesInitiales,
+  totalAnnonces,
 }: {
   categoriesInitiales: Categorie[];
   annoncesInitiales: Annonce[];
+  totalAnnonces?: number;
 }) {
+  const totalActif = typeof totalAnnonces === "number" ? totalAnnonces : annoncesInitiales.length;
   const [recherche, setRecherche] = useState("");
   const [commune, setCommune] = useState("Toutes");
   const [categorieId, setCategorieId] = useState<number | "Toutes">("Toutes");
@@ -100,7 +103,7 @@ export function HomeDjassaClient({
 
                 {!aUnFiltreActif && (
             <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-emerald-100 font-semibold">
-              <span>{annoncesInitiales.length} bonnes affaires actives à Abidjan</span>
+              <span>{totalActif} bonnes affaires actives à Abidjan</span>
               <span>•</span>
               <span>Publication 100 % gratuite</span>
               <span>•</span>
@@ -172,7 +175,7 @@ export function HomeDjassaClient({
             <h2 className="text-lg sm:text-xl font-black text-gray-900">
               {aUnFiltreActif
                 ? `Résultats filtrés (${annoncesFiltrees.length})`
-                : `Bonnes affaires récentes (${annoncesFiltrees.length})`}
+                : `Bonnes affaires récentes (${totalActif})`}
             </h2>
             {aUnFiltreActif && (
               <button

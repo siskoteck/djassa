@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
+import { supabase } from "@/lib/supabase";
 import { COMMUNES_ABIDJAN, ETATS_ARTICLE } from "@/lib/constantes";
 import { AnnonceCard } from "@/components/annonces/AnnonceCard";
 import { EmptyAnnonces } from "@/components/annonces/EmptyAnnonces";
@@ -11,10 +12,16 @@ import type { Annonce, Categorie } from "@/lib/types";
 export function CatalogueAnnoncesClient({
   annoncesInitiales,
   categoriesInitiales,
+  totalAnnonces,
 }: {
   annoncesInitiales: Annonce[];
   categoriesInitiales: Categorie[];
+  totalAnnonces?: number;
 }) {
+  const [annoncesListe, setAnnoncesListe] = useState<Annonce[]>(annoncesInitiales);
+  const [chargementSuite, setChargementSuite] = useState(false);
+  const totalActif = typeof totalAnnonces === "number" ? totalAnnonces : annoncesListe.length;
+  const aPlusDAnnonces = annoncesListe.length < totalActif;
   const [filtresOuverts, setFiltresOuverts] = useState(false);
   const [recherche, setRecherche] = useState("");
   const [commune, setCommune] = useState("Toutes");
@@ -28,7 +35,7 @@ export function CatalogueAnnoncesClient({
     const minNum = prixMin ? parseInt(prixMin.replace(/\D/g, ""), 10) : null;
     const maxNum = prixMax ? parseInt(prixMax.replace(/\D/g, ""), 10) : null;
 
-    return annoncesInitiales
+    return annoncesListe
       .filter((a) => {
         const terme = recherche.trim().toLowerCase();
         const matchRecherche =
@@ -66,13 +73,38 @@ export function CatalogueAnnoncesClient({
         if (a.booste !== b.booste) return a.booste ? -1 : 1;
         return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
       });
-  }, [annoncesInitiales, recherche, commune, categorieId, etatFiltre, prixMin, prixMax, tri]);
+  }, [annoncesListe, recherche, commune, categorieId, etatFiltre, prixMin, prixMax, tri]);
   const nbFiltresActifs =
     (commune !== "Toutes" ? 1 : 0) +
     (categorieId !== "Toutes" ? 1 : 0) +
     (etatFiltre !== "Tous" ? 1 : 0) +
     (prixMin ? 1 : 0) +
     (prixMax ? 1 : 0);
+
+
+  async function chargerPlusAnnonces() {
+    if (chargementSuite || !aPlusDAnnonces) return;
+    setChargementSuite(true);
+    const debut = annoncesListe.length;
+    const fin = debut + 35;
+
+    const { data, error } = await supabase
+      .from("annonces")
+      .select("*")
+      .or("statut.eq.active,statut.is.null")
+      .order("booste", { ascending: false })
+      .order("created_at", { ascending: false })
+      .range(debut, fin);
+
+    if (!error && Array.isArray(data) && data.length > 0) {
+      setAnnoncesListe((prev) => {
+        const ids = new Set(prev.map((x) => x.id));
+        const nouvelles = (data as Annonce[]).filter((x) => !ids.has(x.id));
+        return [...prev, ...nouvelles];
+      });
+    }
+    setChargementSuite(false);
+  }
 
   function reinitialiserTout() {
     setRecherche("");
@@ -207,7 +239,7 @@ export function CatalogueAnnoncesClient({
             </div>
 
             <AlertesRecherche
-              annonces={annoncesInitiales}
+              annonces={annoncesListe}
               categories={categoriesInitiales}
               recherche={recherche}
               commune={commune}
@@ -226,7 +258,7 @@ export function CatalogueAnnoncesClient({
 
       <div className="flex items-center justify-between gap-2 mb-3">
         <h1 className="text-sm sm:text-base font-black text-gray-900">
-          {annoncesFiltrees.length} annonce(s) disponible(s) à Abidjan
+          {nbFiltresActifs > 0 || recherche.trim() ? `${annoncesFiltrees.length} résultat(s) trouvé(s)` : `${totalActif} annonce(s) disponible(s) à Abidjan`}
         </h1>
         {(nbFiltresActifs > 0 || recherche) && (
           <button
