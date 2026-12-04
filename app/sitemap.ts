@@ -37,8 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [resCats, resAnnonces] = await Promise.all([
     sb.from("categories").select("id, nom").order("id"),
     sb
-      .from("annonces").eq("statut", "active")
-      .select("id, created_at")
+      .from("annonces")
+      .select("id, created_at").eq("statut", "active")
       .order("created_at", { ascending: false })
       .limit(1000),
   ]);
