@@ -1,4 +1,5 @@
 "use client";
+import { normaliserNumeroCI, resoudreEmailIdentifiantDjassa } from "@/lib/identite";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -6,12 +7,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { COMMUNES_ABIDJAN } from "@/lib/constantes";
 
-function normaliserNumeroCI(saisie: string): string {
-  const chiffres = saisie.replace(/\D/g, "");
-  if (chiffres.startsWith("225") && chiffres.length >= 13) return chiffres;
-  if (chiffres.length === 10) return "225" + chiffres;
-  return chiffres;
-}
+
 
 export default function RegisterDjassaPage() {
   const router = useRouter();

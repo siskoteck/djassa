@@ -1,18 +1,8 @@
+import { normaliserNumeroCI, resoudreEmailIdentifiantDjassa } from "@/lib/identite";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
-function resoudreEmailDjassa(saisie: string): string {
-  const val = saisie.trim();
-  if (val.includes("@")) return val.toLowerCase();
-  const chiffres = val.replace(/\D/g, "");
-  const norm =
-    chiffres.startsWith("225") && chiffres.length >= 13
-      ? chiffres
-      : chiffres.length === 10
-      ? "225" + chiffres
-      : chiffres;
-  return `${norm}@whatsapp.djassa.ci`;
-}
+
 
 export async function POST(req: Request) {
   const authHeader = req.headers.get("authorization") || "";
@@ -65,7 +55,7 @@ export async function POST(req: Request) {
   });
 
   // Vérifier d'abord via la fonction RPC si le numéro est lié à un e-mail personnalisé
-  let emailCible = resoudreEmailDjassa(identifiant);
+  let emailCible = resoudreEmailIdentifiantDjassa(identifiant);
   if (!identifiant.includes("@")) {
     const chiffres = identifiant.replace(/\D/g, "");
     const { data: emailRpc } = await sbAdmin.rpc("resoudre_email_par_telephone", {

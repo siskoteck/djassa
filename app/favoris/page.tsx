@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
+import { chargerFavorisSynchronises } from "@/lib/favorisSync";
 import { basculerFavoriId, obtenirFavorisIds } from "@/lib/favoris";
 import { AnnonceCard } from "@/components/annonces/AnnonceCard";
 import { AnnonceSkeleton } from "@/components/annonces/AnnonceSkeleton";
