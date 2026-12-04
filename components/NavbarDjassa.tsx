@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BoutonInstallerApp } from "@/components/BoutonInstallerApp";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -82,14 +83,17 @@ function NavbarDjassaContenu() {
       {/* Barre supérieure (Desktop + Mobile épuré) */}
       <header className="bg-white/95 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          <Link href="/" onClick={handleClicAccueil} className="flex items-center gap-2 shrink-0">
-            <span className="text-2xl font-black tracking-tight text-emerald-600">
-              DJASSA
-            </span>
-            <span className="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
-              Abidjan
-            </span>
-          </Link>
+          <div className="flex items-center gap-2 shrink-0">
+            <Link href="/" onClick={handleClicAccueil} className="flex items-center gap-1.5">
+              <span className="text-2xl font-black tracking-tight text-emerald-600">
+                DJASSA
+              </span>
+              <span className="hidden sm:inline-block text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                Abidjan
+              </span>
+            </Link>
+            <BoutonInstallerApp />
+          </div>
 
           {/* Navigation Desktop */}
           <nav className="hidden md:flex items-center gap-1.5 text-sm">

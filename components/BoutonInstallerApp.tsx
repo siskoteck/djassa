@@ -62,19 +62,21 @@ export function BoutonInstallerApp() {
 
   return (
     <>
-      <div className="inline-flex items-center gap-1.5">
+      <div className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50/90 p-0.5 shadow-2xs">
         <button
           type="button"
           onClick={() => (deferredPrompt ? lancerInstallationNative() : setModaleOuverte(true))}
-          className="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition cursor-pointer"
+          title="Installer l'application DJASSA Abidjan"
+          className="inline-flex items-center gap-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold px-2.5 py-1 rounded-full transition cursor-pointer"
         >
-          <Download className="w-3.5 h-3.5" />
-          <span>Installer l&apos;app</span>
+          <Download className="w-3 h-3" />
+          <span>App</span>
         </button>
         <Link
           href="/installer"
-          title="QR Code d'installation de l'application DJASSA"
-          className="inline-flex items-center justify-center bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 p-1.5 rounded-full transition"
+          title="QR Code d'installation DJASSA"
+          aria-label="QR Code d'installation DJASSA"
+          className="inline-flex items-center justify-center text-emerald-800 hover:bg-emerald-100 px-1.5 py-1 rounded-full transition"
         >
           <QrCode className="w-3.5 h-3.5" />
         </Link>
