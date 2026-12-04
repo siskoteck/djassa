@@ -1,108 +1,167 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Download, Share, PlusSquare, X, QrCode, Smartphone } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-function abonnerVide() {
-  return () => {};
-}
-
 export function BoutonInstallerApp() {
-  const [deferredPrompt, setDeferredPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
-  const [installeMaintenant, setInstalleMaintenant] = useState(false);
-  const [aideIOSVisible, setAideIOSVisible] = useState(false);
-  const [masque, setMasque] = useState<boolean>(() =>
-    typeof window !== "undefined"
-      ? sessionStorage.getItem("djassa_pwa_masque") === "1"
-      : false
-  );
-
-  const estStandalone = useSyncExternalStore(
-    abonnerVide,
-    () => window.matchMedia("(display-mode: standalone)").matches,
-    () => true
-  );
-
-  const estIOS = useSyncExternalStore(
-    abonnerVide,
-    () => /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase()),
-    () => false
-  );
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [modaleOuverte, setModaleOuverte] = useState(false);
+  const [estInstalle, setEstInstalle] = useState(false);
+  const [estIOS, setEstIOS] = useState(false);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
 
-    const handleBeforeInstall = (e: Event) => {
+    const standalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+    if (standalone) {
+      setEstInstalle(true);
+      return;
+    }
+
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    setEstIOS(ios);
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("install") === "1") {
+      setModaleOuverte(true);
+    }
+
+    function onBeforeInstallPrompt(e: Event) {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-    };
+    }
 
-    window.addEventListener("beforeinstallprompt", handleBeforeInstall);
-    return () => {
-      window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
-    };
+    window.addEventListener("beforeinstallprompt", onBeforeInstallPrompt);
+    return () => window.removeEventListener("beforeinstallprompt", onBeforeInstallPrompt);
   }, []);
 
-  if (
-    estStandalone ||
-    installeMaintenant ||
-    masque ||
-    (!deferredPrompt && !estIOS)
-  ) {
-    return null;
-  }
-
-  function fermerBanniere() {
-    setMasque(true);
-    sessionStorage.setItem("djassa_pwa_masque", "1");
-  }
-
-  async function lancerInstallation() {
-    if (deferredPrompt) {
-      await deferredPrompt.prompt();
-      const choix = await deferredPrompt.userChoice;
-      if (choix.outcome === "accepted") {
-        setInstalleMaintenant(true);
-      }
-      setDeferredPrompt(null);
-    } else if (estIOS) {
-      setAideIOSVisible((prev) => !prev);
+  async function lancerInstallationNative() {
+    if (!deferredPrompt) return;
+    await deferredPrompt.prompt();
+    const choix = await deferredPrompt.userChoice;
+    if (choix.outcome === "accepted") {
+      setEstInstalle(true);
+      setModaleOuverte(false);
     }
+    setDeferredPrompt(null);
   }
+
+  if (estInstalle) return null;
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-3 sm:right-6 z-40 max-w-[270px]">
-      <div className="bg-emerald-950/95 backdrop-blur-md text-white rounded-full pl-3.5 pr-2 py-1.5 shadow-lg border border-emerald-700/80 flex items-center gap-2">
-        <span className="text-xs font-bold text-emerald-100 truncate">
-          📲 {aideIOSVisible ? "Partager → Écran d'accueil" : "App DJASSA"}
-        </span>
-
-        {!aideIOSVisible && (
-          <button
-            type="button"
-            onClick={lancerInstallation}
-            className="bg-emerald-500 hover:bg-emerald-400 text-gray-950 text-xs font-black px-2.5 py-1 rounded-full transition shrink-0"
-          >
-            {estIOS ? "Aide" : "Installer"}
-          </button>
-        )}
-
+    <>
+      <div className="inline-flex items-center gap-1.5">
         <button
           type="button"
-          onClick={fermerBanniere}
-          aria-label="Fermer"
-          className="w-6 h-6 rounded-full hover:bg-white/10 text-emerald-300 hover:text-white text-xs font-bold flex items-center justify-center shrink-0"
+          onClick={() => (deferredPrompt ? lancerInstallationNative() : setModaleOuverte(true))}
+          className="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition cursor-pointer"
         >
-          ✕
+          <Download className="w-3.5 h-3.5" />
+          <span>Installer l&apos;app</span>
         </button>
+        <Link
+          href="/installer"
+          title="QR Code d'installation de l'application DJASSA"
+          className="inline-flex items-center justify-center bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 p-1.5 rounded-full transition"
+        >
+          <QrCode className="w-3.5 h-3.5" />
+        </Link>
       </div>
-    </div>
+
+      {modaleOuverte && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+          <div className="bg-white w-full max-w-md rounded-3xl border border-gray-200 p-6 shadow-2xl relative">
+            <button
+              type="button"
+              onClick={() => setModaleOuverte(false)}
+              aria-label="Fermer la fenêtre d'installation"
+              className="absolute top-4 right-4 text-gray-500 hover:text-gray-900 p-1.5 rounded-full hover:bg-gray-100 cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center font-black text-base shadow-sm">
+                DJASSA
+              </div>
+              <div>
+                <h2 className="text-base font-extrabold text-gray-900">
+                  Installer DJASSA Abidjan
+                </h2>
+                <p className="text-xs text-gray-600">
+                  Achats &amp; bonnes affaires en 1 clic • Mode hors-ligne
+                </p>
+              </div>
+            </div>
+
+            {deferredPrompt ? (
+              <div className="space-y-3">
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Installez l&apos;application officielle <strong>DJASSA Abidjan</strong> sur votre téléphone en un seul clic (sans passer par le Play Store).
+                </p>
+                <button
+                  type="button"
+                  onClick={lancerInstallationNative}
+                  className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl transition flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                >
+                  <Smartphone className="w-4 h-4" />
+                  <span>Installer DJASSA maintenant</span>
+                </button>
+              </div>
+            ) : estIOS ? (
+              <ol className="space-y-2.5 text-xs sm:text-sm text-gray-700 bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                <li className="flex items-center gap-2">
+                  <Share className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>1. Appuyez sur le bouton <strong>Partager</strong> en bas de Safari.</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <PlusSquare className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>2. Choisissez <strong>Sur l&apos;écran d&apos;accueil</strong>.</span>
+                </li>
+                <li>3. Appuyez sur <strong>Ajouter</strong> en haut à droite.</li>
+              </ol>
+            ) : (
+              <div className="space-y-2.5 text-xs sm:text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-2xl p-4">
+                <p>
+                  Dans le menu de votre navigateur (<strong>⋮</strong> en haut à droite), sélectionnez{" "}
+                  <strong>« Ajouter à l&apos;écran d&apos;accueil »</strong> ou{" "}
+                  <strong>« Installer l&apos;application »</strong>.
+                </p>
+              </div>
+            )}
+
+            <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+              <Link
+                href="/installer"
+                onClick={() => setModaleOuverte(false)}
+                className="text-emerald-700 font-bold hover:underline inline-flex items-center gap-1"
+              >
+                <QrCode className="w-3.5 h-3.5" />
+                <span>Afficher le QR Code d&apos;installation</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setModaleOuverte(false)}
+                className="text-gray-600 font-semibold hover:text-gray-900 cursor-pointer"
+              >
+                Plus tard
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
