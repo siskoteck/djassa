@@ -24,7 +24,6 @@ async function resoudreMarcheSlug(slug: string): Promise<{
 } | null> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !key) return null;
@@ -92,7 +91,7 @@ export default async function MarcheCommunePage({
   }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const key = (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)!;
+  const key = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)!;
   const sb = createClient(url, key);
 
   const { data } = await sb
