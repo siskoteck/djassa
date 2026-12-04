@@ -228,7 +228,7 @@ function ContenuDetailAnnonce() {
       },
     ]);
     setSignale(true);
-    alert("Merci ! Votre signalement a été transmis à l'administrateur DJASSA.");
+    console.warn("Merci ! Votre signalement a été transmis à l'administrateur DJASSA.");
   }
   if (loading) {
     return (

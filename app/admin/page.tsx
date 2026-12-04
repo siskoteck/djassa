@@ -200,7 +200,7 @@ export default function AdminDjassaPage() {
   async function handleAjouterBanniere(e: React.FormEvent) {
     e.preventDefault();
     if (!banTitre.trim() || !banFichier) {
-      alert("Veuillez renseigner un titre et sélectionner une image.");
+      console.warn("Veuillez renseigner un titre et sélectionner une image.");
       return;
     }
 
@@ -246,7 +246,7 @@ export default function AdminDjassaPage() {
       setBanFichier(null);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Erreur upload bannière";
-      alert(msg);
+      console.warn(msg);
     } finally {
       setBanEnvoi(false);
     }

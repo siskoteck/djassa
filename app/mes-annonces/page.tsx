@@ -100,7 +100,7 @@ export default function MesAnnoncesPage() {
         .upload(chemin, compresse, { contentType: "image/jpeg", upsert: true });
 
       if (upErr) {
-        alert("Erreur envoi photo : " + upErr.message);
+        console.warn("Erreur envoi photo : " + upErr.message);
         setSavingEdit(false);
         return;
       }
@@ -137,7 +137,7 @@ export default function MesAnnoncesPage() {
       setAnnonceEnEdition(null);
       router.refresh();
     } else {
-      alert("Erreur lors de la modification : " + error.message);
+      console.warn("Erreur lors de la modification : " + error.message);
     }
     setSavingEdit(false);
   }

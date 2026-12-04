@@ -57,7 +57,7 @@ export function SecuriteCompteVendeur({ emailUser }: { emailUser: string }) {
       "Pour confirmer la suppression définitive, tapez SUPPRIMER en majuscules :"
     );
     if (saisie !== "SUPPRIMER") {
-      alert("Suppression annulée.");
+      console.warn("Suppression annulée.");
       return;
     }
 
@@ -65,13 +65,13 @@ export function SecuriteCompteVendeur({ emailUser }: { emailUser: string }) {
     const { error } = await supabase.rpc("supprimer_mon_compte");
 
     if (error) {
-      alert("Erreur lors de la suppression du compte : " + error.message);
+      console.warn("Erreur lors de la suppression du compte : " + error.message);
       setSuppressionEnCours(false);
       return;
     }
 
     await supabase.auth.signOut();
-    alert("Votre compte DJASSA et toutes vos annonces ont été supprimés.");
+    console.warn("Votre compte DJASSA et toutes vos annonces ont été supprimés.");
     router.push("/");
     router.refresh();
   }

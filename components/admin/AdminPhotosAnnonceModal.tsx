@@ -40,7 +40,7 @@ export function AdminPhotosAnnonceModal({
         .upload(chemin, compresse, { contentType: "image/jpeg", upsert: true });
 
       if (upErr) {
-        alert("Erreur photo : " + upErr.message);
+        console.warn("Erreur photo : " + upErr.message);
         setSaving(false);
         return;
       }
@@ -58,7 +58,7 @@ export function AdminPhotosAnnonceModal({
     setSaving(false);
 
     if (error) {
-      alert("Erreur : " + error.message);
+      console.warn("Erreur : " + error.message);
       return;
     }
 
