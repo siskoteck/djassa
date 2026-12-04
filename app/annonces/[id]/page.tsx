@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/siteUrl";
-import { DetailAnnonceDjassaClient } from "@/components/annonces/DetailAnnonceDjassaClient";
+import DetailAnnonceDjassaClient from "@/components/annonces/DetailAnnonceDjassaClient";
 
 export async function generateMetadata({
   params,
