@@ -1,3 +1,4 @@
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/siteUrl";
@@ -11,7 +12,7 @@ export async function generateMetadata({
   const { id } = await params;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
+    SUPABASE_PUBLIC_KEY ??
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
   if (!url || !key) {

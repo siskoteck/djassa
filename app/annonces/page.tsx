@@ -1,3 +1,4 @@
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import { createClient } from "@supabase/supabase-js";
 import { CatalogueAnnoncesClient } from "@/components/annonces/CatalogueAnnoncesClient";
 import type { Annonce, Categorie } from "@/lib/types";
@@ -11,7 +12,7 @@ async function chargerCatalogueServeur(): Promise<{
 }> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    SUPABASE_PUBLIC_KEY;
 
   if (!url || !key) {
     return { categories: [], annonces: [], totalAnnonces: 0 };

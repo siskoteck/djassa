@@ -1,3 +1,4 @@
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import { normaliserNumeroCI, resoudreEmailIdentifiantDjassa } from "@/lib/identite";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -10,7 +11,7 @@ export async function POST(req: Request) {
   if (!token) return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const anonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)!;
+  const anonKey = SUPABASE_PUBLIC_KEY;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!serviceKey) {
