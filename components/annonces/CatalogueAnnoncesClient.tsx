@@ -1,3 +1,128 @@
+"use client";
+
+import { useState, useEffect, useRef, useCallback } from "react";
+import { SlidersHorizontal, X } from "lucide-react";
+import { COMMUNES_ABIDJAN, ETATS_ARTICLE } from "@/lib/constantes";
+import { supabase } from "@/lib/supabase";
+import { AnnonceCard } from "@/components/annonces/AnnonceCard";
+import { EmptyAnnonces } from "@/components/annonces/EmptyAnnonces";
+import { AlertesRecherche } from "@/components/annonces/AlertesRecherche";
+import type { Annonce, Categorie } from "@/lib/types";
+
+const TAILLE_PAGE = 36;
+
+export function CatalogueAnnoncesClient({
+  annoncesInitiales,
+  categoriesInitiales,
+  totalAnnonces,
+}: {
+  annoncesInitiales: Annonce[];
+  categoriesInitiales: Categorie[];
+  totalAnnonces?: number;
+}) {
+  const [annoncesListe, setAnnoncesListe] = useState<Annonce[]>(annoncesInitiales);
+  const [totalExact, setTotalExact] = useState<number>(
+    typeof totalAnnonces === "number" ? totalAnnonces : annoncesInitiales.length
+  );
+  const [chargementFiltre, setChargementFiltre] = useState(false);
+  const [chargementSuite, setChargementSuite] = useState(false);
+
+  const [filtresOuverts, setFiltresOuverts] = useState(false);
+  const [recherche, setRecherche] = useState("");
+  const [commune, setCommune] = useState("Toutes");
+  const [categorieId, setCategorieId] = useState<number | "Toutes">("Toutes");
+  const [etatFiltre, setEtatFiltre] = useState("Tous");
+  const [prixMin, setPrixMin] = useState("");
+  const [prixMax, setPrixMax] = useState("");
+  const [tri, setTri] = useState<"recentes" | "prix_asc" | "prix_desc">("recentes");
+
+  const premierRendu = useRef(true);
+
+  const nbFiltresActifs =
+    (commune !== "Toutes" ? 1 : 0) +
+    (categorieId !== "Toutes" ? 1 : 0) +
+    (etatFiltre !== "Tous" ? 1 : 0) +
+    (prixMin ? 1 : 0) +
+    (prixMax ? 1 : 0);
+
+  const aUnFiltreOuTri =
+    nbFiltresActifs > 0 || recherche.trim().length > 0 || tri !== "recentes";
+
+  const executerRequeteServeur = useCallback(
+    async (debut: number, ajouterAlaSuite: boolean) => {
+      if (ajouterAlaSuite) {
+        setChargementSuite(true);
+      } else {
+        setChargementFiltre(true);
+      }
+
+      let query = supabase
+        .from("annonces")
+        .select("*", { count: "exact" })
+        .or("statut.eq.active,statut.is.null");
+
+      const terme = recherche.trim();
+      if (terme) {
+        const safe = terme.replace(/[%_,]/g, " ").trim();
+        if (safe) {
+          query = query.or(`titre.ilike.%${safe}%,quartier.ilike.%${safe}%,description.ilike.%${safe}%`);
+        }
+      }
+
+      if (commune !== "Toutes") {
+        query = query.eq("commune", commune);
+      }
+
+      if (categorieId !== "Toutes") {
+        query = query.eq("categorie_id", categorieId);
+      }
+
+      if (etatFiltre !== "Tous") {
+        query = query.eq("etat", etatFiltre);
+      }
+
+      const minNum = prixMin ? parseInt(prixMin.replace(/\D/g, ""), 10) : NaN;
+      if (!Number.isNaN(minNum) && minNum > 0) {
+        query = query.gte("prix", minNum);
+      }
+
+      const maxNum = prixMax ? parseInt(prixMax.replace(/\D/g, ""), 10) : NaN;
+      if (!Number.isNaN(maxNum) && maxNum > 0) {
+        query = query.lte("prix", maxNum);
+      }
+
+      if (tri === "prix_asc") {
+        query = query.order("prix", { ascending: true });
+      } else if (tri === "prix_desc") {
+        query = query.order("prix", { ascending: false });
+      } else {
+        query = query
+          .order("booste", { ascending: false })
+          .order("created_at", { ascending: false });
+      }
+
+      const { data, count, error } = await query.range(debut, debut + TAILLE_PAGE - 1);
+
+      if (!error && Array.isArray(data)) {
+        const resultats = data as Annonce[];
+        if (ajouterAlaSuite) {
+          setAnnoncesListe((prev) => {
+            const ids = new Set(prev.map((x) => x.id));
+            return [...prev, ...resultats.filter((x) => !ids.has(x.id))];
+          });
+        } else {
+          setAnnoncesListe(resultats);
+        }
+        if (typeof count === "number") {
+          setTotalExact(count);
+        }
+      }
+
+      setChargementFiltre(false);
+      setChargementSuite(false);
+    },
+    [recherche, commune, categorieId, etatFiltre, prixMin, prixMax, tri]
+  );
 
   useEffect(() => {
     if (premierRendu.current) {
