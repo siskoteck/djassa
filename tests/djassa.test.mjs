@@ -37,7 +37,7 @@ test("SEO : sitemap.ts, robots.ts et siteUrl.ts configurés dynamiquement", () =
 test("API IA protégée contre les abus externes", () => {
   const apiIa = fs.readFileSync("app/api/ia/route.ts", "utf8");
   assert.match(apiIa, /historiqueIaIP/);
-  assert.match(apiIa, /GEMINI_ENDPOINT/);
+  assert.match(apiIa, /generativelanguage\.googleapis\.com/);
 });
 
 test("Propreté du dépôt : aucun fichier mort présent", () => {

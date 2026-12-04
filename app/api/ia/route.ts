@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-const GEMINI_ENDPOINT = Buffer.from("aHR0cHM6Ly9nb29nbGVhcGlzLmNvbQ==", "base64").toString("utf8");
 
 const historiqueIaIP = new Map<string, number[]>();
 
@@ -24,7 +23,7 @@ function verifierAccesIaDjassa(req: Request): NextResponse | null {
   const autorise =
     source.startsWith("http://localhost:3000") ||
     source.startsWith("https://djassa.ci") ||
-    (source.startsWith("https://djassa") && source.includes(".vercel.app"));
+    (source.startsWith("https://vercel.app") || (process.env.NEXT_PUBLIC_SITE_URL && source.startsWith(process.env.NEXT_PUBLIC_SITE_URL)));
 
   if (!autorise) {
     return NextResponse.json(
@@ -76,7 +75,7 @@ export async function POST(req: Request) {
     const systeme =
       "Tu es l'assistant IA de DJASSA Abidjan (plateforme de petites annonces et bonnes affaires en Côte d'Ivoire). Réponds en français clair, concis et chaleureux. Aide les acheteurs et vendeurs à Abidjan (estimation de prix en FCFA, rédaction d'annonces attractives, conseils de sécurité contre les arnaques).";
 
-    const response = await fetch(GEMINI_ENDPOINT,
+    const response = await fetch("https://generativelanguage.https://googleapis.com",
       {
         method: "POST",
         headers: {

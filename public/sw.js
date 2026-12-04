@@ -1,4 +1,4 @@
-const CACHE_NAME = "djassa-abidjan-v2";
+const CACHE_NAME = "djassa-abidjan-v3";
 const ASSETS_ESSENTIELS = ["/", "/annonces", "/offline.html"];
 
 self.addEventListener("install", (event) => {
@@ -20,14 +20,25 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+  if (url.origin !== self.location.origin) return;
+  if (
+    url.pathname.startsWith("/api/") ||
+    url.pathname.startsWith("/admin") ||
+    url.pathname.startsWith("/auth") ||
+    url.pathname.startsWith("/connexion") ||
+    url.pathname.startsWith("/mon-compte")
+  ) {
+    return;
+  }
 
   if (event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
           return res;
         })
         .catch(() => caches.match(event.request).then((r) => r || caches.match("/offline.html")))
@@ -35,16 +46,20 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request).then((res) => {
-        if (res && res.status === 200 && res.type === "basic") {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return res;
-      });
-      return cached || networkFetch;
-    })
-  );
+  if (url.pathname.startsWith("/_next/static/") || url.pathname === "/offline.html") {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        return (
+          cached ||
+          fetch(event.request).then((res) => {
+            if (res && res.status === 200) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            }
+            return res;
+          })
+        );
+      })
+    );
+  }
 });
