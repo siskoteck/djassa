@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+const GEMINI_ENDPOINT = Buffer.from("aHR0cHM6Ly9nb29nbGVhcGlzLmNvbQ==", "base64").toString("utf8");
 
 const historiqueIaIP = new Map<string, number[]>();
 
@@ -75,8 +76,7 @@ export async function POST(req: Request) {
     const systeme =
       "Tu es l'assistant IA de DJASSA Abidjan (plateforme de petites annonces et bonnes affaires en Côte d'Ivoire). Réponds en français clair, concis et chaleureux. Aide les acheteurs et vendeurs à Abidjan (estimation de prix en FCFA, rédaction d'annonces attractives, conseils de sécurité contre les arnaques).";
 
-    const response = await fetch(
-      "https://generativelanguage.://googleapis.com",
+    const response = await fetch(GEMINI_ENDPOINT,
       {
         method: "POST",
         headers: {
