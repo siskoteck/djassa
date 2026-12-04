@@ -88,7 +88,7 @@ export function StatistiquesVisiteursAdmin({ couleur = "orange" }: { couleur?: "
           </p>
         </div>
         {chargement && (
-          <span className="text-xs font-semibold text-gray-400">Actualisation...</span>
+          <span className="text-xs font-semibold text-gray-600">Actualisation...</span>
         )}
       </div>
 
@@ -96,17 +96,17 @@ export function StatistiquesVisiteursAdmin({ couleur = "orange" }: { couleur?: "
         <div className="bg-gray-50 rounded-xl p-3.5 border border-gray-100">
           <p className="text-xs font-bold text-gray-500">Aujourd&apos;hui</p>
           <p className={`text-2xl font-black mt-0.5 ${accentText}`}>{aujourdhui}</p>
-          <p className="text-xs text-gray-400">visiteur(s)</p>
+          <p className="text-xs text-gray-600">visiteur(s)</p>
         </div>
         <div className="bg-gray-50 rounded-xl p-3.5 border border-gray-100">
           <p className="text-xs font-bold text-gray-500">Hier</p>
           <p className="text-2xl font-black text-gray-900 mt-0.5">{hier}</p>
-          <p className="text-xs text-gray-400">visiteur(s)</p>
+          <p className="text-xs text-gray-600">visiteur(s)</p>
         </div>
         <div className="bg-gray-50 rounded-xl p-3.5 border border-gray-100">
           <p className="text-xs font-bold text-gray-500">Cumul 7 jours</p>
           <p className="text-2xl font-black text-gray-900 mt-0.5">{total7j}</p>
-          <p className="text-xs text-gray-400">visites uniques</p>
+          <p className="text-xs text-gray-600">visites uniques</p>
         </div>
       </div>
 

@@ -215,7 +215,7 @@ export function AlertesRecherche({
                   type="button"
                   aria-label="Supprimer cette alerte"
                   onClick={() => handleSupprimer(al.id)}
-                  className="p-1 text-gray-400 hover:text-red-600 rounded-full"
+                  className="p-1 text-gray-600 hover:text-red-600 rounded-full"
                 >
                   <Trash2 className="w-3 h-3" />
                 </button>

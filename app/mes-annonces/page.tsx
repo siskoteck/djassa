@@ -482,7 +482,7 @@ export default function MesAnnoncesPage() {
                           alt={ann.titre}
                           className="w-24 h-24 rounded-xl object-cover border border-gray-200 shrink-0" width={160} height={160} />
                       ) : (
-                        <div className="w-24 h-24 rounded-xl bg-gray-100 flex items-center justify-center text-xs text-gray-400 shrink-0">
+                        <div className="w-24 h-24 rounded-xl bg-gray-100 flex items-center justify-center text-xs text-gray-600 shrink-0">
                           Aucune photo
                         </div>
                       )}

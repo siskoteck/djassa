@@ -628,7 +628,7 @@ export default function PublierAnnonceDjassaPage() {
                   {apercusPhotos[0] ? (
                     <img src={apercusPhotos[0]} alt="Aperçu" className="w-full h-full object-cover" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">Photo</div>
+                    <div className="w-full h-full flex items-center justify-center text-gray-600 text-xs">Photo</div>
                   )}
                 </div>
                 <div className="min-w-0">
@@ -638,7 +638,7 @@ export default function PublierAnnonceDjassaPage() {
                   <div className="text-xs text-gray-500 mt-1">
                     📍 {commune}{quartier ? ` • ${quartier}` : ""}
                   </div>
-                  <div className="text-xs text-gray-400 mt-0.5">{categorieNom}</div>
+                  <div className="text-xs text-gray-600 mt-0.5">{categorieNom}</div>
                 </div>
               </div>
             </div>

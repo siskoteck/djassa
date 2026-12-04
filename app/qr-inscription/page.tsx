@@ -100,7 +100,7 @@ export default function QrInscriptionDjassaPage() {
               alt="QR Code inscription DJASSA Abidjan"
               className="w-60 h-60 sm:w-64 sm:h-64 rounded-xl bg-white p-2 shadow-xs" width={160} height={160} />
           ) : (
-            <div className="w-60 h-60 flex items-center justify-center text-xs text-gray-400">
+            <div className="w-60 h-60 flex items-center justify-center text-xs text-gray-600">
               Génération du QR Code...
             </div>
           )}

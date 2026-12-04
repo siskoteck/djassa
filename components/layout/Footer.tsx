@@ -6,7 +6,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <span className="text-xl font-extrabold text-emerald-500">DJASSA</span>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-gray-600 mt-1">
             Achetez et vendez rapidement entre particuliers et boutiques à Abidjan.
           </p>
         </div>

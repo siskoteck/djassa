@@ -241,7 +241,7 @@ function ContenuBoutiqueVendeur() {
                       alt={art.titre}
                       className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">
+                    <div className="w-full h-full flex items-center justify-center text-gray-600 text-sm">
                       Aucune photo
                     </div>
                   )}
@@ -380,7 +380,7 @@ function ContenuBoutiqueVendeur() {
                   <p className="font-extrabold text-gray-900 text-sm">
                     {item.auteur_nom}
                   </p>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-600">
                     {new Date(item.created_at).toLocaleDateString("fr-FR")}
                   </span>
                 </div>

@@ -625,7 +625,7 @@ export default function AdminDjassaPage() {
                       <span className="text-xs font-bold bg-gray-100 text-gray-800 px-2.5 py-0.5 rounded-full">
                         {m.sujet}
                       </span>
-                      <span className="text-xs text-gray-400">
+                      <span className="text-xs text-gray-600">
                         {new Date(m.created_at).toLocaleString("fr-FR")}
                       </span>
                     </div>
@@ -798,7 +798,7 @@ export default function AdminDjassaPage() {
                         {b.sous_titre}
                       </p>
                     )}
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-xs text-gray-600 mt-1">
                       Lien : {b.lien_url || "/annonces"}
                     </p>
                   </div>

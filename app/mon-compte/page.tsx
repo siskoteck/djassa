@@ -176,7 +176,7 @@ export default function MonCompteDjassaPage() {
                       alt={ann.titre}
                       className="w-14 h-14 rounded-xl object-cover border border-gray-200 shrink-0" width={160} height={160} />
                   ) : (
-                    <div className="w-14 h-14 rounded-xl bg-gray-100 flex items-center justify-center text-xs text-gray-400 shrink-0">
+                    <div className="w-14 h-14 rounded-xl bg-gray-100 flex items-center justify-center text-xs text-gray-600 shrink-0">
                       Sans photo
                     </div>
                   )}

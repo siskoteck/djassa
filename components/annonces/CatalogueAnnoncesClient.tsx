@@ -174,7 +174,7 @@ export function CatalogueAnnoncesClient({
                 type="button"
                 aria-label="Effacer la recherche"
                 onClick={() => setRecherche("")}
-                className="absolute right-2.5 top-2.5 text-gray-400 hover:text-gray-700"
+                className="absolute right-2.5 top-2.5 text-gray-600 hover:text-gray-700"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -257,7 +257,7 @@ export function CatalogueAnnoncesClient({
                   placeholder="Prix min (F)"
                   className="w-full border border-gray-300 rounded-xl px-3 py-2 text-xs sm:text-sm"
                 />
-                <span className="text-gray-400 text-xs">—</span>
+                <span className="text-gray-600 text-xs">—</span>
                 <input
                   type="number"
                   min={0}

@@ -303,7 +303,7 @@ function ContenuDetailAnnonce() {
                   <span className="absolute top-3 right-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">🔍 Agrandir</span>
                 </button>
             ) : (
-              <div className="text-gray-400 text-sm font-medium">
+              <div className="text-gray-600 text-sm font-medium">
                 Aucune photo fournie par le vendeur
               </div>
             )}
@@ -437,7 +437,7 @@ function ContenuDetailAnnonce() {
           </div>
 
           <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm">
-            <p className="text-xs font-bold uppercase text-gray-400 mb-2">
+            <p className="text-xs font-bold uppercase text-gray-600 mb-2">
               Informations vendeur
             </p>
             <div className="flex items-center justify-between gap-3">
@@ -532,7 +532,7 @@ function ContenuDetailAnnonce() {
                       alt={sim.titre}
                       className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">
+                    <div className="w-full h-full flex items-center justify-center text-gray-600 text-xs">
                       Aucune photo
                     </div>
                   )}

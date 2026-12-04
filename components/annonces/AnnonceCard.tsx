@@ -69,7 +69,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
             // eslint-disable-next-line @next/next/no-img-element
             <Image src={photoPrincipale} alt={annonce.titre} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center text-gray-400 text-xs gap-1">
+            <div className="w-full h-full flex flex-col items-center justify-center text-gray-600 text-xs gap-1">
               <span className="text-2xl">📷</span>
               <span>Aucune photo</span>
             </div>
@@ -134,7 +134,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
                   👁️ {annonce.vues}
                 </span>
               )}
-              <span className="text-gray-400">
+              <span className="text-gray-600">
                 {formaterDateRelative(annonce.created_at)}
               </span>
             </div>
