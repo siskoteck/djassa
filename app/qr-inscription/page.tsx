@@ -45,7 +45,7 @@ export default function QrInscriptionDjassaPage() {
     ctx.font = "600 28px system-ui, -apple-system, sans-serif";
     ctx.fillText("Vendez & achetez gratuitement près de chez vous", 450, 146);
 
-    const img = new Image();
+    const img = document.createElement("img");
     img.onload = () => {
       ctx.drawImage(img, 175, 245, 550, 550);
 
