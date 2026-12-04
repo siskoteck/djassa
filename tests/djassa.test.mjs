@@ -20,15 +20,18 @@ test("Sécurité HTTP & Images dans next.config.ts (DJASSA)", () => {
   assert.match(cfg, /Strict-Transport-Security/);
   assert.match(cfg, /X-Frame-Options/);
   assert.match(cfg, /X-Content-Type-Options/);
+  assert.match(cfg, /Content-Security-Policy/);
   assert.match(cfg, /microphone=\(self\)/);
   assert.match(cfg, /remotePatterns/);
 });
 
-test("SEO : sitemap.ts et robots.ts configurés sur djassa-xi.vercel.app", () => {
+test("SEO : sitemap.ts, robots.ts et siteUrl.ts configurés dynamiquement", () => {
   const sitemap = fs.readFileSync("app/sitemap.ts", "utf8");
   const robots = fs.readFileSync("app/robots.ts", "utf8");
+  const siteUrl = fs.readFileSync("lib/siteUrl.ts", "utf8");
   assert.match(sitemap, /statut.*active/);
-  assert.match(robots, /djassa-xi\.vercel\.app\/sitemap\.xml/);
+  assert.match(robots, /SITE_URL.*sitemap\.xml/);
+  assert.match(siteUrl, /NEXT_PUBLIC_SITE_URL/);
 });
 
 test("API IA protégée contre les abus externes", () => {
