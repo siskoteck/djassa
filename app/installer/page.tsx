@@ -9,7 +9,8 @@ import { SITE_URL } from "@/lib/siteUrl";
 
 export default function InstallerPwaDjassaPage() {
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
-  const lienInstallation = `${SITE_URL}/?install=1`;
+  const origine = typeof window !== "undefined" && window.location.origin !== "https://vercel.app" ? window.location.origin : SITE_URL;
+  const lienInstallation = `${origine}/?install=1`;
 
   useEffect(() => {
     QRCode.toDataURL(lienInstallation, {
