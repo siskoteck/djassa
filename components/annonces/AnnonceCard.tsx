@@ -55,7 +55,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
     annonce.created_at &&
     Date.now() - new Date(annonce.created_at).getTime() < 24 * 60 * 60 * 1000;
 
-  const telBrut = String(annonce.telephone_whatsapp || annonce.telephone || "").replace(/\D/g, "");
+  const telBrut = String(annonce.telephone || "").replace(/\D/g, "");
   const telWa = telBrut.length === 10 ? `225${telBrut}` : telBrut;
   const msgWa = encodeURIComponent(
     `Bonjour, je suis intéressé(e) par votre annonce "${annonce.titre}" (${formaterPrixFCFA(annonce.prix)}) vue sur DJASSA Abidjan.`
