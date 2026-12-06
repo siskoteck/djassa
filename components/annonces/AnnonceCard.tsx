@@ -56,7 +56,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
     annonce.created_at &&
     Date.now() - new Date(annonce.created_at).getTime() < 24 * 60 * 60 * 1000;
 
-  const lienWhatsApp = construireLienWhatsApp(annonce.telephone || "", `Bonjour, je suis intéressé(e) par votre annonce "${annonce.titre}" (${formaterPrixFCFA(annonce.prix)}) sur DJASSA.`);
+  const lienWhatsApp = genererLienWhatsAppAchat(annonce.telephone || "", `Bonjour, je suis intéressé(e) par votre annonce "${annonce.titre}" (${formaterPrixFCFA(annonce.prix)}) sur DJASSA.`);
 
   return (
     <article className="group bg-white rounded-3xl border border-gray-200 hover:border-emerald-300 overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col justify-between">
