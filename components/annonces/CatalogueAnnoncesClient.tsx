@@ -181,14 +181,14 @@ export function CatalogueAnnoncesClient({
             )}
           </div>
 
-          <div className="flex gap-2">
+          <div className="grid grid-cols-12 gap-1.5 sm:flex sm:items-center sm:gap-2 w-full">
             <select
               aria-label="Catégorie"
               value={categorieId}
               onChange={(e) =>
                 setCategorieId(e.target.value === "Toutes" ? "Toutes" : Number(e.target.value))
               }
-              className="flex-1 sm:w-44 border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-2.5 py-2 text-xs sm:text-sm bg-white"
+              style={{ fontSize: "16px" }} className="col-span-5 sm:w-44 w-full min-w-0 truncate border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-2 py-2 text-base sm:text-sm bg-white"
             >
               <option value="Toutes">Catégories</option>
               {categoriesInitiales.map((cat) => (
@@ -202,7 +202,7 @@ export function CatalogueAnnoncesClient({
               aria-label="Commune"
               value={commune}
               onChange={(e) => setCommune(e.target.value)}
-              className="flex-1 sm:w-40 border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-2.5 py-2 text-xs sm:text-sm bg-white"
+              style={{ fontSize: "16px" }} className="col-span-5 sm:w-40 w-full min-w-0 truncate border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-2 py-2 text-base sm:text-sm bg-white"
             >
               <option value="Toutes">Communes</option>
               {COMMUNES_ABIDJAN.map((c) => (
@@ -215,7 +215,7 @@ export function CatalogueAnnoncesClient({
             <button
               type="button"
               onClick={() => setFiltresOuverts((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-extrabold shrink-0 transition ${
+              className={`col-span-2 sm:w-auto w-full inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl border text-xs font-extrabold transition ${
                 filtresOuverts || nbFiltresActifs > 0
                   ? "bg-emerald-50 border-emerald-500 text-emerald-800"
                   : "bg-gray-50 border-gray-300 text-gray-700 hover:bg-gray-100"
