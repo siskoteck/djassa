@@ -15,7 +15,7 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import type { Annonce } from "@/lib/types";
-import { construireLienWhatsApp } from "@/lib/whatsapp";
+import { genererLienWhatsAppAchat } from "@/lib/whatsapp";
 import { lireFavorisLocaux, basculerFavoriSynchronise } from "@/lib/favorisSync";
 
 function formaterPrixFCFA(prix: number | null | undefined): string {
