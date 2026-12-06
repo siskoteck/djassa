@@ -138,6 +138,7 @@ export function HomeDjassaClient({
               </label>
               <input
                 id="djassa-hero-search"
+                style={{ fontSize: "16px" }}
                 type="text"
                 value={requete}
                 onChange={(e) => setRequete(e.target.value)}
@@ -153,6 +154,7 @@ export function HomeDjassaClient({
               </label>
               <select
                 id="djassa-hero-commune"
+                style={{ fontSize: "16px" }}
                 value={communeFiltre}
                 onChange={(e) => setCommuneFiltre(e.target.value)}
                 className="w-full pl-10 pr-3 py-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"

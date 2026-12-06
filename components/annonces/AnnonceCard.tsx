@@ -15,7 +15,7 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import type { Annonce } from "@/lib/types";
-import { formaterNumeroCIDjassa } from "@/lib/whatsapp";
+import { construireLienWhatsApp } from "@/lib/whatsapp";
 import { lireFavorisLocaux, basculerFavoriSynchronise } from "@/lib/favorisSync";
 
 function formaterPrixFCFA(prix: number | null | undefined): string {
@@ -56,10 +56,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
     annonce.created_at &&
     Date.now() - new Date(annonce.created_at).getTime() < 24 * 60 * 60 * 1000;
 
-  const telWa = formaterNumeroCIDjassa(annonce.telephone || "");
-  const msgWa = encodeURIComponent(
-    `Bonjour, je suis intéressé(e) par votre annonce "${annonce.titre}" (${formaterPrixFCFA(annonce.prix)}) sur DJASSA.`
-  );
+  const lienWhatsApp = construireLienWhatsApp(annonce.telephone || "", `Bonjour, je suis intéressé(e) par votre annonce "${annonce.titre}" (${formaterPrixFCFA(annonce.prix)}) sur DJASSA.`);
 
   return (
     <article className="group bg-white rounded-3xl border border-gray-200 hover:border-emerald-300 overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col justify-between">
@@ -178,9 +175,9 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
           Détails
         </Link>
 
-        {telWa ? (
+        {lienWhatsApp ? (
           <a
-            href={`https://wa.me{telWa}?text=${msgWa}`}
+            href={lienWhatsApp}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs py-2 px-1.5 rounded-xl transition shadow-2xs min-w-0"
