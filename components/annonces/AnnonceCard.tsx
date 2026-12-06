@@ -1,97 +1,124 @@
 "use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
-
-import { useState } from "react";
 import Link from "next/link";
+import {
+  Heart,
+  MapPin,
+  Camera,
+  Sparkles,
+  Eye,
+  Star,
+  Video,
+  MessageCircle,
+  ShoppingBag,
+} from "lucide-react";
 import type { Annonce } from "@/lib/types";
-import { formaterPrixFCFA } from "@/lib/utils";
-import { basculerFavoriId, obtenirFavorisIds } from "@/lib/favoris";
+import { lireFavorisLocaux, basculerFavoriSynchronise } from "@/lib/favorisSync";
 
-function formaterDateRelative(dateIso: string): string {
-  const diffMs = Date.now() - new Date(dateIso).getTime();
-  const heures = Math.floor(diffMs / (1000 * 60 * 60));
-  if (heures < 1) return "À l'instant";
-  if (heures < 24) return "Aujourd'hui";
-  const jours = Math.floor(heures / 24);
+function formaterPrixFCFA(prix: number | null | undefined): string {
+  if (typeof prix !== "number" || prix <= 0) return "Prix à débattre";
+  return `${prix.toLocaleString("fr-FR")} FCFA`;
+}
+
+function tempsEcoule(dateStr?: string | null): string {
+  if (!dateStr) return "";
+  const diffMs = Date.now() - new Date(dateStr).getTime();
+  const jours = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  if (jours <= 0) return "Aujourd'hui";
   if (jours === 1) return "Hier";
   if (jours < 30) return `Il y a ${jours} j`;
-  return new Date(dateIso).toLocaleDateString("fr-FR", {
-    day: "numeric",
-    month: "short",
-  });
+  return "";
 }
 
 export function AnnonceCard({ annonce }: { annonce: Annonce }) {
-  const rawPhotos: unknown = annonce.photos;
-  const photos: string[] = Array.isArray(rawPhotos)
-    ? rawPhotos.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
-    : typeof rawPhotos === "string" && rawPhotos.trim()
-    ? [rawPhotos.trim()]
-    : [];
-  const photoPrincipale = photos[0] || null;
-  const [animeCoeur, setAnimeCoeur] = useState(false);
-  const [estFavori, setEstFavori] = useState<boolean>(() =>
-    typeof window !== "undefined"
-      ? obtenirFavorisIds().includes(annonce.id)
-      : false
-  );
+  const [estFavori, setEstFavori] = useState(false);
 
-  const estNouveau =
-    Date.now() - new Date(annonce.created_at).getTime() < 24 * 60 * 60 * 1000;
+  useEffect(() => {
+    setEstFavori(lireFavorisLocaux().includes(String(annonce.id)));
+  }, [annonce.id]);
 
-  function handleToggleFavori(e: React.MouseEvent) {
+  async function toggleFavori(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
-    const maj = basculerFavoriId(annonce.id);
-    setEstFavori(maj.includes(annonce.id));
-    setAnimeCoeur(true);
-    setTimeout(() => setAnimeCoeur(false), 380);
+    const suivants = await basculerFavoriSynchronise(String(annonce.id));
+    setEstFavori(suivants.includes(String(annonce.id)));
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("djassa-favoris-maj"));
+    }
   }
 
+  const photos = Array.isArray(annonce.photos) ? annonce.photos.filter(Boolean) : [];
+  const photoPrincipale = photos[0] || null;
+  const estNouveau =
+    annonce.created_at &&
+    Date.now() - new Date(annonce.created_at).getTime() < 24 * 60 * 60 * 1000;
+
+  const telBrut = String(annonce.telephone_whatsapp || annonce.telephone || "").replace(/\D/g, "");
+  const telWa = telBrut.length === 10 ? `225${telBrut}` : telBrut;
+  const msgWa = encodeURIComponent(
+    `Bonjour, je suis intéressé(e) par votre annonce "${annonce.titre}" (${formaterPrixFCFA(annonce.prix)}) vue sur DJASSA Abidjan.`
+  );
+
   return (
-    <div className="animate-djassa-fade-up group bg-white rounded-2xl border border-gray-200/90 overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-emerald-500 transition-all duration-200 flex flex-col relative">
-      {/* Bouton Favori 1-clic */}
-      <button
-        type="button"
-        onClick={handleToggleFavori}
-        aria-label={estFavori ? "Retirer des favoris" : "Ajouter aux favoris"}
-        title={estFavori ? "Retirer des favoris" : "Sauvegarder"}
-        className="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-sm flex items-center justify-center text-sm transition active:scale-90"
-      >
-        <span className={animeCoeur ? "inline-block animate-djassa-heart" : "inline-block"}>
-          {estFavori ? "❤️" : "🤍"}
-        </span>
-      </button>
+    <article className="group bg-white rounded-3xl border border-gray-200 hover:border-emerald-300 overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col justify-between">
+      <div>
+        {/* Zone Image 4:3 */}
+        <div className="relative aspect-4/3 bg-gray-100 overflow-hidden">
+          <Link href={`/annonces/${annonce.id}`} className="block w-full h-full">
+            {photoPrincipale ? (
+              <Image
+                unoptimized
+                src={photoPrincipale}
+                alt={annonce.titre}
+                fill
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className="object-cover group-hover:scale-105 transition duration-300"
+              />
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50/70 text-emerald-700 p-4 text-center">
+                <ShoppingBag className="w-8 h-8 mb-1.5 opacity-80" />
+                <span className="text-xs font-bold">Voir l&apos;annonce</span>
+              </div>
+            )}
+          </Link>
 
-      <Link href={`/annonces/${annonce.id}`} className="flex-1 flex flex-col">
-        <div className="relative h-48 bg-gray-100 overflow-hidden">
-          {photoPrincipale ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <Image src={photoPrincipale} alt={annonce.titre} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center text-gray-600 text-xs gap-1">
-              <span className="text-2xl">📷</span>
-              <span>Aucune photo</span>
-            </div>
-          )}
-
-          {/* Badges haut-gauche */}
-          <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 pr-9">
+          {/* Badges haut gauche */}
+          <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5 pointer-events-none">
             {annonce.booste && (
-              <span className="animate-djassa-glow bg-amber-400 text-gray-950 text-xs font-black px-2.5 py-0.5 rounded-full shadow-xs">
-                ⭐ À la une
+              <span className="inline-flex items-center gap-1 bg-amber-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full shadow-xs">
+                <Star className="w-3 h-3 fill-white" />
+                <span>À la une</span>
               </span>
             )}
-            <span className="bg-white/95 backdrop-blur-xs text-gray-800 text-xs font-bold px-2.5 py-0.5 rounded-full shadow-xs">
-              {annonce.etat}
-            </span>
+            {estNouveau && !annonce.booste && (
+              <span className="inline-flex items-center gap-1 bg-emerald-700 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full shadow-xs">
+                <Sparkles className="w-3 h-3" />
+                <span>Nouveau</span>
+              </span>
+            )}
           </div>
 
-          {/* Compteur photos & vidéo en bas de l'image */}
+          {/* Bouton Favori haut droite */}
+          <button
+            type="button"
+            onClick={toggleFavori}
+            aria-label={estFavori ? "Retirer des favoris" : "Ajouter aux favoris"}
+            className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-sm border border-gray-200 flex items-center justify-center transition cursor-pointer"
+          >
+            <Heart
+              className={`w-4 h-4 transition ${
+                estFavori ? "fill-rose-600 text-rose-600" : "text-gray-600"
+              }`}
+            />
+          </button>
+
+          {/* Compteurs médias bas */}
           <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
-            {estNouveau ? (
-              <span className="bg-emerald-600 text-white text-xs font-extrabold px-2 py-0.5 rounded-md shadow-xs">
-                ✨ Nouveau
+            {annonce.etat ? (
+              <span className="bg-black/65 backdrop-blur-xs text-white text-xs font-semibold px-2 py-0.5 rounded-md truncate max-w-[70%]">
+                {annonce.etat}
               </span>
             ) : (
               <span />
@@ -99,48 +126,70 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
 
             <div className="flex items-center gap-1">
               {annonce.video_url && (
-                <span className="bg-black/75 text-white text-xs font-bold px-2 py-0.5 rounded-md">
-                  🎥 Vidéo
+                <span className="inline-flex items-center gap-0.5 bg-black/70 text-white text-xs font-bold px-1.5 py-0.5 rounded-md">
+                  <Video className="w-3 h-3" />
                 </span>
               )}
               {photos.length > 1 && (
-                <span className="bg-black/75 text-white text-xs font-bold px-2 py-0.5 rounded-md">
-                  📷 {photos.length}
+                <span className="inline-flex items-center gap-1 bg-black/70 text-white text-xs font-bold px-2 py-0.5 rounded-md">
+                  <Camera className="w-3 h-3" />
+                  <span>{photos.length}</span>
                 </span>
               )}
             </div>
           </div>
         </div>
 
-        <div className="p-4 flex-1 flex flex-col justify-between">
-          <div>
-            <p className="text-emerald-700 font-black text-lg tracking-tight">
-              {formaterPrixFCFA(annonce.prix)}
-            </p>
-            <h3 className="font-bold text-gray-900 text-sm mt-1 line-clamp-2 group-hover:text-emerald-700 transition-colors">
-              {annonce.titre}
-            </h3>
-          </div>
+        {/* Infos produit */}
+        <Link href={`/annonces/${annonce.id}`} className="block p-3.5 pb-2">
+          <p className="text-base sm:text-lg font-black text-gray-900 tracking-tight leading-tight">
+            {formaterPrixFCFA(annonce.prix)}
+          </p>
 
-          <div className="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2 text-xs text-gray-500">
-            <span className="truncate font-medium">
-              📍 {annonce.commune}
-              {annonce.quartier ? ` • ${annonce.quartier}` : ""}
+          <h3 className="text-xs sm:text-sm font-bold text-gray-800 group-hover:text-emerald-700 mt-1 line-clamp-2 leading-snug">
+            {annonce.titre}
+          </h3>
+
+          <div className="mt-2 flex items-center justify-between gap-2 text-xs text-gray-600">
+            <span className="inline-flex items-center gap-1 truncate">
+              <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+              <span className="truncate">
+                {annonce.commune || "Abidjan"}
+                {annonce.quartier ? ` • ${annonce.quartier}` : ""}
+              </span>
             </span>
 
-            <div className="flex items-center gap-2 shrink-0">
-              {typeof annonce.vues === "number" && annonce.vues > 0 && (
-                <span className="font-semibold text-gray-600">
-                  👁️ {annonce.vues}
-                </span>
-              )}
-              <span className="text-gray-600">
-                {formaterDateRelative(annonce.created_at)}
+            {typeof annonce.vues === "number" && annonce.vues > 0 && (
+              <span className="inline-flex items-center gap-1 shrink-0 text-gray-500">
+                <Eye className="w-3 h-3" />
+                <span>{annonce.vues}</span>
               </span>
-            </div>
+            )}
           </div>
-        </div>
-      </Link>
-    </div>
+        </Link>
+      </div>
+
+      {/* Actions rapides bas de carte */}
+      <div className="px-3.5 pb-3.5 pt-2 flex items-center gap-2">
+        <Link
+          href={`/annonces/${annonce.id}`}
+          className="flex-1 text-center bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold text-xs py-2 px-2.5 rounded-xl transition"
+        >
+          Détails
+        </Link>
+
+        {telWa.length >= 10 && (
+          <a
+            href={`https://wa.me{telWa}?text=${msgWa}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 inline-flex items-center justify-center gap-1 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs py-2 px-2.5 rounded-xl transition shadow-2xs"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>WhatsApp</span>
+          </a>
+        )}
+      </div>
+    </article>
   );
 }
