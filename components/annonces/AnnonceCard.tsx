@@ -15,6 +15,7 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import type { Annonce } from "@/lib/types";
+import { formaterNumeroWhatsApp } from "@/lib/whatsapp";
 import { lireFavorisLocaux, basculerFavoriSynchronise } from "@/lib/favorisSync";
 
 function formaterPrixFCFA(prix: number | null | undefined): string {
@@ -55,10 +56,9 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
     annonce.created_at &&
     Date.now() - new Date(annonce.created_at).getTime() < 24 * 60 * 60 * 1000;
 
-  const telBrut = String(annonce.telephone || "").replace(/\D/g, "");
-  const telWa = telBrut.length === 10 ? `225${telBrut}` : telBrut;
+  const telWa = formaterNumeroWhatsApp(annonce.telephone || "");
   const msgWa = encodeURIComponent(
-    `Bonjour, je suis intéressé(e) par votre annonce "${annonce.titre}" (${formaterPrixFCFA(annonce.prix)}) vue sur DJASSA Abidjan.`
+    `Bonjour, je suis intéressé(e) par votre annonce "${annonce.titre}" (${formaterPrixFCFA(annonce.prix)}) sur DJASSA.`
   );
 
   return (
@@ -170,24 +170,31 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
       </div>
 
       {/* Actions rapides bas de carte */}
-      <div className="px-3.5 pb-3.5 pt-2 flex items-center gap-2">
+      <div className="px-2.5 pb-3 pt-1.5 grid grid-cols-2 gap-1.5">
         <Link
           href={`/annonces/${annonce.id}`}
-          className="flex-1 text-center bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold text-xs py-2 px-2.5 rounded-xl transition"
+          className="inline-flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold text-xs py-2 px-1.5 rounded-xl transition truncate"
         >
           Détails
         </Link>
 
-        {telWa.length >= 10 && (
+        {telWa ? (
           <a
             href={`https://wa.me{telWa}?text=${msgWa}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-1 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs py-2 px-2.5 rounded-xl transition shadow-2xs"
+            className="inline-flex items-center justify-center gap-1 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs py-2 px-1.5 rounded-xl transition shadow-2xs min-w-0"
           >
-            <MessageCircle className="w-3.5 h-3.5" />
-            <span>WhatsApp</span>
+            <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">WhatsApp</span>
           </a>
+        ) : (
+          <Link
+            href={`/annonces/${annonce.id}`}
+            className="inline-flex items-center justify-center bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs py-2 px-1.5 rounded-xl transition"
+          >
+            Contacter
+          </Link>
         )}
       </div>
     </article>
