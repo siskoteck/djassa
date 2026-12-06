@@ -15,7 +15,7 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import type { Annonce } from "@/lib/types";
-import { formaterNumeroWhatsApp } from "@/lib/whatsapp";
+import { formaterNumeroCIDjassa } from "@/lib/whatsapp";
 import { lireFavorisLocaux, basculerFavoriSynchronise } from "@/lib/favorisSync";
 
 function formaterPrixFCFA(prix: number | null | undefined): string {
@@ -56,7 +56,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
     annonce.created_at &&
     Date.now() - new Date(annonce.created_at).getTime() < 24 * 60 * 60 * 1000;
 
-  const telWa = formaterNumeroWhatsApp(annonce.telephone || "");
+  const telWa = formaterNumeroCIDjassa(annonce.telephone || "");
   const msgWa = encodeURIComponent(
     `Bonjour, je suis intéressé(e) par votre annonce "${annonce.titre}" (${formaterPrixFCFA(annonce.prix)}) sur DJASSA.`
   );
