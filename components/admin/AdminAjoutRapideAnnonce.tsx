@@ -99,68 +99,24 @@ export function AdminAjoutRapideAnnonce() {
 
   const [seedingEnCours, setSeedingEnCours] = useState(false);
 
-  async function lancerSeeding30Annonces() {
+  async function supprimerAnnoncesDemo() {
     if (seedingEnCours) return;
     setErreur("");
     setMessage("");
     setSeedingEnCours(true);
 
-    const { data: userData } = await supabase.auth.getUser();
-    const uid = userData.user?.id;
-    if (!uid) {
-      setErreur("Session administrateur expirée.");
-      setSeedingEnCours(false);
-      return;
-    }
-
-    const { data: prof } = await supabase
-      .from("utilisateurs")
-      .select("telephone")
-      .eq("id", uid)
-      .maybeSingle();
-
-    const telAdmin = prof?.telephone || telephone.trim() || "0707000000";
-
-    function trouverCat(kws: string[]) {
-      for (const kw of kws) {
-        const c = categories.find((cat) => cat.nom.toLowerCase().includes(kw));
-        if (c) return Number(c.id);
-      }
-      return categories[0] ? Number(categories[0].id) : null;
-    }
-
-    let ajoutees = 0;
-    for (const item of ANNONCES_SEED_ABIDJAN) {
-      const { data: existe } = await supabase
-        .from("annonces")
-        .select("id")
-        .eq("titre", item.titre)
-        .maybeSingle();
-
-      if (existe) continue;
-
-      const { error: insErr } = await supabase.from("annonces").insert([
-        {
-          user_id: uid,
-          categorie_id: trouverCat(item.kw),
-          titre: item.titre,
-          description: item.desc,
-          prix: item.prix,
-          etat: item.etat,
-          commune: item.commune,
-          quartier: item.quartier,
-          telephone: telAdmin,
-          photos: [item.photo],
-          statut: "active",
-          booste: item.booste,
-        },
-      ]);
-
-      if (!insErr) ajoutees++;
-    }
+    const titresDemo = ANNONCES_SEED_ABIDJAN.map((a) => a.titre);
+    const { error: delErr } = await supabase
+      .from("annonces")
+      .delete()
+      .in("titre", titresDemo);
 
     setSeedingEnCours(false);
-    setMessage(`${ajoutees} annonces premium Abidjan ajoutées sur la page d'accueil !`);
+    if (delErr) {
+      setErreur(delErr.message);
+      return;
+    }
+    setMessage("Toutes les annonces de démonstration ont été supprimées de DJASSA !");
   }
 
   async function publierAnnonce(e: React.FormEvent) {
@@ -243,16 +199,16 @@ export function AdminAjoutRapideAnnonce() {
         <div className="mt-4 pt-4 border-t border-gray-100 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
             <div>
-              <p className="text-xs font-bold text-emerald-950">Vitrine marché Abidjan (30 annonces variées)</p>
-              <p className="text-[11px] text-emerald-800">Remplit automatiquement les rayons et communes d&apos;Abidjan (dont 6 à la une)</p>
+              <p className="text-xs font-bold text-emerald-950">Nettoyage des annonces de démonstration</p>
+              <p className="text-[11px] text-emerald-800">Supprime uniquement les 30 annonces démo ajoutées précédemment</p>
             </div>
             <button
               type="button"
-              onClick={lancerSeeding30Annonces}
+              onClick={supprimerAnnoncesDemo}
               disabled={seedingEnCours}
-              className="bg-[#047857] hover:bg-[#059669] disabled:opacity-60 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer"
+              className="bg-rose-700 hover:bg-rose-800 disabled:opacity-60 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer"
             >
-              {seedingEnCours ? "Insertion en cours…" : "+ Remplir 30 annonces marché"}
+              {seedingEnCours ? "Suppression en cours…" : "Supprimer les 30 annonces démo"}
             </button>
           </div>
 
