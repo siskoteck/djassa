@@ -45,7 +45,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
   );
 
   return (
-    <article className="group bg-white rounded-xl border border-stone-200 hover:border-[#064E3B]/40 overflow-hidden transition duration-200 flex flex-col justify-between">
+    <article className="group bg-[var(--djassa-surface)] rounded-xl border border-[var(--djassa-border)] hover:border-[#064E3B]/50 overflow-hidden transition duration-200 flex flex-col justify-between">
       {/* Toute la zone photo + infos est cliquable */}
       <Link href={`/annonces/${annonce.id}`} className="block flex-1">
         <div className="relative aspect-4/3 bg-stone-100 overflow-hidden">
@@ -67,7 +67,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
 
           {/* Badge À la une discret en haut à gauche */}
           {annonce.booste && (
-            <span className="absolute top-2 left-2 bg-amber-600/95 text-white text-[10px] font-semibold tracking-wide px-2 py-0.5 rounded-md pointer-events-none">
+            <span className="absolute top-2 left-2 bg-zinc-900/75 backdrop-blur-xs text-amber-300 border border-amber-400/30 text-[10px] font-medium px-1.5 py-0.5 rounded-md pointer-events-none">
               À la une
             </span>
           )}
@@ -88,7 +88,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
 
           {/* Étiquette d'état discrète en bas à gauche de la photo */}
           {annonce.etat && (
-            <span className="absolute bottom-2 left-2 bg-zinc-900/75 backdrop-blur-xs text-white text-[10px] font-medium px-2 py-0.5 rounded-md max-w-[68%] truncate pointer-events-none">
+            <span className="absolute bottom-2 left-2 bg-white/85 dark:bg-zinc-900/80 backdrop-blur-xs text-zinc-800 dark:text-zinc-100 text-[10px] font-medium px-1.5 py-0.5 rounded-md max-w-[65%] truncate pointer-events-none">
               {annonce.etat}
             </span>
           )}

@@ -284,7 +284,7 @@ export function HomeDjassaClient({
                   key={cat.id}
                   type="button"
                   onClick={() => setCategorieFiltre(actif ? null : Number(cat.id))}
-                  className={`snap-start shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-semibold transition cursor-pointer ${
+                  className={`snap-start shrink-0 h-10 inline-flex items-center gap-2 px-3.5 rounded-xl border text-xs font-semibold transition cursor-pointer ${
                     actif
                       ? "bg-[#064E3B] text-white border-[#064E3B]"
                       : "bg-white hover:bg-amber-50/50 text-zinc-800 border-stone-200 hover:border-amber-500/50"

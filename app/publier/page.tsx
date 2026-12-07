@@ -348,7 +348,7 @@ export default function PublierAnnonceDjassaPage() {
         <div className="bg-white rounded-3xl border border-emerald-100 p-6 sm:p-8 shadow-sm text-center">
           <div className="text-4xl mb-3">✅</div>
           <h1 className="text-2xl font-black text-gray-900">Annonce publiée</h1>
-        <p className="mt-2 text-xs text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-3 py-2"><strong>Astuce vente rapide :</strong> prenez votre article en photo à la lumière du jour. Évitez les captures d&apos;écran et les numéros écrits sur les images.</p>
+        <p className="mt-2 text-xs text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-3 py-2"><strong>Photos réelles exigées :</strong> photographiez directement votre article en lumière naturelle (format horizontal 4:3 recommandé). Les captures d&apos;écran, affiches publicitaires et numéros écrits sur la photo sont refusés.</p>
           <p className="text-sm text-gray-600 mt-2">
             Votre article est maintenant visible sur DJASSA.
           </p>

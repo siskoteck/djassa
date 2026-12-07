@@ -181,3 +181,30 @@ html.dark .border-stone-200\/90 {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+/* DJASSA PALETTE FIGEE */
+:root {
+  --djassa-bg: #FAF9F6;
+  --djassa-surface: #FFFFFF;
+  --djassa-text: #111827;
+  --djassa-muted: #6B7280;
+  --djassa-primary: #064E3B;
+  --djassa-primary-hover: #047857;
+  --djassa-accent: #D97706;
+  --djassa-border: #E5E7EB;
+}
+
+html.dark {
+  --djassa-bg: #0B0F17;
+  --djassa-surface: #111827;
+  --djassa-text: #F9FAFB;
+  --djassa-muted: #9CA3AF;
+  --djassa-primary: #10B981;
+  --djassa-primary-hover: #059669;
+  --djassa-accent: #F59E0B;
+  --djassa-border: #1F2937;
+}
+
+body {
+  background-color: var(--djassa-bg);
+  color: var(--djassa-text);
+}
