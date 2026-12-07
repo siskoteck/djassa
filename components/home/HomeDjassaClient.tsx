@@ -122,7 +122,7 @@ export function HomeDjassaClient({
     : COMMUNES_ABIDJAN.slice(0, 5);
 
   return (
-    <div className="bg-[#0B1220] text-[#F8FAFC] pb-16">
+    <div className="bg-[#0B1220] text-[#F8FAFC] pb-20 overflow-x-clip">
       {/* 2. Hero Dark #0B1220 / #0F172A */}
       <section className="bg-gradient-to-b from-[#0B1220] to-[#0F172A] border-b border-[#1F2937] pt-5 pb-6 px-4">
         <div className="max-w-6xl mx-auto">

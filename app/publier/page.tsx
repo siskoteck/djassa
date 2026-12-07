@@ -194,6 +194,13 @@ export default function PublierAnnonceDjassaPage() {
   }
 
   function allerSuivant() {
+    if (etape === 2) {
+      const errTitre = validerQualiteTitreDjassa(titre);
+      if (errTitre) {
+        setErreur(errTitre);
+        return;
+      }
+    }
     if (!validerEtapeCourante()) return;
     setEtape((e) => Math.min(TOTAL_ETAPES, e + 1));
   }
@@ -204,6 +211,11 @@ export default function PublierAnnonceDjassaPage() {
   }
 
   async function handlePublier() {
+    const errTitreFinal = validerQualiteTitreDjassa(titre);
+    if (errTitreFinal) {
+      setErreur(errTitreFinal);
+      return;
+    }
     if (!userId) return;
     if (!validerEtapeCourante()) return;
     if (piegeBot.trim() !== "") return;
@@ -490,7 +502,7 @@ export default function PublierAnnonceDjassaPage() {
                   ))}
                 </div>
               )}
-              <p className="mt-3 text-xs leading-relaxed text-amber-100 bg-amber-950/90 border border-amber-500/40 rounded-xl px-3.5 py-2.5"><strong className="text-amber-300">Photos réelles exigées :</strong> photographiez directement votre article en lumière naturelle (format 4:3 recommandé). Les captures d&apos;écran, affiches publicitaires et numéros écrits sur la photo sont refusés.</p>
+              <p className="mt-3 text-xs leading-relaxed text-amber-100 bg-amber-950/90 border border-amber-500/40 rounded-xl px-3.5 py-2.5"><strong className="text-amber-300">Conseil photo :</strong> ajoutez des photos réelles ou des captures d&apos;écran nettes et bien cadrées de votre article (format carré ou 4:3 recommandé) pour vendre plus vite.</p>
             </div>
 
             <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5">
