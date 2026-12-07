@@ -40,7 +40,7 @@ export async function generateMetadata({
     `Bonne affaire à ${annonce.commune || "Abidjan"} sur DJASSA. Contact WhatsApp direct.`;
 
   const photos = Array.isArray(annonce.photos) ? annonce.photos : [];
-  const imageOg = photos[0] || annonce.image_url || `${SITE_URL}/icon`;
+  const imageOg = photos[0] || (Array.isArray(annonce.photos) ? annonce.photos[0] : null) || `${SITE_URL}/icon`;
 
   return {
     title: `${titreOg} | DJASSA Abidjan`,
