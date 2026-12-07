@@ -83,6 +83,7 @@ export default function RegisterDjassaPage() {
       );
     }
 
+    try { localStorage.setItem("djassa-tuto-post-inscription", "vendeur"); window.dispatchEvent(new Event("djassa-ouvrir-tuto")); } catch {}
     router.push("/mon-compte");
     router.refresh();
   }
