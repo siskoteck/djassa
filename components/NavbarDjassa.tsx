@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { BoutonInstallerApp } from "@/components/BoutonInstallerApp";
 import { BoutonTheme } from "@/components/BoutonTheme";
+import { TutorielInAppDjassa } from "@/components/TutorielInAppDjassa";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -95,6 +96,7 @@ function NavbarDjassaContenu() {
             </Link>
             <BoutonInstallerApp />
             <BoutonTheme />
+            <TutorielInAppDjassa />
           </div>
 
           {/* Navigation Desktop */}
