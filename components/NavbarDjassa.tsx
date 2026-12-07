@@ -88,16 +88,32 @@ function NavbarDjassaContenu() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 shrink-0">
             <Link href="/" onClick={handleClicAccueil} className="flex items-center gap-1.5">
-              <span className="text-2xl font-black tracking-tight text-emerald-800">
-                DJASSA
+              <span className="inline-flex items-center gap-2 bg-[#064E3B] text-white px-2.5 py-1 rounded-lg shadow-2xs">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                  className="shrink-0"
+                >
+                  <path
+                    d="M3 11.5V5a2 2 0 0 1 2-2h6.5a2 2 0 0 1 1.41.59l7.5 7.5a2 2 0 0 1 0 2.82l-6.5 6.5a2 2 0 0 1-2.82 0l-7.5-7.5A2 2 0 0 1 3 11.5Z"
+                    stroke="#F59E0B"
+                    strokeWidth="2.2"
+                  />
+                  <circle cx="7.5" cy="7.5" r="1.5" fill="#F59E0B" />
+                </svg>
+                <span className="text-base sm:text-lg font-black tracking-tight">
+                  DJASSA
+                </span>
               </span>
-              <span className="hidden sm:inline-block text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+              <span className="hidden sm:inline-block text-[11px] font-semibold text-stone-600">
                 Abidjan
               </span>
             </Link>
             <BoutonInstallerApp />
-            <BoutonTheme />
-            <TutorielInAppDjassa />
+            
           </div>
 
           {/* Navigation Desktop */}
@@ -174,6 +190,7 @@ function NavbarDjassaContenu() {
             )}
           </div>
         </div>
+        <div className="djassa-bande-pagne" aria-hidden="true" />
       </header>
 
       {/* Barre de navigation inférieure fixe sur Mobile (App-like) */}

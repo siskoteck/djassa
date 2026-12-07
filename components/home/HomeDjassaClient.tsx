@@ -122,14 +122,14 @@ export function HomeDjassaClient({
       <section className="bg-white border-b border-stone-200/90 pt-5 pb-6 px-4">
         <div className="max-w-6xl mx-auto">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
-            Côte d&apos;Ivoire · {totalAnnonces} annonces actives · Zéro commission
+            Abidjan · {totalAnnonces} bonnes affaires actives · Zéro commission
           </p>
 
           <h1 className="text-xl sm:text-3xl font-bold text-zinc-900 tracking-tight mt-1 leading-snug">
-            Le marché de proximité à <span className="text-emerald-800">Abidjan</span>.
+            Le vrai djassa d&apos;Abidjan. <span className="text-[#064E3B]">Achetez et vendez sans palabres.</span>
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-2xl">
-            Achetez et vendez entre particuliers et commerçants de votre commune. Contact direct sur WhatsApp et remise en main propre.
+            De Treichville à Yopougon, en passant par Cocody et Marcory. Discussion directe sur WhatsApp et remise en main propre.
           </p>
 
           <form
@@ -239,9 +239,7 @@ export function HomeDjassaClient({
       {categoriesInitiales.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 pt-5 pb-1">
           <div className="flex items-center justify-between gap-2 mb-2.5">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-stone-600">
-              Catégories
-            </h2>
+            <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-xs bg-amber-500" /><h2 className="text-sm font-bold text-zinc-900">Rayons du marché</h2></div>
 
             <div className="flex items-center gap-1">
               {categorieFiltre !== null && (
@@ -276,7 +274,7 @@ export function HomeDjassaClient({
 
           <div
             ref={carrouselRef}
-            className="flex items-center gap-2 overflow-x-auto pb-1.5 snap-x scroll-smooth"
+            className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 snap-x scroll-smooth"
           >
             {categoriesInitiales.map((cat) => {
               const Icone = iconeCategorie(cat.nom);
@@ -288,13 +286,13 @@ export function HomeDjassaClient({
                   onClick={() => setCategorieFiltre(actif ? null : Number(cat.id))}
                   className={`snap-start shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-semibold transition cursor-pointer ${
                     actif
-                      ? "bg-emerald-800 text-white border-emerald-800"
-                      : "bg-white hover:bg-stone-50 text-zinc-800 border-stone-200 hover:border-emerald-700/40"
+                      ? "bg-[#064E3B] text-white border-[#064E3B]"
+                      : "bg-white hover:bg-amber-50/50 text-zinc-800 border-stone-200 hover:border-amber-500/50"
                   }`}
                 >
                   <Icone
-                    className={`w-4 h-4 shrink-0 stroke-[1.75] ${
-                      actif ? "text-white" : "text-emerald-800"
+                    className={`w-4 h-4 shrink-0 stroke-[1.9] ${
+                      actif ? "text-amber-300" : "text-[#047857]"
                     }`}
                   />
                   <span className="whitespace-nowrap">{cat.nom}</span>
@@ -309,13 +307,13 @@ export function HomeDjassaClient({
         <section className="max-w-6xl mx-auto px-4 pt-6">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-sm sm:text-base font-bold text-zinc-900">
-              Sélection sponsorisée · Abidjan
+              Les bonnes affaires à la une
             </h2>
             <Link
               href="/annonces"
               className="text-xs font-semibold text-emerald-800 hover:underline"
             >
-              Tout voir →
+              Tout le marché →
             </Link>
           </div>
 

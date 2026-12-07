@@ -3,6 +3,8 @@ import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { BoutonTheme } from "@/components/BoutonTheme";
+import { TutorielInAppDjassa } from "@/components/TutorielInAppDjassa";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { formaterPrixFCFA } from "@/lib/utils";
@@ -116,6 +118,7 @@ export default function MonCompteDjassaPage() {
           <h1 className="text-2xl sm:text-3xl font-black text-gray-900">
             Mon espace vendeur DJASSA
           </h1>
+      <div className="mt-3 mb-4 p-3 rounded-xl bg-white border border-stone-200 flex items-center justify-between gap-3"><span className="text-xs font-semibold text-stone-700">Préférences &amp; Aide rapide DJASSA</span><div className="flex items-center gap-2"><BoutonTheme /><TutorielInAppDjassa /></div></div>
           <p className="text-xs sm:text-sm text-gray-500 mt-0.5">{emailUser}</p>
         </div>
 

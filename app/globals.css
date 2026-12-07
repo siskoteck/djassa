@@ -158,3 +158,26 @@ html.dark .border-stone-200,
 html.dark .border-stone-200\/90 {
   border-color: #1f2937 !important;
 }
+/* DJASSA IDENTITE PAGNE */
+.djassa-bande-pagne {
+  height: 4px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #064E3B 0px,
+    #064E3B 18px,
+    #F59E0B 18px,
+    #F59E0B 26px,
+    #B45309 26px,
+    #B45309 32px,
+    #047857 32px,
+    #047857 44px
+  );
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
