@@ -22,7 +22,7 @@ export async function generateMetadata({
   const sb = createClient(url, key);
   const { data: annonce } = await sb
     .from("annonces")
-    .select("titre, description, prix, commune, photos, image_url")
+    .select("titre, description, prix, commune, photos")
     .eq("id", id)
     .maybeSingle();
 
