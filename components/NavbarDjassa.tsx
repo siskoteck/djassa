@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Home, LayoutGrid, Plus, Heart, Package, User } from "lucide-react";
 import { BoutonInstallerApp } from "@/components/BoutonInstallerApp";
 import { BoutonTheme } from "@/components/BoutonTheme";
 import { TutorielInAppDjassa } from "@/components/TutorielInAppDjassa";
