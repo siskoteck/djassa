@@ -83,8 +83,8 @@ export function BoutonInstallerApp() {
         </Link>
       </div>
 
-      {modaleOuverte && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      {monte && modaleOuverte && createPortal(
+        <div className="fixed inset-0 z-[9999] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white w-full max-w-md rounded-3xl border border-gray-200 p-6 shadow-2xl relative">
             <button
               type="button"
