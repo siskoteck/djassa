@@ -134,24 +134,6 @@ export async function GET(
           </span>
         </div>
 
-        {/* Filigrane diagonal/central très léger et transparent pour protéger la photo */}
-        <div
-          style={{
-            position: "absolute",
-            top: "42%",
-            left: "50%",
-            transform: "translate(-50%, -50%) rotate(-18deg)",
-            color: "rgba(255, 255, 255, 0.22)",
-            fontSize: "64px",
-            fontWeight: 900,
-            letterSpacing: "6px",
-            display: "flex",
-            pointerEvents: "none",
-          }}
-        >
-          DJASSA.CI
-        </div>
-
         {/* Infos de l'annonce en bas */}
         <div
           style={{
