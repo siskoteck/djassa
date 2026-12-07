@@ -165,7 +165,7 @@ export default function MesAnnoncesPage() {
   }
   if (loading) {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-gray-500">
+      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-[#94A3B8]">
         Chargement de vos annonces...
       </div>
     );
@@ -183,10 +183,10 @@ export default function MesAnnoncesPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-gray-900">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#F8FAFC]">
             📦 Mes annonces ({annonces.length})
           </h1>
-          <p className="text-xs sm:text-sm text-gray-600 mt-1">
+          <p className="text-xs sm:text-sm text-[#94A3B8] mt-1">
             Modifiez vos prix, suivez vos vues ou marquez vos articles comme vendus.
           </p>
         </div>
@@ -206,7 +206,7 @@ export default function MesAnnoncesPage() {
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
             filtreStatut === "toutes"
               ? "bg-emerald-600 text-white"
-              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
+              : "bg-[#0F172A] text-[#F8FAFC] border border-[#1F2937] text-[#94A3B8] hover:bg-[#0F172A]"
           }`}
         >
           Toutes ({annonces.length})
@@ -217,7 +217,7 @@ export default function MesAnnoncesPage() {
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
             filtreStatut === "active"
               ? "bg-emerald-600 text-white"
-              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
+              : "bg-[#0F172A] text-[#F8FAFC] border border-[#1F2937] text-[#94A3B8] hover:bg-[#0F172A]"
           }`}
         >
           🟢 En ligne ({nbActives})
@@ -228,7 +228,7 @@ export default function MesAnnoncesPage() {
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
             filtreStatut === "vendue"
               ? "bg-emerald-600 text-white"
-              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
+              : "bg-[#0F172A] text-[#F8FAFC] border border-[#1F2937] text-[#94A3B8] hover:bg-[#0F172A]"
           }`}
         >
           ✅ Vendues ({nbVendues})
@@ -236,11 +236,11 @@ export default function MesAnnoncesPage() {
       </div>
 
       {annoncesFiltrees.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-gray-200 p-10 text-center">
-          <p className="text-base font-bold text-gray-900 mb-2">
+        <div className="bg-[#0F172A] text-[#F8FAFC] rounded-3xl border border-[#1F2937] p-10 text-center">
+          <p className="text-base font-bold text-[#F8FAFC] mb-2">
             Aucune annonce dans cette catégorie
           </p>
-          <p className="text-xs sm:text-sm text-gray-600 mb-6">
+          <p className="text-xs sm:text-sm text-[#94A3B8] mb-6">
             Publiez gratuitement vos articles pour toucher des acheteurs à
             Abidjan.
           </p>
@@ -259,15 +259,15 @@ export default function MesAnnoncesPage() {
             return (
               <div
                 key={ann.id}
-                className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-sm"
+                className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] p-4 sm:p-5 shadow-sm"
               >
                 {estEnCoursEdition ? (
                   <form
                     onSubmit={(e) => enregistrerModification(e, ann.id)}
                     className="space-y-4"
                   >
-                    <div className="flex items-center justify-between border-b border-gray-100 pb-2">
-                      <h2 className="text-sm font-extrabold text-emerald-700">
+                    <div className="flex items-center justify-between border-b border-[#1F2937] pb-2">
+                      <h2 className="text-sm font-extrabold text-[#34D399]">
                         ✏️ Modifier l&apos;annonce
                       </h2>
                       
@@ -275,7 +275,7 @@ export default function MesAnnoncesPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="sm:col-span-2">
-                        <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
+                        <label htmlFor="field-page-1" className="block text-xs font-bold text-[#94A3B8] mb-1">
                           Titre *
                         </label>
                         <input id="field-page-1"
@@ -283,12 +283,12 @@ export default function MesAnnoncesPage() {
                           required
                           value={editTitre}
                           onChange={(e) => setEditTitre(e.target.value)}
-                          className="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-sm"
+                          className="w-full border border-[#1F2937] rounded-xl px-3.5 py-2 text-sm"
                         />
                       </div>
 
                       <div>
-                        <label htmlFor="field-page-2" className="block text-xs font-bold text-gray-700 mb-1">
+                        <label htmlFor="field-page-2" className="block text-xs font-bold text-[#94A3B8] mb-1">
                           Prix (FCFA)
                         </label>
                         <input id="field-page-2"
@@ -296,20 +296,20 @@ export default function MesAnnoncesPage() {
                           min={0}
                           value={editPrix}
                           onChange={(e) => setEditPrix(e.target.value)}
-                          className="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-sm"
+                          className="w-full border border-[#1F2937] rounded-xl px-3.5 py-2 text-sm"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label htmlFor="field-page-3" className="block text-xs font-bold text-gray-700 mb-1">
+                        <label htmlFor="field-page-3" className="block text-xs font-bold text-[#94A3B8] mb-1">
                           État
                         </label>
                         <select id="field-page-3"
                           value={editEtat}
                           onChange={(e) => setEditEtat(e.target.value)}
-                          className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-white"
+                          className="w-full border border-[#1F2937] rounded-xl px-3 py-2 text-sm bg-[#0F172A] text-[#F8FAFC]"
                         >
                           {ETATS_ARTICLE.map((item: string) => (
                             <option key={item} value={item}>
@@ -320,13 +320,13 @@ export default function MesAnnoncesPage() {
                       </div>
 
                       <div>
-                        <label htmlFor="field-page-4" className="block text-xs font-bold text-gray-700 mb-1">
+                        <label htmlFor="field-page-4" className="block text-xs font-bold text-[#94A3B8] mb-1">
                           Commune
                         </label>
                         <select id="field-page-4"
                           value={editCommune}
                           onChange={(e) => setEditCommune(e.target.value)}
-                          className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-white"
+                          className="w-full border border-[#1F2937] rounded-xl px-3 py-2 text-sm bg-[#0F172A] text-[#F8FAFC]"
                         >
                           {COMMUNES_ABIDJAN.map((c: string) => (
                             <option key={c} value={c}>
@@ -337,7 +337,7 @@ export default function MesAnnoncesPage() {
                       </div>
 
                       <div>
-                        <label htmlFor="field-page-5" className="block text-xs font-bold text-gray-700 mb-1">
+                        <label htmlFor="field-page-5" className="block text-xs font-bold text-[#94A3B8] mb-1">
                           Quartier
                         </label>
                         <input id="field-page-5"
@@ -345,32 +345,32 @@ export default function MesAnnoncesPage() {
                           value={editQuartier}
                           onChange={(e) => setEditQuartier(e.target.value)}
                           placeholder="Ex: Zone 3"
-                          className="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-sm"
+                          className="w-full border border-[#1F2937] rounded-xl px-3.5 py-2 text-sm"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label htmlFor="field-page-6" className="block text-xs font-bold text-gray-700 mb-1">
+                      <label htmlFor="field-page-6" className="block text-xs font-bold text-[#94A3B8] mb-1">
                         Description
                       </label>
                       <textarea id="field-page-6"
                         rows={3}
                         value={editDescription}
                         onChange={(e) => setEditDescription(e.target.value)}
-                        className="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-sm"
+                        className="w-full border border-[#1F2937] rounded-xl px-3.5 py-2 text-sm"
                       />
                     </div>
 
                     <div className="flex justify-end gap-2">
                       
                     <div className="w-full space-y-3 pt-1">
-                      <div className="w-full rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 space-y-3">
+                      <div className="w-full rounded-xl border border-[#1F2937] bg-[#0F172A]/70 p-3.5 space-y-3">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-extrabold text-gray-800">
+                          <span className="text-xs font-extrabold text-[#F8FAFC]">
                             🖼️ Photos ({editPhotos.length + nouveauxFichiersPhotos.length}/5)
                           </span>
-                          <span className="text-xs text-gray-500">
+                          <span className="text-xs text-[#94A3B8]">
                             Cliquez sur une photo pour la mettre en 1re
                           </span>
                         </div>
@@ -386,8 +386,8 @@ export default function MesAnnoncesPage() {
                                 copie.unshift(choisie);
                                 setEditPhotos(copie);
                               }}
-                              className={`relative aspect-square w-full rounded-xl overflow-hidden cursor-pointer bg-white ${
-                                idx === 0 ? "ring-2 ring-emerald-600" : "border border-gray-200"
+                              className={`relative aspect-square w-full rounded-xl overflow-hidden cursor-pointer bg-[#0F172A] text-[#F8FAFC] ${
+                                idx === 0 ? "ring-2 ring-emerald-600" : "border border-[#1F2937]"
                               }`}
                             >
                                                             <Image src={url} alt="" className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
@@ -413,7 +413,7 @@ export default function MesAnnoncesPage() {
                           {nouveauxApercusPhotos.map((blobUrl, idx) => (
                             <div
                               key={blobUrl}
-                              className="relative aspect-square w-full rounded-xl overflow-hidden border-2 border-emerald-500 bg-white"
+                              className="relative aspect-square w-full rounded-xl overflow-hidden border-2 border-emerald-500 bg-[#0F172A] text-[#F8FAFC]"
                             >
                                                             <img src={blobUrl} alt="" className="w-full h-full object-cover" />
                               <button
@@ -431,7 +431,7 @@ export default function MesAnnoncesPage() {
                           ))}
 
                           {editPhotos.length + nouveauxFichiersPhotos.length < 5 && (
-                            <label htmlFor="field-page-7" className="aspect-square w-full rounded-xl border-2 border-dashed border-emerald-400 bg-white text-emerald-700 flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-50 transition">
+                            <label htmlFor="field-page-7" className="aspect-square w-full rounded-xl border-2 border-dashed border-emerald-400 bg-[#0F172A] text-[#F8FAFC] text-[#34D399] flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-50 transition">
                               <span className="text-xl leading-none font-bold">+</span>
                               <span className="text-xs font-bold mt-1">Ajouter</span>
                               <input id="field-page-7"
@@ -455,11 +455,17 @@ export default function MesAnnoncesPage() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-end gap-2.5 w-full">
+                      {savingEdit && (
+                      <div className="w-full mb-3 p-3 rounded-xl bg-[#0F172A] border border-[#059669]/50 flex items-center gap-2.5 text-xs font-semibold text-[#34D399]">
+                        <span className="w-4 h-4 border-2 border-[#34D399] border-t-transparent rounded-full animate-spin shrink-0" />
+                        <span>Mise à jour et envoi des médias en cours…</span>
+                      </div>
+                    )}
+                    <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-end gap-2.5 w-full">
                         <button
                           type="button"
                           onClick={() => setAnnonceEnEdition(null)}
-                          className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 text-xs font-bold hover:bg-gray-50 text-center"
+                          className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-[#1F2937] bg-[#0F172A] text-[#F8FAFC] text-[#94A3B8] text-xs font-bold hover:bg-[#0F172A] text-center"
                         >
                           Annuler
                         </button>
@@ -468,7 +474,14 @@ export default function MesAnnoncesPage() {
                           disabled={savingEdit}
                           className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold disabled:opacity-50 text-center"
                         >
-                          {savingEdit ? "Enregistrement..." : "Enregistrer"}
+                          {savingEdit ? (
+                          <span className="inline-flex items-center justify-center gap-1.5">
+                            <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                            <span>Enregistrement…</span>
+                          </span>
+                        ) : (
+                          "Enregistrer"
+                        )}
                         </button>
                       </div>
                     </div>
@@ -480,9 +493,9 @@ export default function MesAnnoncesPage() {
                       {Array.isArray(ann.photos) && ann.photos.length > 0 ? (
                                                 <Image src={String(ann.photos[0])}
                           alt={ann.titre}
-                          className="w-24 h-24 rounded-xl object-cover border border-gray-200 shrink-0" width={160} height={160} />
+                          className="w-24 h-24 rounded-xl object-cover border border-[#1F2937] shrink-0" width={160} height={160} />
                       ) : (
-                        <div className="w-24 h-24 rounded-xl bg-gray-100 flex items-center justify-center text-xs text-gray-600 shrink-0">
+                        <div className="w-24 h-24 rounded-xl bg-[#1F2937] flex items-center justify-center text-xs text-[#94A3B8] shrink-0">
                           Aucune photo
                         </div>
                       )}
@@ -493,7 +506,7 @@ export default function MesAnnoncesPage() {
                             className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
                               ann.statut === "active"
                                 ? "bg-emerald-100 text-emerald-800"
-                                : "bg-gray-200 text-gray-700"
+                                : "bg-gray-200 text-[#94A3B8]"
                             }`}
                           >
                             {ann.statut === "active"
@@ -509,28 +522,28 @@ export default function MesAnnoncesPage() {
 
                         <Link
                           href={`/annonces/${ann.id}`}
-                          className="font-bold text-gray-900 text-sm hover:text-emerald-700 line-clamp-1 block"
+                          className="font-bold text-[#F8FAFC] text-sm hover:text-[#34D399] line-clamp-1 block"
                         >
                           {ann.titre}
                         </Link>
 
-                        <p className="text-emerald-700 font-black text-sm mt-0.5">
+                        <p className="text-[#34D399] font-black text-sm mt-0.5">
                           {ann.prix > 0
                             ? ann.prix.toLocaleString("fr-FR") + " FCFA"
                             : "Prix à débattre"}
                         </p>
 
-                        <p className="text-xs text-gray-500 mt-1">
+                        <p className="text-xs text-[#94A3B8] mt-1">
                           📍 {ann.commune}
                           {ann.quartier ? ` (${ann.quartier})` : ""} •{" "}
-                          <span className="font-bold text-emerald-700">
+                          <span className="font-bold text-[#34D399]">
                             👁️ {ann.vues || 0} vue{(ann.vues || 0) > 1 ? "s" : ""}
                           </span>
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap sm:flex-col justify-end gap-2 shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-gray-100">
+                    <div className="flex flex-wrap sm:flex-col justify-end gap-2 shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-[#1F2937]">
                       <button
                         type="button"
                         onClick={() => ouvrirEdition(ann)}
