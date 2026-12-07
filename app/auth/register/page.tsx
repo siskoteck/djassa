@@ -5,7 +5,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { BoutonGoogleDjassa } from "@/components/auth/BoutonGoogleDjassa";
 import { COMMUNES_ABIDJAN } from "@/lib/constantes";
 
 
@@ -102,9 +101,7 @@ export default function RegisterDjassaPage() {
             Inscrivez-vous avec votre numéro WhatsApp ou votre adresse e-mail.
           </p>
         </div>
-
-        <BoutonGoogleDjassa libelle="S'inscrire avec Google" />
-        <form onSubmit={handleRegister} className="space-y-4">
+                <form onSubmit={handleRegister} className="space-y-4">
           <div>
             <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
               Nom ou nom de boutique *
