@@ -41,10 +41,30 @@ async function chargerDonneesAccueil(): Promise<{
 export default async function HomeDjassaPage() {
   const { categories, annonces, totalAnnonces } = await chargerDonneesAccueil();
   return (
-    <HomeDjassaClient
+    <>
+      <div id="djassa-seo-ssr" className="sr-only">
+        <h1>Le vrai djassa d&apos;Abidjan — Achetez et vendez sans palabres en Côte d&apos;Ivoire</h1>
+        <p>Petites annonces gratuites sans commission à Treichville, Cocody, Yopougon, Marcory, Plateau, Koumassi, Abobo, Port-Bouët, Adjamé et Bingerville.</p>
+        <ul>
+          {categories.map((cat) => (
+            <li key={cat.id}>{cat.nom} à Abidjan</li>
+          ))}
+        </ul>
+        <ul>
+          {annonces.map((a) => (
+            <li key={a.id}>
+              <a href={`/annonces/${a.id}`}>
+                {a.titre} — {a.prix ? `${a.prix} FCFA` : "Prix à débattre"} ({a.commune || "Abidjan"})
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <HomeDjassaClient
       categoriesInitiales={categories}
       annoncesInitiales={annonces}
       totalAnnonces={totalAnnonces}
-    />
+      />
+    </>
   );
 }
