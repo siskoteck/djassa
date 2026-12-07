@@ -13,6 +13,8 @@ interface BeforeInstallPromptEvent extends Event {
 export function BoutonInstallerApp() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [modaleOuverte, setModaleOuverte] = useState(false);
+  const [monte, setMonte] = useState(false);
+  useEffect(() => { setMonte(true); }, []);
   const [estInstalle, setEstInstalle] = useState(false);
   const [estIOS, setEstIOS] = useState(false);
 
