@@ -112,6 +112,11 @@ export function HomeDjassaClient({
     [annoncesFiltrees]
   );
 
+  const annoncesRecentes = useMemo(() => {
+    const idsALaUne = new Set(annoncesALaUne.map((a) => String(a.id)));
+    return annoncesFiltrees.filter((a) => !idsALaUne.has(String(a.id)));
+  }, [annoncesFiltrees, annoncesALaUne]);
+
   const communesAffichees = voirToutesCommunes
     ? COMMUNES_ABIDJAN
     : COMMUNES_ABIDJAN.slice(0, 5);
@@ -341,7 +346,7 @@ export function HomeDjassaClient({
       <section className="max-w-6xl mx-auto px-4 pt-7">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h2 className="text-sm sm:text-base font-bold text-[#F8FAFC]">
-            Annonces récentes ({annoncesFiltrees.length})
+            Annonces récentes ({annoncesRecentes.length})
           </h2>
 
           <div className="flex items-center gap-3">
@@ -361,7 +366,7 @@ export function HomeDjassaClient({
           </div>
         </div>
 
-        {annoncesFiltrees.length === 0 ? (
+        {annoncesRecentes.length === 0 ? (
           <div className="bg-[#111827] rounded-xl border border-[#1F2937] p-8 text-center">
             <p className="text-sm font-medium text-[#94A3B8]">
               Aucune annonce ne correspond à ce filtre pour le moment.
@@ -379,7 +384,7 @@ export function HomeDjassaClient({
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            {annoncesFiltrees.map((annonce) => (
+            {annoncesRecentes.map((annonce) => (
               <AnnonceCard key={annonce.id} annonce={annonce} />
             ))}
           </div>
