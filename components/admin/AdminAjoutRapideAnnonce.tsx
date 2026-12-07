@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { COMMUNES_ABIDJAN, ETATS_ARTICLE } from "@/lib/constantes";
 import type { Categorie } from "@/lib/types";
-import { ANNONCES_SEED_ABIDJAN } from "@/lib/seeding30Abidjan";
 
 interface ModeleProduit {
   titre: string;
@@ -97,28 +96,7 @@ export function AdminAjoutRapideAnnonce() {
     if (catTrouvee) setCategorieId(String(catTrouvee.id));
   }
 
-  const [seedingEnCours, setSeedingEnCours] = useState(false);
-
-  async function supprimerAnnoncesDemo() {
-    if (seedingEnCours) return;
-    setErreur("");
-    setMessage("");
-    setSeedingEnCours(true);
-
-    const titresDemo = ANNONCES_SEED_ABIDJAN.map((a) => a.titre);
-    const { error: delErr } = await supabase
-      .from("annonces")
-      .delete()
-      .in("titre", titresDemo);
-
-    setSeedingEnCours(false);
-    if (delErr) {
-      setErreur(delErr.message);
-      return;
-    }
-    setMessage("Toutes les annonces de démonstration ont été supprimées de DJASSA !");
-  }
-
+  
   async function publierAnnonce(e: React.FormEvent) {
     e.preventDefault();
     setErreur("");
@@ -197,12 +175,7 @@ export function AdminAjoutRapideAnnonce() {
 
       {ouvert && (
         <div className="mt-4 pt-4 border-t border-gray-100 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
-            <div>
-              <p className="text-xs font-bold text-emerald-950">Nettoyage des annonces de démonstration</p>
-              <p className="text-[11px] text-emerald-800">Supprime uniquement les 30 annonces démo ajoutées précédemment</p>
-            </div>
-            <button
+                      <button
               type="button"
               onClick={supprimerAnnoncesDemo}
               disabled={seedingEnCours}
