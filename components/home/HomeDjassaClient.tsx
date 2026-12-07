@@ -127,7 +127,7 @@ export function HomeDjassaClient({
       <section className="bg-gradient-to-b from-[#0B1220] to-[#0F172A] border-b border-[#1F2937] pt-5 pb-6 px-4">
         <div className="max-w-6xl mx-auto">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#34D399]">
-            ABIDJAN · {totalAnnonces} BONNES AFFAIRES ACTIVES · ZÉRO COMMISSION
+            ABIDJAN · {totalAnnonces >= 300 ? `${totalAnnonces} BONNES AFFAIRES ACTIVES` : "DE NOUVELLES ANNONCES CHAQUE JOUR"} · ZÉRO COMMISSION
           </p>
 
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mt-1.5 leading-tight">
