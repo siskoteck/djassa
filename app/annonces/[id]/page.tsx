@@ -50,7 +50,7 @@ export async function generateMetadata({
       description: descOg,
       url: `${SITE_URL}/annonces/${id}`,
       siteName: "DJASSA Abidjan",
-      images: [{ url: imageOg, width: 1200, height: 630, alt: annonce.titre }],
+      images: [`${SITE_URL}/api/og-annonce/${id}`],
       locale: "fr_CI",
       type: "website",
     },
@@ -58,7 +58,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: titreOg,
       description: descOg,
-      images: [imageOg],
+      images: [`${SITE_URL}/api/og-annonce/${id}`],
     },
   };
 }
