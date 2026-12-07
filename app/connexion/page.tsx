@@ -5,6 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { BoutonGoogleDjassa } from "@/components/auth/BoutonGoogleDjassa";
 
 export default function ConnexionDjassaPage() {
   const router = useRouter();
@@ -112,6 +113,7 @@ export default function ConnexionDjassaPage() {
           </p>
         </div>
 
+        <BoutonGoogleDjassa libelle="Continuer avec Google" />
         <form onSubmit={handleConnexion} className="space-y-4">
           <div>
             <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
