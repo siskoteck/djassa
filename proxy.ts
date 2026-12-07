@@ -10,7 +10,49 @@ const ROUTES_PROTEGEES = [
   "/admin",
 ];
 
+/* DJASSA RATE LIMIT ROUTES SENSIBLES */
+const djassaBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function verifierDebitRouteSensible(req: NextRequest): NextResponse | null {
+  const path = req.nextUrl.pathname;
+  const estSensible =
+    path.startsWith("/api/admin") ||
+    (req.method === "POST" &&
+      (path.startsWith("/publier") ||
+        path.startsWith("/auth/register") ||
+        path.startsWith("/admin")));
+
+  if (!estSensible) return null;
+
+  const ip =
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    req.headers.get("x-real-ip") ||
+    "inconnu";
+
+  const limite = path.startsWith("/api/admin") || path.startsWith("/admin") ? 20 : 8;
+  const cle = `${ip}:${path}`;
+  const maintenant = Date.now();
+  const entree = djassaBuckets.get(cle);
+
+  if (!entree || maintenant > entree.resetAt) {
+    djassaBuckets.set(cle, { count: 1, resetAt: maintenant + 60_000 });
+    return null;
+  }
+
+  if (entree.count >= limite) {
+    return NextResponse.json(
+      { error: "Trop de tentatives. Veuillez patienter 1 minute." },
+      { status: 429 }
+    );
+  }
+
+  entree.count += 1;
+  return null;
+}
 export async function proxy(request: NextRequest) {
+  const blocageDebit = verifierDebitRouteSensible(request);
+  if (blocageDebit) return blocageDebit;
+
   const { pathname } = request.nextUrl;
 
   const estProtegee = ROUTES_PROTEGEES.some(
