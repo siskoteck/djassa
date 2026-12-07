@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { AdminResetPasswordBox } from "@/components/admin/AdminResetPasswordBox";
+import { GardeMfaAdmin } from "@/components/admin/GardeMfaAdmin";
 import { AdminAjoutRapideAnnonce } from "@/components/admin/AdminAjoutRapideAnnonce";
 import { AdminPhotosAnnonceModal } from "@/components/admin/AdminPhotosAnnonceModal";
 
@@ -332,6 +333,7 @@ export default function AdminDjassaPage() {
   }
   if (loading || !autorise) {
     return (
+    <GardeMfaAdmin>
       <div className="max-w-6xl mx-auto px-4 py-16 text-center text-gray-500">
         Vérification des droits administrateur DJASSA...
       </div>
@@ -342,6 +344,7 @@ export default function AdminDjassaPage() {
     const q = recherche.trim().toLowerCase();
     if (!q) return true;
     return (
+    <GardeMfaAdmin>
       a.titre.toLowerCase().includes(q) ||
       a.commune.toLowerCase().includes(q) ||
       (a.telephone || "").includes(q)
@@ -351,6 +354,7 @@ export default function AdminDjassaPage() {
   const nbMessagesNonLus = messages.filter((m) => !m.lu).length;
 
   return (
+    <GardeMfaAdmin>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div>
         <span className="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">
@@ -870,5 +874,6 @@ export default function AdminDjassaPage() {
         )}
       </div>
     </div>
+    </GardeMfaAdmin>
   );
 }
