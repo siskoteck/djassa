@@ -345,11 +345,10 @@ export default function PublierAnnonceDjassaPage() {
   if (annonceIdCreee) {
     return (
       <div className="max-w-lg mx-auto px-4 py-10">
-        <div className="bg-white rounded-3xl border border-emerald-100 p-6 sm:p-8 shadow-sm text-center">
+        <div className="bg-[#111827] rounded-2xl border border-[#1F2937] p-6 sm:p-8 text-center">
           <div className="text-4xl mb-3">✅</div>
-          <h1 className="text-2xl font-black text-gray-900">Annonce publiée</h1>
-        <p className="mt-2 text-xs text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-3 py-2"><strong>Photos réelles exigées :</strong> photographiez directement votre article en lumière naturelle (format horizontal 4:3 recommandé). Les captures d&apos;écran, affiches publicitaires et numéros écrits sur la photo sont refusés.</p>
-          <p className="text-sm text-gray-600 mt-2">
+          <h1 className="text-2xl font-black text-[#F8FAFC]">Annonce publiée</h1>
+          <p className="text-sm text-[#94A3B8] mt-2">
             Votre article est maintenant visible sur DJASSA.
           </p>
 
@@ -481,7 +480,7 @@ export default function PublierAnnonceDjassaPage() {
                   ))}
                 </div>
               )}
-              <p className="text-xs text-gray-500 mt-3">Astuce : prenez les photos à la lumière du jour.</p>
+              <p className="mt-3 text-xs leading-relaxed text-amber-100 bg-amber-950/90 border border-amber-500/40 rounded-xl px-3.5 py-2.5"><strong className="text-amber-300">Photos réelles exigées :</strong> photographiez directement votre article en lumière naturelle (format 4:3 recommandé). Les captures d&apos;écran, affiches publicitaires et numéros écrits sur la photo sont refusés.</p>
             </div>
 
             <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5">
