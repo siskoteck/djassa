@@ -196,36 +196,50 @@ function NavbarDjassaContenu() {
       {/* Barre de navigation inférieure fixe sur Mobile (App-like) */}
       <nav
         aria-label="Navigation principale mobile"
-        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-1.5"
+        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#0B1220] border-t border-[#1F2937] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
       >
-        <div className="grid grid-cols-5 items-center text-[11px]">
-          <Link href="/" onClick={handleClicAccueil} className={styleOngletMobile("/")}>
+        <div className="grid grid-cols-5 items-end text-[10px]">
+          <Link
+            href="/"
+            onClick={handleClicAccueil}
+            className={`flex flex-col items-center justify-center gap-0.5 py-0.5 ${
+              estActif("/") ? "text-[#34D399] font-semibold" : "text-[#94A3B8]"
+            }`}
+          >
             <Home className="w-5 h-5 stroke-[1.75]" />
             <span>Accueil</span>
           </Link>
 
-          <Link href="/annonces" className={styleOngletMobile("/annonces")}>
+          <Link
+            href="/annonces"
+            className={`flex flex-col items-center justify-center gap-0.5 py-0.5 ${
+              estActif("/annonces") ? "text-[#34D399] font-semibold" : "text-[#94A3B8]"
+            }`}
+          >
             <LayoutGrid className="w-5 h-5 stroke-[1.75]" />
             <span>Catalogue</span>
           </Link>
 
           <Link
             href="/publier"
-            className="flex flex-col items-center justify-center gap-0.5"
+            className="flex flex-col items-center justify-center gap-0.5 -mt-3"
           >
-            <span className="w-9 h-9 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white flex items-center justify-center active:scale-95 transition">
-              <Plus className="w-5 h-5 stroke-[2.25]" />
+            <span className="w-10 h-10 rounded-full bg-[#047857] hover:bg-[#059669] text-[#F8FAFC] border-2 border-[#0B1220] flex items-center justify-center active:scale-95 transition">
+              <Plus className="w-5 h-5 stroke-[2]" />
             </span>
-            <span className="font-semibold text-emerald-800">
-              Vendre
-            </span>
+            <span className="font-semibold text-[#34D399]">Vendre</span>
           </Link>
 
-          <Link href="/favoris" className={styleOngletMobile("/favoris")}>
+          <Link
+            href="/favoris"
+            className={`flex flex-col items-center justify-center gap-0.5 py-0.5 ${
+              estActif("/favoris") ? "text-[#34D399] font-semibold" : "text-[#94A3B8]"
+            }`}
+          >
             <span className="relative">
               <Heart className="w-5 h-5 stroke-[1.75]" />
               {nbFavoris > 0 && (
-                <span className="absolute -top-1.5 -right-2 bg-rose-600 text-white text-[9px] font-bold min-w-[15px] h-3.5 px-1 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-2 bg-[#D97706] text-white text-[9px] font-bold min-w-[14px] h-3.5 px-1 rounded-full flex items-center justify-center">
                   {nbFavoris}
                 </span>
               )}
@@ -235,9 +249,11 @@ function NavbarDjassaContenu() {
 
           <Link
             href={connecte ? "/mes-annonces" : "/connexion"}
-            className={styleOngletMobile(
-              connecte ? "/mes-annonces" : "/connexion"
-            )}
+            className={`flex flex-col items-center justify-center gap-0.5 py-0.5 ${
+              estActif(connecte ? "/mes-annonces" : "/connexion")
+                ? "text-[#34D399] font-semibold"
+                : "text-[#94A3B8]"
+            }`}
           >
             {connecte ? (
               <Package className="w-5 h-5 stroke-[1.75]" />
