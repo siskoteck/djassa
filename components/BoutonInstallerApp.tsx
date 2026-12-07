@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Download, Share, PlusSquare, X, QrCode, Smartphone } from "lucide-react";
 
@@ -162,7 +163,8 @@ export function BoutonInstallerApp() {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
