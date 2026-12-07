@@ -148,7 +148,7 @@ function NavbarDjassaContenu() {
               className={`hidden sm:inline-flex items-center gap-1 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-xs ${
                 estActif("/publier")
                   ? "bg-emerald-800 text-white ring-2 ring-emerald-300"
-                  : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                  : "bg-emerald-800 hover:bg-emerald-700 text-white"
               }`}
             >
               + Vendre
@@ -202,7 +202,7 @@ function NavbarDjassaContenu() {
             href="/publier"
             className="flex flex-col items-center justify-center -mt-5"
           >
-            <span className="w-12 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg flex items-center justify-center text-2xl font-black border-4 border-white active:scale-95 transition">
+            <span className="w-10 h-10 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white shadow-lg flex items-center justify-center text-2xl font-black border-4 border-white active:scale-95 transition">
               +
             </span>
             <span className="text-xs font-extrabold text-emerald-700 mt-0.5">

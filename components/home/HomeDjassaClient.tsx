@@ -1,12 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Search,
   MapPin,
-  Sparkles,
   Smartphone,
   Laptop,
   Car,
@@ -23,9 +22,10 @@ import {
   Sprout,
   Gamepad2,
   BookOpen,
-  Star,
   Plus,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import type { Annonce, Categorie } from "@/lib/types";
 import { AnnonceCard } from "@/components/annonces/AnnonceCard";
@@ -65,6 +65,7 @@ function iconeCategorie(nom: string) {
   if (n.includes("livre") || n.includes("formation")) return BookOpen;
   return ShoppingBag;
 }
+
 export function HomeDjassaClient({
   categoriesInitiales = [],
   annoncesInitiales = [],
@@ -79,6 +80,15 @@ export function HomeDjassaClient({
   const [communeFiltre, setCommuneFiltre] = useState("");
   const [categorieFiltre, setCategorieFiltre] = useState<number | null>(null);
   const [voirToutesCommunes, setVoirToutesCommunes] = useState(false);
+  const carrouselRef = useRef<HTMLDivElement | null>(null);
+
+  function defilerCarrousel(direction: "gauche" | "droite") {
+    if (!carrouselRef.current) return;
+    carrouselRef.current.scrollBy({
+      left: direction === "gauche" ? -240 : 240,
+      behavior: "smooth",
+    });
+  }
 
   function soumettreRecherche(e: React.FormEvent) {
     e.preventDefault();
@@ -108,47 +118,57 @@ export function HomeDjassaClient({
     : COMMUNES_ABIDJAN.slice(0, 5);
 
   return (
-    <div className="bg-slate-50/70 pb-12">
-      <section className="bg-gradient-to-b from-emerald-50/90 via-white to-slate-50/60 pt-6 pb-8 px-4 border-b border-emerald-100/80">
+    <div className="bg-[#FAF9F6] text-zinc-900 pb-14">
+      <section className="bg-white border-b border-stone-200/90 pt-5 pb-6 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 bg-white border border-emerald-200 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
-              <span>
-                {totalAnnonces} bonnes affaires actives à Abidjan • Zéro commission
-              </span>
-            </span>
-          </div>
-
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-            Achetez et vendez{" "}
-            <span className="text-emerald-700">près de chez vous</span> sur DJASSA.
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
-            Téléphones, véhicules, mode, meubles ou électronique à Treichville, Cocody, Yopougon, Marcory et partout à Abidjan. Discussion directe sur WhatsApp.
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
+            Côte d&apos;Ivoire · {totalAnnonces} annonces actives · Zéro commission
           </p>
+
+          <h1 className="text-xl sm:text-3xl font-bold text-zinc-900 tracking-tight mt-1 leading-snug">
+            Le marché de proximité à <span className="text-emerald-800">Abidjan</span>.
+          </h1>
+          <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-2xl">
+            Achetez et vendez entre particuliers et commerçants de votre commune. Contact direct sur WhatsApp et remise en main propre.
+          </p>
+
           <form
             onSubmit={soumettreRecherche}
-            className="mt-5 bg-white p-2.5 sm:p-3 rounded-3xl border border-slate-200 shadow-lg shadow-emerald-950/5 grid grid-cols-1 md:grid-cols-12 gap-2.5"
+            className="mt-4 bg-[#FAF9F6] p-2 rounded-xl border border-stone-200 grid grid-cols-1 md:grid-cols-12 gap-2"
           >
             <div className="md:col-span-6 relative flex items-center">
-              <Search className="w-4 h-4 text-emerald-700 absolute left-3.5 pointer-events-none" />
+              <Search className="w-4 h-4 text-emerald-800 absolute left-3 pointer-events-none stroke-[1.75]" />
               <label htmlFor="djassa-hero-search" className="sr-only">
                 Que cherchez-vous ?
               </label>
               <input
                 id="djassa-hero-search"
-                style={{ fontSize: "16px" }}
                 type="text"
+                style={{ fontSize: "16px" }}
                 value={requete}
                 onChange={(e) => setRequete(e.target.value)}
-                placeholder="Que cherchez-vous ? (iPhone, Split, Voiture, Robe...)"
-                className="w-full pl-10 pr-3 py-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                placeholder="Que cherchez-vous ? (iPhone, Split, Voiture...)"
+                className="w-full pl-9 pr-8 py-2.5 rounded-lg bg-white border border-stone-200 text-base sm:text-sm font-medium text-zinc-900 placeholder:text-stone-400 focus:outline-none focus:border-emerald-700"
               />
+              {requete && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRequete("");
+                    if (document.activeElement instanceof HTMLElement) {
+                      document.activeElement.blur();
+                    }
+                  }}
+                  aria-label="Effacer la recherche"
+                  className="absolute right-2.5 text-stone-500 hover:text-zinc-900 text-xs font-bold px-1.5 py-0.5 rounded-md bg-stone-100 cursor-pointer"
+                >
+                  ✕
+                </button>
+              )}
             </div>
 
             <div className="md:col-span-4 relative flex items-center">
-              <MapPin className="w-4 h-4 text-emerald-700 absolute left-3.5 pointer-events-none" />
+              <MapPin className="w-4 h-4 text-emerald-800 absolute left-3 pointer-events-none stroke-[1.75]" />
               <label htmlFor="djassa-hero-commune" className="sr-only">
                 Commune d&apos;Abidjan
               </label>
@@ -157,7 +177,7 @@ export function HomeDjassaClient({
                 style={{ fontSize: "16px" }}
                 value={communeFiltre}
                 onChange={(e) => setCommuneFiltre(e.target.value)}
-                className="w-full pl-10 pr-3 py-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white border border-stone-200 text-base sm:text-sm font-medium text-zinc-900 focus:outline-none focus:border-emerald-700"
               >
                 <option value="">Toutes les communes d&apos;Abidjan</option>
                 {COMMUNES_ABIDJAN.map((c) => (
@@ -171,21 +191,21 @@ export function HomeDjassaClient({
 
             <button
               type="submit"
-              className="md:col-span-2 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+              className="md:col-span-2 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm py-2.5 px-4 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>Trouver</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 stroke-[1.75]" />
             </button>
           </form>
 
-          <div className="mt-4 flex flex-wrap items-center gap-1.5">
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => setCommuneFiltre("")}
-              className={`text-xs font-bold px-3 py-1.5 rounded-full border transition cursor-pointer ${
+              className={`text-xs font-medium px-2.5 py-1 rounded-md border transition cursor-pointer ${
                 communeFiltre === ""
-                  ? "bg-slate-900 text-white border-slate-900"
-                  : "bg-white text-slate-700 border-slate-200 hover:border-emerald-300"
+                  ? "bg-zinc-900 text-white border-zinc-900"
+                  : "bg-white text-stone-700 border-stone-200 hover:border-emerald-700/40"
               }`}
             >
               Tout Abidjan
@@ -196,10 +216,10 @@ export function HomeDjassaClient({
                 key={c}
                 type="button"
                 onClick={() => setCommuneFiltre(communeFiltre === c ? "" : c)}
-                className={`text-xs font-bold px-3 py-1.5 rounded-full border transition cursor-pointer ${
+                className={`text-xs font-medium px-2.5 py-1 rounded-md border transition cursor-pointer ${
                   communeFiltre === c
-                    ? "bg-emerald-700 text-white border-emerald-700"
-                    : "bg-white text-slate-700 border-slate-200 hover:border-emerald-300"
+                    ? "bg-emerald-800 text-white border-emerald-800"
+                    : "bg-white text-stone-700 border-stone-200 hover:border-emerald-700/40"
                 }`}
               >
                 {c}
@@ -209,7 +229,7 @@ export function HomeDjassaClient({
             <button
               type="button"
               onClick={() => setVoirToutesCommunes(!voirToutesCommunes)}
-              className="text-xs font-extrabold text-emerald-700 hover:underline px-2 py-1 cursor-pointer"
+              className="text-xs font-semibold text-emerald-800 hover:underline px-1.5 py-1 cursor-pointer"
             >
               {voirToutesCommunes ? "Réduire" : "+8 communes"}
             </button>
@@ -217,23 +237,47 @@ export function HomeDjassaClient({
         </div>
       </section>
       {categoriesInitiales.length > 0 && (
-        <section className="max-w-6xl mx-auto px-4 pt-7 pb-2">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-base sm:text-lg font-black text-slate-900">
-              Explorer par catégorie
+        <section className="max-w-6xl mx-auto px-4 pt-5 pb-1">
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-stone-600">
+              Catégories
             </h2>
-            {categorieFiltre !== null && (
+
+            <div className="flex items-center gap-1">
+              {categorieFiltre !== null && (
+                <button
+                  type="button"
+                  onClick={() => setCategorieFiltre(null)}
+                  className="text-xs font-semibold text-rose-700 hover:underline mr-2 cursor-pointer"
+                >
+                  Effacer
+                </button>
+              )}
+
               <button
                 type="button"
-                onClick={() => setCategorieFiltre(null)}
-                className="text-xs font-bold text-rose-700 hover:underline cursor-pointer"
+                onClick={() => defilerCarrousel("gauche")}
+                aria-label="Catégories précédentes"
+                className="w-7 h-7 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 flex items-center justify-center transition cursor-pointer"
               >
-                Effacer le filtre
+                <ChevronLeft className="w-3.5 h-3.5" />
               </button>
-            )}
+
+              <button
+                type="button"
+                onClick={() => defilerCarrousel("droite")}
+                aria-label="Catégories suivantes"
+                className="w-7 h-7 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 flex items-center justify-center transition cursor-pointer"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2.5 overflow-x-auto pb-2 snap-x">
+          <div
+            ref={carrouselRef}
+            className="flex items-center gap-2 overflow-x-auto pb-1.5 snap-x scroll-smooth"
+          >
             {categoriesInitiales.map((cat) => {
               const Icone = iconeCategorie(cat.nom);
               const actif = categorieFiltre === Number(cat.id);
@@ -242,22 +286,18 @@ export function HomeDjassaClient({
                   key={cat.id}
                   type="button"
                   onClick={() => setCategorieFiltre(actif ? null : Number(cat.id))}
-                  className={`snap-start shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border text-left transition cursor-pointer ${
+                  className={`snap-start shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-semibold transition cursor-pointer ${
                     actif
-                      ? "bg-emerald-700 text-white border-emerald-700 shadow-xs"
-                      : "bg-white hover:bg-emerald-50/60 text-slate-800 border-slate-200 hover:border-emerald-300"
+                      ? "bg-emerald-800 text-white border-emerald-800"
+                      : "bg-white hover:bg-stone-50 text-zinc-800 border-stone-200 hover:border-emerald-700/40"
                   }`}
                 >
-                  <span
-                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                      actif ? "bg-white/20 text-white" : "bg-emerald-50 text-emerald-700"
+                  <Icone
+                    className={`w-4 h-4 shrink-0 stroke-[1.75] ${
+                      actif ? "text-white" : "text-emerald-800"
                     }`}
-                  >
-                    <Icone className="w-4 h-4" />
-                  </span>
-                  <span className="text-xs font-extrabold whitespace-nowrap">
-                    {cat.nom}
-                  </span>
+                  />
+                  <span className="whitespace-nowrap">{cat.nom}</span>
                 </button>
               );
             })}
@@ -267,61 +307,52 @@ export function HomeDjassaClient({
 
       {annoncesALaUne.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 pt-6">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                <Star className="w-4 h-4 fill-amber-500" />
-              </span>
-              <div>
-                <h2 className="text-lg sm:text-xl font-black text-slate-900">
-                  Sélection À la une
-                </h2>
-                <p className="text-xs text-slate-600">
-                  Annonces mises en avant à Abidjan
-                </p>
-              </div>
-            </div>
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-sm sm:text-base font-bold text-zinc-900">
+              Sélection sponsorisée · Abidjan
+            </h2>
             <Link
               href="/annonces"
-              className="text-xs sm:text-sm font-extrabold text-emerald-700 hover:underline"
+              className="text-xs font-semibold text-emerald-800 hover:underline"
             >
               Tout voir →
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {annoncesALaUne.map((annonce) => (
               <AnnonceCard key={annonce.id} annonce={annonce} />
             ))}
           </div>
         </section>
       )}
-      <section className="max-w-6xl mx-auto px-4 pt-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 className="text-lg sm:text-xl font-black text-slate-900">
-            Bonnes affaires récentes ({annoncesFiltrees.length})
+
+      <section className="max-w-6xl mx-auto px-4 pt-7">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 className="text-sm sm:text-base font-bold text-zinc-900">
+            Annonces récentes ({annoncesFiltrees.length})
           </h2>
 
           <div className="flex items-center gap-3">
             <Link
               href="/annonces"
-              className="text-xs sm:text-sm font-extrabold text-emerald-700 hover:underline"
+              className="text-xs font-semibold text-emerald-800 hover:underline"
             >
-              Catalogue complet →
+              Catalogue →
             </Link>
             <Link
               href="/publier"
-              className="inline-flex items-center gap-1 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition shadow-2xs"
+              className="inline-flex items-center gap-1 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"
             >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Vendre un article</span>
+              <Plus className="w-3.5 h-3.5 stroke-[1.75]" />
+              <span>Vendre</span>
             </Link>
           </div>
         </div>
 
         {annoncesFiltrees.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-slate-200 p-8 text-center">
-            <p className="text-sm font-bold text-slate-700">
+          <div className="bg-white rounded-xl border border-stone-200 p-8 text-center">
+            <p className="text-sm font-medium text-stone-600">
               Aucune annonce ne correspond à ce filtre pour le moment.
             </p>
             <button
@@ -330,13 +361,13 @@ export function HomeDjassaClient({
                 setCommuneFiltre("");
                 setCategorieFiltre(null);
               }}
-              className="mt-3 bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer"
+              className="mt-3 bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-lg cursor-pointer"
             >
               Réinitialiser les filtres
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {annoncesFiltrees.map((annonce) => (
               <AnnonceCard key={annonce.id} annonce={annonce} />
             ))}

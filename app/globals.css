@@ -139,3 +139,22 @@ html.dark textarea {
   color: #f8fafc !important;
   border-color: #334155 !important;
 }
+/* DJASSA EDITORIAL DARK */
+html.dark .bg-\[\#FAF9F6\],
+html.dark .bg-stone-50,
+html.dark .bg-stone-100 {
+  background-color: #0b0f17 !important;
+}
+html.dark .text-zinc-900,
+html.dark .text-zinc-800 {
+  color: #f4f4f5 !important;
+}
+html.dark .text-stone-700,
+html.dark .text-stone-600,
+html.dark .text-stone-500 {
+  color: #a8a29e !important;
+}
+html.dark .border-stone-200,
+html.dark .border-stone-200\/90 {
+  border-color: #1f2937 !important;
+}

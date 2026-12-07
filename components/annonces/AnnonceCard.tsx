@@ -7,7 +7,6 @@ import {
   Heart,
   MapPin,
   Camera,
-  Sparkles,
   Eye,
   Star,
   Video,
@@ -21,16 +20,6 @@ import { lireFavorisLocaux, basculerFavoriSynchronise } from "@/lib/favorisSync"
 function formaterPrixFCFA(prix: number | null | undefined): string {
   if (typeof prix !== "number" || prix <= 0) return "Prix à débattre";
   return `${prix.toLocaleString("fr-FR")} FCFA`;
-}
-
-function tempsEcoule(dateStr?: string | null): string {
-  if (!dateStr) return "";
-  const diffMs = Date.now() - new Date(dateStr).getTime();
-  const jours = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-  if (jours <= 0) return "Aujourd'hui";
-  if (jours === 1) return "Hier";
-  if (jours < 30) return `Il y a ${jours} j`;
-  return "";
 }
 
 export function AnnonceCard({ annonce }: { annonce: Annonce }) {
@@ -56,13 +45,17 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
     annonce.created_at &&
     Date.now() - new Date(annonce.created_at).getTime() < 24 * 60 * 60 * 1000;
 
-  const lienWhatsApp = genererLienWhatsAppAchat(annonce.telephone || "", `Bonjour, je suis intéressé(e) par votre annonce "${annonce.titre}" (${formaterPrixFCFA(annonce.prix)}) sur DJASSA.`);
+  const lienWhatsApp = genererLienWhatsAppAchat(
+    annonce.telephone || "",
+    annonce.titre,
+    annonce.prix
+  );
 
   return (
-    <article className="group bg-white rounded-3xl border border-gray-200 hover:border-emerald-300 overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col justify-between">
+    <article className="group bg-white rounded-xl border border-stone-200/90 hover:border-emerald-700/40 overflow-hidden transition duration-200 flex flex-col justify-between">
       <div>
-        {/* Zone Image 4:3 */}
-        <div className="relative aspect-4/3 bg-gray-100 overflow-hidden">
+        {/* Photographie 4:3 sobre, sans stickers envahissants */}
+        <div className="relative aspect-4/3 bg-stone-100 overflow-hidden">
           <Link href={`/annonces/${annonce.id}`} className="block w-full h-full">
             {photoPrincipale ? (
               <Image
@@ -71,93 +64,90 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
                 alt={annonce.titre}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                className="object-cover group-hover:scale-105 transition duration-300"
+                className="object-cover group-hover:scale-[1.03] transition duration-300"
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50/70 text-emerald-700 p-4 text-center">
-                <ShoppingBag className="w-8 h-8 mb-1.5 opacity-80" />
-                <span className="text-xs font-bold">Voir l&apos;annonce</span>
+              <div className="w-full h-full flex flex-col items-center justify-center bg-stone-100 text-stone-500 p-4 text-center">
+                <ShoppingBag className="w-6 h-6 mb-1 stroke-[1.5]" />
+                <span className="text-[11px] font-medium">Sans photo</span>
               </div>
             )}
           </Link>
 
-          {/* Badges haut gauche */}
-          <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5 pointer-events-none">
-            {annonce.booste && (
-              <span className="inline-flex items-center gap-1 bg-amber-500 text-white text-xs font-black px-2.5 py-0.5 rounded-full shadow-xs">
-                <Star className="w-3 h-3 fill-white" />
-                <span>À la une</span>
+          {/* Micro-badge discret en haut à gauche */}
+          <div className="absolute top-2 left-2 flex items-center gap-1 pointer-events-none">
+            {annonce.booste ? (
+              <span className="inline-flex items-center gap-1 bg-amber-800/90 backdrop-blur-xs text-amber-50 text-[10px] font-semibold tracking-wide uppercase px-1.5 py-0.5 rounded-md">
+                <Star className="w-2.5 h-2.5 fill-amber-200 text-amber-200" />
+                <span>Sponsorisé</span>
               </span>
-            )}
-            {estNouveau && !annonce.booste && (
-              <span className="inline-flex items-center gap-1 bg-emerald-700 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full shadow-xs">
-                <Sparkles className="w-3 h-3" />
-                <span>Nouveau</span>
+            ) : estNouveau ? (
+              <span className="bg-emerald-900/85 backdrop-blur-xs text-emerald-50 text-[10px] font-semibold tracking-wide uppercase px-1.5 py-0.5 rounded-md">
+                Nouveau
               </span>
-            )}
+            ) : null}
           </div>
 
-          {/* Bouton Favori haut droite */}
+          {/* Bouton Favori discret en haut à droite */}
           <button
             type="button"
             onClick={toggleFavori}
             aria-label={estFavori ? "Retirer des favoris" : "Ajouter aux favoris"}
-            className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-sm border border-gray-200 flex items-center justify-center transition cursor-pointer"
+            className="absolute top-2 right-2 w-7 h-7 rounded-lg bg-white/90 hover:bg-white border border-stone-200/80 flex items-center justify-center transition cursor-pointer"
           >
             <Heart
-              className={`w-4 h-4 transition ${
-                estFavori ? "fill-rose-600 text-rose-600" : "text-gray-600"
+              className={`w-3.5 h-3.5 transition ${
+                estFavori ? "fill-rose-600 text-rose-600" : "text-stone-600"
               }`}
             />
           </button>
 
-          {/* Compteurs médias bas */}
-          <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
-            {annonce.etat ? (
-              <span className="bg-black/65 backdrop-blur-xs text-white text-xs font-semibold px-2 py-0.5 rounded-md truncate max-w-[70%]">
-                {annonce.etat}
-              </span>
-            ) : (
-              <span />
-            )}
-
-            <div className="flex items-center gap-1">
+          {/* Indicateur médias discret en bas à droite */}
+          {(annonce.video_url || photos.length > 1) && (
+            <div className="absolute bottom-1.5 right-1.5 flex items-center gap-1 pointer-events-none">
               {annonce.video_url && (
-                <span className="inline-flex items-center gap-0.5 bg-black/70 text-white text-xs font-bold px-1.5 py-0.5 rounded-md">
-                  <Video className="w-3 h-3" />
+                <span className="inline-flex items-center bg-zinc-900/75 text-white text-[10px] px-1.5 py-0.5 rounded-md">
+                  <Video className="w-2.5 h-2.5" />
                 </span>
               )}
               {photos.length > 1 && (
-                <span className="inline-flex items-center gap-1 bg-black/70 text-white text-xs font-bold px-2 py-0.5 rounded-md">
-                  <Camera className="w-3 h-3" />
+                <span className="inline-flex items-center gap-0.5 bg-zinc-900/75 text-white text-[10px] font-medium px-1.5 py-0.5 rounded-md">
+                  <Camera className="w-2.5 h-2.5" />
                   <span>{photos.length}</span>
                 </span>
               )}
             </div>
-          </div>
+          )}
         </div>
 
-        {/* Infos produit */}
-        <Link href={`/annonces/${annonce.id}`} className="block p-3.5 pb-2">
-          <p className="text-base sm:text-lg font-black text-gray-900 tracking-tight leading-tight">
-            {formaterPrixFCFA(annonce.prix)}
-          </p>
+        {/* Hiérarchie typographique éditoriale */}
+        <Link href={`/annonces/${annonce.id}`} className="block p-3 pb-2">
+          <div className="flex items-baseline justify-between gap-1.5">
+            <p className="text-base sm:text-[17px] font-bold text-zinc-900 tracking-tight leading-snug">
+              {formaterPrixFCFA(annonce.prix)}
+            </p>
+            {annonce.etat && (
+              <span className="text-[11px] font-medium text-stone-500 truncate max-w-[45%]">
+                {annonce.etat}
+              </span>
+            )}
+          </div>
 
-          <h3 className="text-xs sm:text-sm font-bold text-gray-800 group-hover:text-emerald-700 mt-1 line-clamp-2 leading-snug">
+          <h3 className="text-xs sm:text-[13px] font-medium text-zinc-800 group-hover:text-emerald-800 mt-1 line-clamp-2 leading-snug">
             {annonce.titre}
           </h3>
 
-          <div className="mt-2 flex items-center justify-between gap-2 text-xs text-gray-600">
+          <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-stone-500">
             <span className="inline-flex items-center gap-1 truncate">
-              <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+              <MapPin className="w-3 h-3 text-emerald-800 shrink-0 stroke-[1.75]" />
               <span className="truncate">
                 {annonce.commune || "Abidjan"}
-                {annonce.quartier ? ` • ${annonce.quartier}` : ""}
+                {annonce.quartier ? ` · ${annonce.quartier}` : ""}
               </span>
             </span>
 
             {typeof annonce.vues === "number" && annonce.vues > 0 && (
-              <span className="inline-flex items-center gap-1 shrink-0 text-gray-500">
+              <span className="inline-flex items-center gap-0.5 shrink-0 text-stone-400">
                 <Eye className="w-3 h-3" />
                 <span>{annonce.vues}</span>
               </span>
@@ -166,11 +156,11 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
         </Link>
       </div>
 
-      {/* Actions rapides bas de carte */}
-      <div className="px-2.5 pb-3 pt-1.5 grid grid-cols-2 gap-1.5">
+      {/* Actions compactes en bas de carte */}
+      <div className="px-3 pb-3 pt-1.5 grid grid-cols-2 gap-1.5">
         <Link
           href={`/annonces/${annonce.id}`}
-          className="inline-flex items-center justify-center bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold text-xs py-2 px-1.5 rounded-xl transition truncate"
+          className="inline-flex items-center justify-center bg-stone-100 hover:bg-stone-200/80 text-zinc-800 font-semibold text-xs py-1.5 px-2 rounded-lg transition truncate"
         >
           Détails
         </Link>
@@ -180,15 +170,15 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
             href={lienWhatsApp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs py-2 px-1.5 rounded-xl transition shadow-2xs min-w-0"
+            className="inline-flex items-center justify-center gap-1 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs py-1.5 px-2 rounded-lg transition min-w-0"
           >
-            <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+            <MessageCircle className="w-3.5 h-3.5 shrink-0 stroke-[1.75]" />
             <span className="truncate">WhatsApp</span>
           </a>
         ) : (
           <Link
             href={`/annonces/${annonce.id}`}
-            className="inline-flex items-center justify-center bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs py-2 px-1.5 rounded-xl transition"
+            className="inline-flex items-center justify-center bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs py-1.5 px-2 rounded-lg transition"
           >
             Contacter
           </Link>
