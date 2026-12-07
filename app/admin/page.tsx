@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { AdminResetPasswordBox } from "@/components/admin/AdminResetPasswordBox";
 import { GardeMfaAdmin } from "@/components/admin/GardeMfaAdmin";
-import { GardeMfaAdmin } from "@/components/admin/GardeMfaAdmin";
+
 import { AdminAjoutRapideAnnonce } from "@/components/admin/AdminAjoutRapideAnnonce";
 import { AdminPhotosAnnonceModal } from "@/components/admin/AdminPhotosAnnonceModal";
 
