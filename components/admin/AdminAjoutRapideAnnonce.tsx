@@ -164,26 +164,6 @@ export function AdminAjoutRapideAnnonce() {
             Ajoutez vos produits en stock (ex. accessoires Oraimo Treichville) avec modèles pré-remplis
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => setOuvert(!ouvert)}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition"
-        >
-          {ouvert ? "Fermer" : "+ Ajouter un article"}
-        </button>
-      </div>
-
-      {ouvert && (
-        <div className="mt-4 pt-4 border-t border-gray-100 space-y-4">
-                      <button
-              type="button"
-              onClick={supprimerAnnoncesDemo}
-              disabled={seedingEnCours}
-              className="bg-rose-700 hover:bg-rose-800 disabled:opacity-60 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer"
-            >
-              {seedingEnCours ? "Suppression en cours…" : "Supprimer les 30 annonces démo"}
-            </button>
-          </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-gray-500">Modèles rapides :</span>
