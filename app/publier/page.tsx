@@ -36,6 +36,8 @@ export default function PublierAnnonceDjassaPage() {
   const [videoApercu, setVideoApercu] = useState("");
 
   const [publicationEnCours, setPublicationEnCours] = useState(false);
+  const [etapeUpload, setEtapeUpload] = useState("");
+  const [progressionUpload, setProgressionUpload] = useState(0);
   const [erreur, setErreur] = useState("");
   const [annonceIdCreee, setAnnonceIdCreee] = useState<string | null>(null);
   const [lienCopie, setLienCopie] = useState(false);
@@ -224,7 +226,10 @@ export default function PublierAnnonceDjassaPage() {
     try {
       const urlsPhotos: string[] = [];
 
+      const totalEtapesUpload = fichiersPhotos.length + (videoFichier ? 1 : 0) + 1;
+      setProgressionUpload(10);
       for (let i = 0; i < fichiersPhotos.length; i++) {
+        setEtapeUpload(`Compression et envoi photo ${i + 1}/${fichiersPhotos.length}…`);
         const fichierOriginal = fichiersPhotos[i];
         let fichierAEnvoyer: File | Blob = fichierOriginal;
 
@@ -257,10 +262,12 @@ export default function PublierAnnonceDjassaPage() {
           .getPublicUrl(chemin);
 
         urlsPhotos.push(urlData.publicUrl);
+        setProgressionUpload(Math.round(((i + 1) / totalEtapesUpload) * 90));
       }
 
       let videoUrlFinale: string | null = null;
       if (videoFichier) {
+        setEtapeUpload("Envoi de la vidéo en cours…");
         const extVid = videoFichier.name.split(".").pop() || "mp4";
         const cheminVid = `${userId}/vid_${Date.now()}.${extVid}`;
 
@@ -278,8 +285,11 @@ export default function PublierAnnonceDjassaPage() {
           .getPublicUrl(cheminVid);
 
         videoUrlFinale = vidUrlData.publicUrl;
+        setProgressionUpload(88);
       }
 
+      setEtapeUpload("Enregistrement de l'annonce…");
+      setProgressionUpload(95);
       const prixNumerique = parseInt(prix.replace(/\D/g, ""), 10) || 0;
 
       const { data: inseree, error: insertErr } = await supabase
@@ -651,6 +661,24 @@ export default function PublierAnnonceDjassaPage() {
           </div>
         )}
 
+        {publicationEnCours && (
+          <div className="mt-6 p-4 rounded-2xl bg-[#111827] border border-[#059669]/50 text-[#F8FAFC] space-y-2.5">
+            <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+              <span className="inline-flex items-center gap-2 text-[#34D399]">
+                <span className="w-4 h-4 border-2 border-[#34D399] border-t-transparent rounded-full animate-spin shrink-0" />
+                <span>{etapeUpload || "Téléversement en cours…"}</span>
+              </span>
+              <span className="text-[#94A3B8] font-bold">{progressionUpload}%</span>
+            </div>
+            <div className="w-full h-2 rounded-full bg-[#1F2937] overflow-hidden">
+              <div
+                style={{ width: `${Math.max(12, progressionUpload)}%` }}
+                className="h-full bg-[#059669] rounded-full transition-all duration-300"
+              />
+            </div>
+          </div>
+        )}
+
         <div className="mt-8 flex gap-3">
           {etape > 1 && (
             <button
@@ -678,7 +706,14 @@ export default function PublierAnnonceDjassaPage() {
               disabled={publicationEnCours}
               className="flex-[2] bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-2xl transition disabled:opacity-60"
             >
-              {publicationEnCours ? "Publication en cours…" : "Publier mon annonce"}
+              {publicationEnCours ? (
+                <span className="inline-flex items-center justify-center gap-2">
+                  <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span>Envoi en cours…</span>
+                </span>
+              ) : (
+                "Publier mon annonce"
+              )}
             </button>
           )}
         </div>
