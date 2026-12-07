@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { AdminResetPasswordBox } from "@/components/admin/AdminResetPasswordBox";
 import { GardeMfaAdmin } from "@/components/admin/GardeMfaAdmin";
+import { GardeMfaAdmin } from "@/components/admin/GardeMfaAdmin";
 import { AdminAjoutRapideAnnonce } from "@/components/admin/AdminAjoutRapideAnnonce";
 import { AdminPhotosAnnonceModal } from "@/components/admin/AdminPhotosAnnonceModal";
 
@@ -354,6 +355,7 @@ export default function AdminDjassaPage() {
   const nbMessagesNonLus = messages.filter((m) => !m.lu).length;
 
   return (
+    <GardeMfaAdmin>
     <GardeMfaAdmin>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div>
@@ -874,6 +876,7 @@ export default function AdminDjassaPage() {
         )}
       </div>
     </div>
+    </GardeMfaAdmin>
     </GardeMfaAdmin>
   );
 }
