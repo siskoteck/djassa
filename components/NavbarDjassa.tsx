@@ -88,7 +88,7 @@ function NavbarDjassaContenu() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 shrink-0">
             <Link href="/" onClick={handleClicAccueil} className="flex items-center gap-1.5">
-              <span className="text-2xl font-black tracking-tight text-emerald-600">
+              <span className="text-2xl font-black tracking-tight text-emerald-800">
                 DJASSA
               </span>
               <span className="hidden sm:inline-block text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
@@ -123,13 +123,7 @@ function NavbarDjassaContenu() {
 
           {/* Actions droites */}
           <div className="flex items-center gap-2">
-            <Link
-              href="/annonces"
-              aria-label="Rechercher un article"
-              className="md:hidden w-9 h-9 rounded-xl bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-sm"
-            >
-              🔍
-            </Link>
+            
 
             {estAdmin && (
               <Link
@@ -140,7 +134,7 @@ function NavbarDjassaContenu() {
                     : "bg-gray-900 hover:bg-gray-800 text-white"
                 }`}
               >
-                ⚙️ Admin
+                Admin
               </Link>
             )}
 
@@ -164,7 +158,7 @@ function NavbarDjassaContenu() {
                     : "border-gray-300 hover:bg-gray-50 text-gray-800"
                 }`}
               >
-                👤 Compte
+                Compte
               </Link>
             ) : (
               <Link
@@ -185,37 +179,36 @@ function NavbarDjassaContenu() {
       {/* Barre de navigation inférieure fixe sur Mobile (App-like) */}
       <nav
         aria-label="Navigation principale mobile"
-        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-200 px-2 py-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-1.5"
       >
-        <div className="grid grid-cols-5 items-center text-xs">
+        <div className="grid grid-cols-5 items-center text-[11px]">
           <Link href="/" onClick={handleClicAccueil} className={styleOngletMobile("/")}>
-            <span className="text-lg leading-none">🏠</span>
+            <Home className="w-5 h-5 stroke-[1.75]" />
             <span>Accueil</span>
           </Link>
 
           <Link href="/annonces" className={styleOngletMobile("/annonces")}>
-            <span className="text-lg leading-none">🛍️</span>
+            <LayoutGrid className="w-5 h-5 stroke-[1.75]" />
             <span>Catalogue</span>
           </Link>
 
-          {/* Bouton central surélevé + Vendre */}
           <Link
             href="/publier"
-            className="flex flex-col items-center justify-center -mt-5"
+            className="flex flex-col items-center justify-center gap-0.5"
           >
-            <span className="w-10 h-10 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white shadow-lg flex items-center justify-center text-2xl font-black border-4 border-white active:scale-95 transition">
-              +
+            <span className="w-9 h-9 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white flex items-center justify-center active:scale-95 transition">
+              <Plus className="w-5 h-5 stroke-[2.25]" />
             </span>
-            <span className="text-xs font-extrabold text-emerald-700 mt-0.5">
+            <span className="font-semibold text-emerald-800">
               Vendre
             </span>
           </Link>
 
           <Link href="/favoris" className={styleOngletMobile("/favoris")}>
-            <span className="relative text-lg leading-none">
-              ❤️
+            <span className="relative">
+              <Heart className="w-5 h-5 stroke-[1.75]" />
               {nbFavoris > 0 && (
-                <span className="absolute -top-1.5 -right-2.5 bg-red-600 text-white text-[9px] font-black min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-2 bg-rose-600 text-white text-[9px] font-bold min-w-[15px] h-3.5 px-1 rounded-full flex items-center justify-center">
                   {nbFavoris}
                 </span>
               )}
@@ -229,9 +222,11 @@ function NavbarDjassaContenu() {
               connecte ? "/mes-annonces" : "/connexion"
             )}
           >
-            <span className="text-lg leading-none">
-              {connecte ? "📦" : "👤"}
-            </span>
+            {connecte ? (
+              <Package className="w-5 h-5 stroke-[1.75]" />
+            ) : (
+              <User className="w-5 h-5 stroke-[1.75]" />
+            )}
             <span>{connecte ? "Annonces" : "Compte"}</span>
           </Link>
         </div>
