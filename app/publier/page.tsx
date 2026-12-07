@@ -1,4 +1,20 @@
 "use client";
+
+function validerQualiteTitreDjassa(titreBrut: string): string | null {
+  const t = titreBrut.trim();
+  if (t.length < 8) {
+    return "Titre trop court (minimum 8 caractères). Précisez la marque, le modèle ou l'article (ex : iPhone 13 128 Go noir).";
+  }
+  const motsGeneriques = ["vente", "article", "produit", "annonce", "promo", "affaires", "urgence", "bonjour"];
+  if (motsGeneriques.includes(t.toLowerCase())) {
+    return "Titre trop vague. Indiquez le nom précis de votre article pour attirer plus d'acheteurs.";
+  }
+  if (/(?:\+?225[\s.-]?)?(?:01|05|07)[\s.-]?(?:\d[\s.-]?){8}/.test(t)) {
+    return "Ne mettez pas votre numéro de téléphone dans le titre : le bouton WhatsApp le transmet automatiquement aux acheteurs.";
+  }
+  return null;
+}
+
 import Image from "next/image";
 
 import { useEffect, useMemo, useState } from "react";
