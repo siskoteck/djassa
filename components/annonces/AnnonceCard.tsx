@@ -45,11 +45,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
     annonce.created_at &&
     Date.now() - new Date(annonce.created_at).getTime() < 24 * 60 * 60 * 1000;
 
-  const lienWhatsApp = genererLienWhatsAppAchat(
-    annonce.telephone || "",
-    annonce.titre,
-    annonce.prix
-  );
+  const lienWhatsApp = genererLienWhatsAppAchat(annonce.telephone || "", annonce.titre);
 
   return (
     <article className="group bg-white rounded-xl border border-stone-200/90 hover:border-emerald-700/40 overflow-hidden transition duration-200 flex flex-col justify-between">
