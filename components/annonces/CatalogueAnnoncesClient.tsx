@@ -167,7 +167,7 @@ export function CatalogueAnnoncesClient({
               value={recherche}
               onChange={(e) => setRecherche(e.target.value)}
               placeholder="Rechercher un article, quartier..."
-              className="w-full border border-[#1F2937] focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-2 text-sm pr-8"
+              className="w-full bg-[#0F172A] text-[#F8FAFC] placeholder:text-[#94A3B8] border border-[#1F2937] focus:border-[#059669] focus:outline-none rounded-xl px-3.5 py-2 text-sm pr-8"
             />
             {recherche && (
               <button
@@ -217,7 +217,7 @@ export function CatalogueAnnoncesClient({
               onClick={() => setFiltresOuverts((v) => !v)}
               className={`col-span-2 sm:w-auto w-full inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl border text-xs font-extrabold transition ${
                 filtresOuverts || nbFiltresActifs > 0
-                  ? "bg-emerald-50 border-emerald-500 text-emerald-800"
+                  ? "bg-[#047857]/20 border-[#059669] text-[#34D399]"
                   : "bg-[#0F172A] border-[#1F2937] text-[#94A3B8] hover:bg-[#1F2937]"
               }`}
             >
@@ -255,7 +255,7 @@ export function CatalogueAnnoncesClient({
                   value={prixMin}
                   onChange={(e) => setPrixMin(e.target.value)}
                   placeholder="Prix min (F)"
-                  className="w-full border border-[#1F2937] rounded-xl px-3 py-2 text-xs sm:text-sm"
+                  className="w-full bg-[#0F172A] text-[#F8FAFC] placeholder:text-[#94A3B8] border border-[#1F2937] focus:border-[#059669] focus:outline-none rounded-xl px-3 py-2 text-xs sm:text-sm"
                 />
                 <span className="text-[#94A3B8] text-xs">—</span>
                 <input
@@ -264,7 +264,7 @@ export function CatalogueAnnoncesClient({
                   value={prixMax}
                   onChange={(e) => setPrixMax(e.target.value)}
                   placeholder="Prix max (F)"
-                  className="w-full border border-[#1F2937] rounded-xl px-3 py-2 text-xs sm:text-sm"
+                  className="w-full bg-[#0F172A] text-[#F8FAFC] placeholder:text-[#94A3B8] border border-[#1F2937] focus:border-[#059669] focus:outline-none rounded-xl px-3 py-2 text-xs sm:text-sm"
                 />
               </div>
 
@@ -315,7 +315,7 @@ export function CatalogueAnnoncesClient({
           <button
             type="button"
             onClick={reinitialiserTout}
-            className="text-xs font-bold text-emerald-700 hover:underline"
+            className="text-xs font-semibold text-[#34D399] hover:underline cursor-pointer"
           >
             Réinitialiser
           </button>
@@ -326,7 +326,7 @@ export function CatalogueAnnoncesClient({
         <EmptyAnnonces onReinitialiser={aUnFiltreOuTri ? reinitialiserTout : undefined} />
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {annoncesListe.map((annonce) => (
               <AnnonceCard key={annonce.id} annonce={annonce} />
             ))}
@@ -334,7 +334,7 @@ export function CatalogueAnnoncesClient({
 
           {aPlusDAnnonces && (
             <div className="mt-8 flex flex-col items-center gap-2">
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-[#94A3B8]">
                 Affichage de {annoncesListe.length} sur {totalExact} annonces
               </p>
               <button

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PackageOpen, RotateCcw, PlusCircle, CheckCircle2, MessageCircle, MapPin } from "lucide-react";
 
 type EmptyAnnoncesProps = {
   titre?: string;
@@ -16,14 +17,16 @@ export function EmptyAnnonces({
   onReinitialiser,
 }: EmptyAnnoncesProps) {
   return (
-    <div className="w-full rounded-3xl border border-dashed border-emerald-200 bg-emerald-50/40 px-6 py-10 text-center">
-      <div className="text-4xl mb-3">📦</div>
+    <div className="w-full rounded-2xl border border-[#1F2937] bg-[#111827] px-5 py-10 text-center text-[#F8FAFC]">
+      <div className="w-12 h-12 rounded-2xl bg-[#047857]/20 border border-[#059669]/40 text-[#34D399] flex items-center justify-center mx-auto mb-4">
+        <PackageOpen className="w-6 h-6 stroke-[1.75]" />
+      </div>
 
-      <h3 className="text-lg sm:text-xl font-black text-gray-900">
+      <h3 className="text-base sm:text-lg font-bold text-[#F8FAFC]">
         {titre}
       </h3>
 
-      <p className="mt-2 text-sm text-gray-600 max-w-md mx-auto">
+      <p className="mt-2 text-xs sm:text-sm text-[#94A3B8] max-w-md mx-auto leading-relaxed">
         {sousTitre}
       </p>
 
@@ -32,51 +35,54 @@ export function EmptyAnnonces({
           <button
             type="button"
             onClick={onReinitialiser}
-            className="inline-flex items-center justify-center bg-white border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 font-extrabold text-sm px-5 py-3 rounded-2xl transition"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#0F172A] border border-[#1F2937] hover:border-[#059669] text-[#F8FAFC] font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
           >
-            ↺ Réinitialiser les filtres
+            <RotateCcw className="w-4 h-4 text-[#34D399]" />
+            <span>Réinitialiser les filtres</span>
           </button>
         )}
 
         {afficherBoutonPublier && (
           <Link
             href="/publier"
-            className="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-sm transition"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#047857] hover:bg-[#059669] text-[#F8FAFC] font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition"
           >
-            + Déposer une annonce
+            <PlusCircle className="w-4 h-4 stroke-[1.75]" />
+            <span>Déposer une annonce</span>
           </Link>
         )}
       </div>
 
       {afficherExemples && (
-        <div className="mt-8">
-          <p className="text-xs font-extrabold uppercase tracking-wide text-gray-500 mb-3">
-            Populaire à Abidjan
+        <div className="mt-8 pt-6 border-t border-[#1F2937]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-3">
+            Communes actives à Abidjan
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2">
-            {[
-              { label: "📱 Téléphones", href: "/annonces" },
-              { label: "📍 Treichville", href: "/annonces" },
-              { label: "📍 Cocody", href: "/annonces" },
-              { label: "📍 Yopougon", href: "/annonces" },
-              { label: "🛋️ Maison", href: "/annonces" },
-            ].map((item) => (
+            {["Treichville", "Cocody", "Yopougon", "Marcory", "Plateau"].map((commune) => (
               <Link
-                key={item.label}
-                href={item.href}
-                className="inline-flex items-center rounded-full bg-white border border-emerald-100 hover:border-emerald-400 px-3 py-1.5 text-xs font-bold text-gray-700 transition"
+                key={commune}
+                href={`/annonces?commune=${encodeURIComponent(commune)}`}
+                className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] border border-[#1F2937] hover:border-[#059669] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] transition"
               >
-                {item.label}
+                <MapPin className="w-3.5 h-3.5 text-[#34D399]" />
+                <span>{commune}</span>
               </Link>
             ))}
           </div>
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-semibold text-emerald-800">
-        <span>✅ Gratuit</span>
-        <span>💬 WhatsApp direct</span>
-        <span>📍 District d&apos;Abidjan</span>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-medium text-[#94A3B8]">
+        <span className="inline-flex items-center gap-1">
+          <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" /> Gratuit
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <MessageCircle className="w-3.5 h-3.5 text-[#34D399]" /> WhatsApp direct
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <MapPin className="w-3.5 h-3.5 text-[#34D399]" /> District d&apos;Abidjan
+        </span>
       </div>
     </div>
   );
