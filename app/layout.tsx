@@ -1,3 +1,4 @@
+import { PwaManagerDjassa } from "@/components/PwaManagerDjassa";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { TrackerVisite } from "@/components/TrackerVisite";
