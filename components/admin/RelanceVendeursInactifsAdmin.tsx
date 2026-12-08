@@ -89,8 +89,8 @@ export function RelanceVendeursInactifsAdmin() {
       : `225${v.telephone}`;
     const prenom = v.nom.trim().split(" ")[0] || "cher vendeur";
     const texte = v.jamaisPublie
-      ? `Bonjour ${prenom} 👋, c'est l'équipe *DJASSA Abidjan* ! Tu es inscrit sur notre marché mais tu n'as pas encore publié d'article. Des acheteurs à *${v.commune}* cherchent de bonnes affaires en ce moment. Publie gratuitement en 30s ici 👉 https://vercel.app`
-      : `Bonjour ${prenom} 👋, c'est l'équipe *DJASSA Abidjan* ! Ça fait *${v.joursSansPublier} jours* que tu n'as pas publié d'article sur le djassa. Si tu as de nouveaux articles à vendre à *${v.commune}*, publie-les gratuitement ici pour recevoir des messages WhatsApp directs 👉 https://vercel.app`;
+      ? `Bonjour ${prenom} 👋, c'est l'équipe *DJASSA Abidjan* ! Tu es inscrit sur notre marché mais tu n'as pas encore publié d'article. Des acheteurs à *${v.commune}* cherchent de bonnes affaires en ce moment. Publie gratuitement en 30s ici 👉 https://djassa-xi.vercel.app/publier`
+      : `Bonjour ${prenom} 👋, c'est l'équipe *DJASSA Abidjan* ! Ça fait *${v.joursSansPublier} jours* que tu n'as pas publié d'article sur le djassa. Si tu as de nouveaux articles à vendre à *${v.commune}*, publie-les gratuitement ici pour recevoir des messages WhatsApp directs 👉 https://djassa-xi.vercel.app/publier`;
 
     return "https://wa.me" + tel225 + "?text=" + encodeURIComponent(texte);
   }
