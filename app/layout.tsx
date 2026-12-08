@@ -52,6 +52,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 text-gray-900 min-h-screen flex flex-col`}
       >
+        <PwaManagerDjassa />
         <NavbarDjassa />
         <main className="flex-1">{children}</main>
         <footer className="bg-gray-900 text-gray-600 text-xs py-8 mt-16">
