@@ -128,5 +128,8 @@ export const config = {
     "/mes-annonces/:path*",
     "/publier/:path*",
     "/admin/:path*",
+    "/api/admin/:path*",
+    "/api/ia/:path*",
+    "/auth/:path*",
   ],
 };

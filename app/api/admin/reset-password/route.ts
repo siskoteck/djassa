@@ -40,6 +40,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Accès refusé" }, { status: 403 });
   }
 
+  const { data: aalData } = await sbClient.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aalData && aalData.nextLevel === "aal2" && aalData.currentLevel !== "aal2") {
+    return NextResponse.json(
+      { error: "Validation double authentification (2FA) requise." },
+      { status: 403 }
+    );
+  }
+
   const body = await req.json().catch(() => ({}));
   const identifiant = String(body.identifiant || "").trim();
   const nouveauMotDePasse = String(body.nouveauMotDePasse || "").trim();
