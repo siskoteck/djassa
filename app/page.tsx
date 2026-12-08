@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { HomeDjassaClient } from "@/components/home/HomeDjassaClient";
 import type { Annonce, Categorie } from "@/lib/types";
 
-export const revalidate = 60;
+export const revalidate = 30;
 
 async function chargerDonneesAccueil(): Promise<{
   categories: Categorie[];

@@ -254,32 +254,29 @@ export default function PublierAnnonceDjassaPage() {
     try {
       const urlsPhotos: string[] = [];
 
-      const totalEtapesUpload = fichiersPhotos.length + (videoFichier ? 1 : 0) + 1;
-      setProgressionUpload(10);
-      for (let i = 0; i < fichiersPhotos.length; i++) {
-        setEtapeUpload(`Compression et envoi photo ${i + 1}/${fichiersPhotos.length}…`);
-        const fichierOriginal = fichiersPhotos[i];
-        let fichierAEnvoyer: File | Blob = fichierOriginal;
+      setEtapeUpload(`Envoi rapide de ${fichiersPhotos.length} photo${fichiersPhotos.length > 1 ? "s" : ""} en parallèle…`);
+      setProgressionUpload(20);
+      let photosTerminees = 0;
 
+      const promessesPhotos = fichiersPhotos.map(async (fichierOriginal, i) => {
+        let fichierAEnvoyer: File | Blob = fichierOriginal;
         try {
           if (typeof compresserImageDjassa === "function") {
             const compresse = await compresserImageDjassa(fichierOriginal);
             if (compresse) fichierAEnvoyer = compresse;
           }
-        } catch {
-          // fallback fichier original
-        }
+        } catch {}
 
         const ext =
           (fichierAEnvoyer as File).name?.split(".").pop() ||
           fichierOriginal.name.split(".").pop() ||
-          "jpg";
-        const chemin = `${userId}/${Date.now()}_${i}.${ext}`;
+          "webp";
+        const chemin = `${userId}/${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}.${ext}`;
 
         const { error: uploadErr } = await supabase.storage
           .from("annonces-photos")
           .upload(chemin, fichierAEnvoyer, {
-            cacheControl: "3600",
+            cacheControl: "31536000",
             upsert: true,
           });
 
@@ -289,9 +286,13 @@ export default function PublierAnnonceDjassaPage() {
           .from("annonces-photos")
           .getPublicUrl(chemin);
 
-        urlsPhotos.push(urlData.publicUrl);
-        setProgressionUpload(Math.round(((i + 1) / totalEtapesUpload) * 90));
-      }
+        photosTerminees += 1;
+        setProgressionUpload(Math.min(85, 20 + Math.round((photosTerminees / fichiersPhotos.length) * 65)));
+        return urlData.publicUrl;
+      });
+
+      const urlsResolus = await Promise.all(promessesPhotos);
+      urlsPhotos.push(...urlsResolus);
 
       let videoUrlFinale: string | null = null;
       if (videoFichier) {

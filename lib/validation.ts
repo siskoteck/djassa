@@ -18,8 +18,8 @@ export function validerNumeroTelephoneCIDjassa(tel: string): {
 
 export async function compresserImageDjassa(
   fichier: File,
-  largeurMax = 1280,
-  qualite = 0.82
+  largeurMax = 1080,
+  qualite = 0.78
 ): Promise<File> {
   if (typeof window === "undefined" || !fichier.type.startsWith("image/")) {
     return fichier;
@@ -32,7 +32,16 @@ export async function compresserImageDjassa(
     img.onload = () => {
       URL.revokeObjectURL(url);
       let { width, height } = img;
-      if (width > largeurMax) {
+      if (width > largeurMax || height > largeurMax) {
+        if (width >= height) {
+          height = Math.round((height * largeurMax) / width);
+          width = largeurMax;
+        } else {
+          width = Math.round((width * largeurMax) / height);
+          height = largeurMax;
+        }
+      }
+      if (false) {
         height = Math.round((height * largeurMax) / width);
         width = largeurMax;
       }
