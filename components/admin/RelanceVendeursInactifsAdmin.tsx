@@ -92,7 +92,7 @@ export function RelanceVendeursInactifsAdmin() {
       ? `Bonjour ${prenom} 👋, c'est l'équipe *DJASSA Abidjan* ! Tu es inscrit sur notre marché mais tu n'as pas encore publié d'article. Des acheteurs à *${v.commune}* cherchent de bonnes affaires en ce moment. Publie gratuitement en 30s ici 👉 https://vercel.app`
       : `Bonjour ${prenom} 👋, c'est l'équipe *DJASSA Abidjan* ! Ça fait *${v.joursSansPublier} jours* que tu n'as pas publié d'article sur le djassa. Si tu as de nouveaux articles à vendre à *${v.commune}*, publie-les gratuitement ici pour recevoir des messages WhatsApp directs 👉 https://vercel.app`;
 
-    return `https://wa.me{tel225}?text=${encodeURIComponent(texte)}`;
+    return "https://wa.me" + tel225 + "?text=" + encodeURIComponent(texte);
   }
 
   function marquerRelance(id: string) {
