@@ -7,6 +7,7 @@ import { AdminAjoutRapideAnnonce } from "@/components/admin/AdminAjoutRapideAnno
 import { AdminPhotosAnnonceModal } from "@/components/admin/AdminPhotosAnnonceModal";
 
 import { StatistiquesVisiteursAdmin } from "@/components/admin/StatistiquesVisiteursAdmin";
+import { RelanceVendeursInactifsAdmin } from "@/components/admin/RelanceVendeursInactifsAdmin";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -373,6 +374,7 @@ export default function AdminDjassaPage() {
       <AdminResetPasswordBox />
       <AdminAjoutRapideAnnonce />
       <div className="my-6"><StatistiquesVisiteursAdmin couleur="emerald" /></div>
+      <RelanceVendeursInactifsAdmin />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">

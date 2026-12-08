@@ -10,6 +10,7 @@ import { supabase } from "@/lib/supabase";
 import { formaterPrixFCFA } from "@/lib/utils";
 import { ProfilVendeurForm } from "@/components/compte/ProfilVendeurForm";
 import { SecuriteCompteVendeur } from "@/components/compte/SecuriteCompteVendeur";
+import { BanniereRelanceVendeur } from "@/components/compte/BanniereRelanceVendeur";
 
 interface AnnonceVendeur {
   id: string;
@@ -138,6 +139,8 @@ export default function MonCompteDjassaPage() {
           </button>
         </div>
       </div>
+
+      <BanniereRelanceVendeur nom={nom} commune={commune} annonces={mesAnnonces} />
 
       {userId && (
         <ProfilVendeurForm
