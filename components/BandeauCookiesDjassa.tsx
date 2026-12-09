@@ -29,7 +29,7 @@ export function BandeauCookiesDjassa() {
   return (
     <aside
       aria-label="Gestion des cookies DJASSA"
-      className="fixed bottom-4 inset-x-3 sm:inset-x-auto sm:right-4 sm:max-w-md z-40 bg-[#111827] border border-[#1F2937] rounded-2xl p-4 shadow-lg text-[#F8FAFC]"
+      className="fixed bottom-20 md:bottom-4 inset-x-3 sm:inset-x-auto sm:right-4 sm:max-w-md z-50 bg-[#111827] border border-[#1F2937] rounded-2xl p-4 shadow-lg text-[#F8FAFC]"
     >
       <p className="text-xs font-bold text-[#F8FAFC]">
         Données personnelles &amp; Cookies (Loi n° 2013-450 · ARTCI)
