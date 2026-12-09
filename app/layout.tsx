@@ -1,3 +1,4 @@
+import { BandeauCookiesDjassa } from "@/components/BandeauCookiesDjassa";
 import { PwaManagerDjassa } from "@/components/PwaManagerDjassa";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
@@ -56,6 +57,7 @@ export default function RootLayout({
         <PwaManagerDjassa />
         <NavbarDjassa />
         <main className="flex-1">{children}</main>
+        <BandeauCookiesDjassa />
         <footer className="bg-gray-900 text-gray-600 text-xs py-8 mt-16">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="font-bold text-white">

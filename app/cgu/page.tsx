@@ -1,84 +1,113 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Conditions Générales d'Utilisation (CGU) — DJASSA Abidjan",
+  description:
+    "Conditions Générales d'Utilisation de DJASSA Abidjan conformément à la législation ivoirienne sur le commerce électronique et la protection des données.",
+};
 
 export default function CguDjassaPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-10 shadow-sm space-y-6">
-        <div>
-          <span className="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">
-            RÈGLES D&apos;UTILISATION • CÔTE D&apos;IVOIRE
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-gray-900 mt-3">
-            Conditions Générales d&apos;Utilisation (CGU)
-          </h1>
-          <p className="text-xs text-gray-500 mt-1">
-            Dernière mise à jour : Novembre 2026 — DJASSA Abidjan
-          </p>
-        </div>
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 text-[#F8FAFC]">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#34D399]">
+          Cadre légal · République de Côte d&apos;Ivoire
+        </p>
+        <h1 className="text-2xl sm:text-3xl font-black text-[#F8FAFC] mt-1">
+          Conditions Générales d&apos;Utilisation (CGU)
+        </h1>
+        <p className="text-xs sm:text-sm text-[#94A3B8] mt-1.5">
+          Dernière mise à jour : Décembre 2026 — Régies par le droit ivoirien,
+          notamment la{" "}
+          <strong className="text-[#F8FAFC]">Loi n° 2013-546 du 30 juillet 2013</strong>{" "}
+          relative aux transactions électroniques et la{" "}
+          <strong className="text-[#F8FAFC]">Loi n° 2013-451 du 19 juin 2013</strong>{" "}
+          relative à la lutte contre la cybercriminalité.
+        </p>
+      </div>
 
-        <section className="space-y-2 text-sm text-gray-700 leading-relaxed">
-          <h2 className="text-base font-extrabold text-gray-900">
-            1. Objet de la plateforme DJASSA
-          </h2>
-          <p>
-            <strong>DJASSA</strong> est une plateforme en ligne de petites
-            annonces mettant en relation des vendeurs (particuliers et
-            commerçants) et des acheteurs à Abidjan et sur l&apos;ensemble du
-            territoire de la Côte d&apos;Ivoire. DJASSA agit uniquement en tant
-            qu&apos;intermédiaire technique et n&apos;intervient pas dans les
-            transactions financières entre utilisateurs.
-          </p>
-        </section>
+      <section className="bg-[#111827] rounded-2xl border border-[#1F2937] p-5 sm:p-7 space-y-2.5">
+        <h2 className="text-base sm:text-lg font-bold text-[#F8FAFC]">
+          1. Objet et statut d&apos;hébergeur technique (Loi n° 2013-546)
+        </h2>
+        <p className="text-sm leading-relaxed text-[#CBD5E1]">
+          <strong className="text-[#F8FAFC]">DJASSA Abidjan</strong> est une
+          plateforme de petites annonces en ligne mettant en relation des
+          vendeurs et acheteurs à Abidjan et en Côte d&apos;Ivoire. Conformément
+          à la Loi n° 2013-546 relative aux transactions électroniques, DJASSA
+          agit exclusivement en qualité d&apos;hébergeur technique et
+          d&apos;intermédiaire de mise en relation gratuite, sans commission ni
+          intervention dans les paiements entre utilisateurs.
+        </p>
+      </section>
 
-        <section className="space-y-2 text-sm text-gray-700 leading-relaxed">
-          <h2 className="text-base font-extrabold text-gray-900">
-            2. Publication d&apos;annonces et articles interdits
-          </h2>
-          <p>
-            La publication d&apos;annonces sur DJASSA est gratuite. Le vendeur
-            s&apos;engage à proposer uniquement des biens licites, disponibles et
-            dont il est légitimement propriétaire. Sont strictement interdits :
-          </p>
-          <ul className="list-disc pl-5 space-y-1">
-            <li>Les produits contrefaits, volés ou illégaux en Côte d&apos;Ivoire.</li>
-            <li>Les armes, substances stupéfiantes, médicaments sans autorisation.</li>
-            <li>Les annonces trompeuses, fausses promotions ou usurpations d&apos;identité.</li>
-          </ul>
-        </section>
+      <section className="bg-[#111827] rounded-2xl border border-[#1F2937] p-5 sm:p-7 space-y-2.5">
+        <h2 className="text-base sm:text-lg font-bold text-[#F8FAFC]">
+          2. Publication d&apos;annonces et prévention de la cybercriminalité (Loi n° 2013-451)
+        </h2>
+        <p className="text-sm leading-relaxed text-[#CBD5E1]">
+          Le vendeur garantit être légitimement propriétaire des articles
+          proposés et publier des informations exactes accompagnées de photos
+          réelles. Conformément à la Loi n° 2013-451 relative à la lutte contre
+          la cybercriminalité, sont strictement interdits :
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5 text-sm text-[#CBD5E1]">
+          <li>
+            Les produits contrefaits, volés, illicites ou soumis à autorisation
+            spéciale en Côte d&apos;Ivoire (armes, stupéfiants, médicaments).
+          </li>
+          <li>
+            Toute usurpation d&apos;identité, fausse annonce, escroquerie ou
+            tentative d&apos;hameçonnage envers les utilisateurs.
+          </li>
+        </ul>
+      </section>
 
-        <section className="space-y-2 text-sm text-gray-700 leading-relaxed">
-          <h2 className="text-base font-extrabold text-gray-900">
-            3. Sécurité des transactions et responsabilités
-          </h2>
-          <p>
-            Les acheteurs et vendeurs conviennent directement entre eux du lieu
-            de rencontre et du mode de paiement. DJASSA recommande vivement de{" "}
-            <strong>
-              ne jamais envoyer d&apos;argent (Mobile Money, Wave, virement)
-              avant d&apos;avoir vu et vérifié l&apos;article en personne
-            </strong>{" "}
-            dans un lieu public sécurisé.
-          </p>
-        </section>
+      <section className="bg-[#111827] rounded-2xl border border-[#1F2937] p-5 sm:p-7 space-y-2.5">
+        <h2 className="text-base sm:text-lg font-bold text-[#F8FAFC]">
+          3. Sécurité des transactions et responsabilités
+        </h2>
+        <p className="text-sm leading-relaxed text-[#CBD5E1]">
+          Les acheteurs et vendeurs conviennent directement du lieu de remise en
+          main propre et du règlement. DJASSA rappelle de{" "}
+          <strong className="text-[#F8FAFC]">
+            ne jamais envoyer d&apos;avance financière (Wave, Orange Money, MTN
+            MoMo, virement) avant d&apos;avoir vu et contrôlé l&apos;article en
+            personne
+          </strong>{" "}
+          dans un lieu public sécurisé.
+        </p>
+      </section>
 
-        <section className="space-y-2 text-sm text-gray-700 leading-relaxed">
-          <h2 className="text-base font-extrabold text-gray-900">
-            4. Modération et suppression de compte
-          </h2>
-          <p>
-            L&apos;équipe DJASSA se réserve le droit de retirer sans préavis
-            toute annonce ne respectant pas les présentes CGU. Chaque
-            utilisateur peut également modifier ses annonces ou supprimer
-            définitivement son compte à tout moment depuis la rubrique{" "}
-            <Link
-              href="/mon-compte"
-              className="text-emerald-700 font-bold hover:underline"
-            >
-              Mon compte
-            </Link>
-            .
-          </p>
-        </section>
+      <section className="bg-[#111827] rounded-2xl border border-[#1F2937] p-5 sm:p-7 space-y-2.5">
+        <h2 className="text-base sm:text-lg font-bold text-[#F8FAFC]">
+          4. Données personnelles, cookies et droit applicable
+        </h2>
+        <p className="text-sm leading-relaxed text-[#CBD5E1]">
+          Le traitement des données personnelles et la gestion des cookies sur
+          DJASSA sont conformes à la{" "}
+          <strong className="text-[#F8FAFC]">Loi n° 2013-450 du 19 juin 2013</strong>{" "}
+          (ARTCI) et détaillés dans notre{" "}
+          <Link
+            href="/confidentialite"
+            className="text-[#34D399] font-semibold hover:underline"
+          >
+            Politique de confidentialité
+          </Link>
+          . Les présentes CGU sont soumises au droit de la{" "}
+          <strong className="text-[#F8FAFC]">République de Côte d&apos;Ivoire</strong>{" "}
+          et tout litige relève de la compétence des juridictions d&apos;Abidjan.
+        </p>
+      </section>
+
+      <div className="flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-semibold pt-2">
+        <Link href="/confidentialite" className="text-[#34D399] hover:underline">
+          ← Politique de confidentialité &amp; Cookies
+        </Link>
+        <Link href="/contact" className="text-[#34D399] hover:underline">
+          Contacter l&apos;équipe DJASSA →
+        </Link>
       </div>
     </div>
   );
