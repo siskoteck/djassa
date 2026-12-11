@@ -1,3 +1,19 @@
+"use client";
+
+import {
+  Smartphone,
+  Laptop,
+  Car,
+  Home,
+  Shirt,
+  Tv,
+  Sofa,
+  Wrench,
+  Watch,
+  Baby,
+  Sparkles,
+  ShoppingBag,
+} from "lucide-react";
 import type { Categorie } from "@/lib/types";
 
 interface Props {
@@ -6,29 +22,71 @@ interface Props {
   setCategorieId: (id: number | "Toutes") => void;
 }
 
+function iconeCategorieSvg(nom: string) {
+  const n = nom
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+  if (n.includes("telephon") || n.includes("mobile") || n.includes("iphone")) {
+    return <Smartphone className="w-4 h-4 stroke-[1.75]" />;
+  }
+  if (n.includes("informat") || n.includes("pc") || n.includes("ordinateur")) {
+    return <Laptop className="w-4 h-4 stroke-[1.75]" />;
+  }
+  if (n.includes("auto") || n.includes("voitur") || n.includes("moto") || n.includes("vehicul")) {
+    return <Car className="w-4 h-4 stroke-[1.75]" />;
+  }
+  if (n.includes("immobil") || n.includes("maison") || n.includes("appart")) {
+    return <Home className="w-4 h-4 stroke-[1.75]" />;
+  }
+  if (n.includes("mode") || n.includes("vetement") || n.includes("chaussur")) {
+    return <Shirt className="w-4 h-4 stroke-[1.75]" />;
+  }
+  if (n.includes("electromenag") || n.includes("tv") || n.includes("audio") || n.includes("clim")) {
+    return <Tv className="w-4 h-4 stroke-[1.75]" />;
+  }
+  if (n.includes("meuble") || n.includes("deco")) {
+    return <Sofa className="w-4 h-4 stroke-[1.75]" />;
+  }
+  if (n.includes("bricol") || n.includes("outil") || n.includes("materiel")) {
+    return <Wrench className="w-4 h-4 stroke-[1.75]" />;
+  }
+  if (n.includes("montre") || n.includes("bijou") || n.includes("accessoir")) {
+    return <Watch className="w-4 h-4 stroke-[1.75]" />;
+  }
+  if (n.includes("enfant") || n.includes("bebe")) {
+    return <Baby className="w-4 h-4 stroke-[1.75]" />;
+  }
+  if (n.includes("beaut") || n.includes("parfum") || n.includes("cosmet")) {
+    return <Sparkles className="w-4 h-4 stroke-[1.75]" />;
+  }
+  return <ShoppingBag className="w-4 h-4 stroke-[1.75]" />;
+}
+
 export function CategoriesGrid({
   categories,
   categorieId,
   setCategorieId,
 }: Props) {
   return (
-    <>
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg sm:text-xl font-extrabold text-gray-900">
+    <div>
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="text-base sm:text-lg font-bold text-[#1F2937] dark:text-slate-100">
           Explorer par catégorie
         </h2>
         {categorieId !== "Toutes" && (
           <button
             type="button"
             onClick={() => setCategorieId("Toutes")}
-            className="text-xs font-bold text-emerald-700 hover:underline"
+            className="text-xs font-semibold text-[#15803D] dark:text-emerald-400 hover:underline cursor-pointer"
           >
-            Voir toutes les catégories
+            Toutes les catégories
           </button>
         )}
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
         {categories.map((cat) => {
           const estActive = categorieId === cat.id;
           return (
@@ -36,26 +94,28 @@ export function CategoriesGrid({
               key={cat.id}
               type="button"
               onClick={() => setCategorieId(estActive ? "Toutes" : cat.id)}
-              className={`min-h-[98px] sm:min-h-[106px] px-3 py-3.5 rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 active:scale-95 text-center flex flex-col items-center justify-center gap-2 ${
+              className={`px-3 py-2.5 rounded-xl border transition text-left flex items-center gap-2.5 cursor-pointer ${
                 estActive
-                  ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
-                  : "bg-white hover:border-emerald-400 hover:shadow-xs text-gray-800 border-gray-200/90"
+                  ? "bg-[#15803D] text-white border-[#15803D] font-semibold"
+                  : "bg-white dark:bg-[#111827] hover:border-[#15803D] text-[#1F2937] dark:text-slate-200 border-gray-200 dark:border-slate-800"
               }`}
             >
               <span
-                className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 transition-colors ${
-                  estActive ? "bg-white/20" : "bg-emerald-50"
+                className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                  estActive
+                    ? "bg-white/20 text-white"
+                    : "bg-[#FAFAF7] dark:bg-slate-800 text-[#15803D] dark:text-emerald-400 border border-gray-200/80 dark:border-slate-700"
                 }`}
               >
-                {cat.icone || "🛍️"}
+                {iconeCategorieSvg(cat.nom)}
               </span>
-              <span className="text-xs font-bold leading-snug line-clamp-2">
+              <span className="text-xs font-semibold leading-snug line-clamp-2">
                 {cat.nom}
               </span>
             </button>
           );
         })}
       </div>
-    </>
+    </div>
   );
 }
