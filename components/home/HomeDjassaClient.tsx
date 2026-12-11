@@ -199,7 +199,7 @@ export function HomeDjassaClient({
 
             <button
               type="submit"
-              className="md:col-span-2 w-full h-12 bg-[#15803D] hover:bg-[#166534] text-[#1F2937] dark:text-slate-100 font-semibold text-sm rounded-xl transition flex items-center justify-center cursor-pointer"
+              className="md:col-span-2 w-full h-12 bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm rounded-xl transition flex items-center justify-center cursor-pointer"
             >
               Trouver
             </button>
@@ -212,7 +212,7 @@ export function HomeDjassaClient({
               onClick={() => setCommuneFiltre("")}
               className={`shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer ${
                 communeFiltre === ""
-                  ? "bg-[#15803D] text-[#1F2937] dark:text-slate-100 border-[#047857]"
+                  ? "bg-[#15803D] text-white border-[#047857]"
                   : "bg-white dark:bg-[#111827] text-[#1F2937] dark:text-slate-100 border-gray-200 dark:border-slate-800 hover:border-[#059669]"
               }`}
             >
@@ -226,7 +226,7 @@ export function HomeDjassaClient({
                 onClick={() => setCommuneFiltre(communeFiltre === c ? "" : c)}
                 className={`shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer ${
                   communeFiltre === c
-                    ? "bg-[#15803D] text-[#1F2937] dark:text-slate-100 border-[#047857]"
+                    ? "bg-[#15803D] text-white border-[#047857]"
                     : "bg-white dark:bg-[#111827] text-[#1F2937] dark:text-slate-100 border-gray-200 dark:border-slate-800 hover:border-[#059669]"
                 }`}
               >
@@ -300,7 +300,7 @@ export function HomeDjassaClient({
                   onClick={() => setCategorieFiltre(actif ? null : Number(cat.id))}
                   className={`snap-start shrink-0 w-[44%] sm:w-44 h-11 px-3 rounded-xl border flex items-center gap-2.5 text-left transition cursor-pointer ${
                     actif
-                      ? "bg-[#15803D] text-[#1F2937] dark:text-slate-100 border-[#059669]"
+                      ? "bg-[#15803D] text-white border-[#059669]"
                       : "bg-white dark:bg-[#111827] hover:bg-[#162033] text-[#1F2937] dark:text-slate-100 border-gray-200 dark:border-slate-800"
                   }`}
                 >
@@ -358,7 +358,7 @@ export function HomeDjassaClient({
             </Link>
             <Link
               href="/publier"
-              className="inline-flex items-center gap-1 bg-[#15803D] hover:bg-[#166534] text-[#1F2937] dark:text-slate-100 text-xs font-semibold px-3 py-1.5 rounded-lg transition"
+              className="inline-flex items-center gap-1 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"
             >
               <Plus className="w-3.5 h-3.5 stroke-[1.75]" />
               <span>Vendre</span>
@@ -377,7 +377,7 @@ export function HomeDjassaClient({
                 setCommuneFiltre("");
                 setCategorieFiltre(null);
               }}
-              className="mt-3 bg-[#15803D] hover:bg-[#166534] text-[#1F2937] dark:text-slate-100 text-xs font-semibold px-4 py-2 rounded-lg cursor-pointer"
+              className="mt-3 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold px-4 py-2 rounded-lg cursor-pointer"
             >
               Réinitialiser les filtres
             </button>
