@@ -232,7 +232,7 @@ function ContenuDetailAnnonce() {
   }
   if (loading) {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-[#94A3B8]">
+      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-gray-600 dark:text-slate-400">
         Chargement de l&apos;annonce...
       </div>
     );
@@ -241,10 +241,10 @@ function ContenuDetailAnnonce() {
   if (!annonce) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-        <h1 className="text-2xl font-black text-[#F8FAFC] mb-2">
+        <h1 className="text-2xl font-black text-[#1F2937] dark:text-slate-100 mb-2">
           Annonce introuvable ou déjà vendue
         </h1>
-        <p className="text-sm text-[#94A3B8] mb-6">
+        <p className="text-sm text-gray-600 dark:text-slate-400 mb-6">
           Cet article n&apos;est plus disponible sur DJASSA.
         </p>
         <Link
@@ -264,7 +264,7 @@ function ContenuDetailAnnonce() {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <Link
           href="/annonces"
-          className="text-sm font-bold text-[#94A3B8] hover:text-emerald-700 transition"
+          className="text-sm font-bold text-gray-600 dark:text-slate-400 hover:text-emerald-700 transition"
         >
           ← Retour au catalogue
         </Link>
@@ -276,7 +276,7 @@ function ContenuDetailAnnonce() {
             className={`text-xs font-bold border px-3.5 py-2 rounded-xl transition ${
               estFavori
                 ? "bg-red-50 border-red-200 text-red-600"
-                : "bg-white border-gray-300 hover:bg-gray-50 text-[#F8FAFC]"
+                : "bg-white border-gray-300 hover:bg-gray-50 text-[#1F2937] dark:text-slate-100"
             }`}
           >
             {estFavori ? "❤️ Sauvegardé" : "🤍 Favoris"}
@@ -285,7 +285,7 @@ function ContenuDetailAnnonce() {
           <button
             type="button"
             onClick={copierLienAnnonce}
-            className="text-xs font-bold bg-[#111827] border border-[#1F2937] hover:border-[#059669] text-[#F8FAFC] px-3.5 py-2 rounded-xl transition"
+            className="text-xs font-bold bg-white dark:bg-[#111827] border border-gray-200 dark:border-slate-800 hover:border-[#059669] text-[#1F2937] dark:text-slate-100 px-3.5 py-2 rounded-xl transition"
           >
             {copieLien ? "✅ Lien copié !" : "🔗 Partager"}
           </button>
@@ -294,16 +294,16 @@ function ContenuDetailAnnonce() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-7 space-y-3">
-          <div className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] overflow-hidden shadow-sm aspect-[4/3] relative flex items-center justify-center">
+          <div className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 text-[#1F2937] dark:text-slate-100 overflow-hidden shadow-sm aspect-[4/3] relative flex items-center justify-center">
             {photos.length > 0 ? (
               <button type="button" onClick={() => setVisionneuseOuverte(true)} title="Agrandir la photo" className="w-full h-full block cursor-zoom-in relative group">
                                 <Image src={String(photos[photoActive] || photos[0] || "")}
-                  alt={annonce.titre}
+                  alt={`${annonce.titre} à ${annonce.commune || "Abidjan"} — DJASSA Abidjan`}
                   className="w-full h-full object-contain bg-gray-900" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                  <span className="absolute top-3 right-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">🔍 Agrandir</span>
+                  <span className="absolute top-3 right-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">Agrandir</span>
                 </button>
             ) : (
-              <div className="text-[#94A3B8] text-sm font-medium">
+              <div className="text-gray-600 dark:text-slate-400 text-sm font-medium">
                 Aucune photo fournie par le vendeur
               </div>
             )}
@@ -325,43 +325,43 @@ function ContenuDetailAnnonce() {
                   className={`relative aspect-square rounded-xl overflow-hidden border-2 transition ${
                     photoActive === index
                       ? "border-emerald-600 ring-2 ring-emerald-200"
-                      : "border-[#1F2937] opacity-75 hover:opacity-100"
+                      : "border-gray-200 dark:border-slate-800 opacity-75 hover:opacity-100"
                   }`}
                 >
                                     <Image src={url}
-                    alt={`Miniature ${index + 1}`}
+                    alt={`${annonce.titre} à ${annonce.commune || "Abidjan"} — photo ${index + 1}`}
                     className="w-full h-full object-cover" fill sizes="96px" />
                 </button>
               ))}
             </div>
           )}
           {annonce.video_url && (
-            <div className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] p-5 shadow-sm mt-6">
-              <h2 className="text-base font-extrabold text-[#F8FAFC] mb-3 flex items-center gap-2">
-                <span>🎥</span> Vidéo de démonstration de l&apos;article
+            <div className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 text-[#1F2937] dark:text-slate-100 p-5 shadow-sm mt-6">
+              <h2 className="text-base font-extrabold text-[#1F2937] dark:text-slate-100 mb-3 flex items-center gap-2">
+                Vidéo de démonstration de l&apos;article
               </h2>
               <video
                 src={annonce.video_url}
                 controls
                 playsInline
                 preload="metadata"
-                className="w-full max-h-[420px] rounded-2xl bg-black"
+                className="w-full max-h-[420px] rounded-xl bg-black"
               />
             </div>
           )}
 
-          <div className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] p-6 shadow-sm mt-6">
-            <h2 className="text-lg font-extrabold text-[#F8FAFC] mb-3">
+          <div className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 text-[#1F2937] dark:text-slate-100 p-6 shadow-sm mt-6">
+            <h2 className="text-lg font-extrabold text-[#1F2937] dark:text-slate-100 mb-3">
               Description de l&apos;article
             </h2>
-            <p className="text-sm text-[#94A3B8] leading-relaxed whitespace-pre-line">
+            <p className="text-sm text-gray-600 dark:text-slate-400 leading-relaxed whitespace-pre-line">
               {annonce.description ||
                 "Aucune description supplémentaire renseignée par le vendeur."}
             </p>
           </div>
         </div>
         <div className="lg:col-span-5 space-y-5">
-          <div className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] p-6 shadow-sm">
+          <div className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 text-[#1F2937] dark:text-slate-100 p-6 shadow-sm">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               {annonce.categories && (
                 <span className="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">
@@ -369,12 +369,12 @@ function ContenuDetailAnnonce() {
                   {annonce.categories.nom}
                 </span>
               )}
-              <span className="bg-[#1F2937] text-[#F8FAFC] text-xs font-bold px-3 py-1 rounded-full">
+              <span className="bg-[#1F2937] text-[#1F2937] dark:text-slate-100 text-xs font-bold px-3 py-1 rounded-full">
                 {annonce.etat}
               </span>
             </div>
 
-            <h1 className="text-2xl font-black text-[#F8FAFC] leading-snug">
+            <h1 className="text-2xl font-black text-[#1F2937] dark:text-slate-100 leading-snug">
               {annonce.titre}
             </h1>
 
@@ -382,12 +382,12 @@ function ContenuDetailAnnonce() {
               {formaterPrixFCFA(annonce.prix)}
             </p>
 
-            <div className="mt-4 pt-4 border-t border-gray-100 space-y-1.5 text-sm text-[#94A3B8]">
+            <div className="mt-4 pt-4 border-t border-gray-100 space-y-1.5 text-sm text-gray-600 dark:text-slate-400">
               <p>
-                📍 <strong className="text-[#F8FAFC]">{annonce.commune}</strong>
+                📍 <strong className="text-[#1F2937] dark:text-slate-100">{annonce.commune}</strong>
                 {annonce.quartier ? ` (${annonce.quartier})` : ""}
               </p>
-              <p className="text-xs text-[#94A3B8] flex flex-wrap items-center gap-2">
+              <p className="text-xs text-gray-600 dark:text-slate-400 flex flex-wrap items-center gap-2">
                 <span>
                   Publiée le{" "}
                   {new Date(annonce.created_at).toLocaleDateString("fr-FR", {
@@ -409,14 +409,14 @@ function ContenuDetailAnnonce() {
                   href={genererLienWhatsApp(annonce.telephone, annonce.titre)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-2xl text-sm flex items-center justify-center gap-2 transition shadow-sm"
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-xl text-sm flex items-center justify-center gap-2 transition shadow-sm"
                 >
                   <span>💬</span> Discuter sur WhatsApp
                 </a>
 
                 <a
                   href={"tel:" + annonce.telephone.replace(/\s+/g, "")}
-                  className="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3.5 px-5 rounded-2xl text-sm flex items-center justify-center gap-2 transition"
+                  className="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3.5 px-5 rounded-xl text-sm flex items-center justify-center gap-2 transition"
                 >
                   <span>📞</span> Appeler ({annonce.telephone})
                 </a>
@@ -428,7 +428,7 @@ function ContenuDetailAnnonce() {
                   href="https://wa.me"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-2xl text-sm flex items-center justify-center gap-2 transition shadow-sm"
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-xl text-sm flex items-center justify-center gap-2 transition shadow-sm"
                 >
                   <span>💬</span> Contacter le support DJASSA
                 </a>
@@ -436,16 +436,16 @@ function ContenuDetailAnnonce() {
             )}
           </div>
 
-          <div className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] p-6 shadow-sm">
-            <p className="text-xs font-bold uppercase text-[#94A3B8] mb-2">
+          <div className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 text-[#1F2937] dark:text-slate-100 p-6 shadow-sm">
+            <p className="text-xs font-bold uppercase text-gray-600 dark:text-slate-400 mb-2">
               Informations vendeur
             </p>
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="font-extrabold text-[#F8FAFC] text-base">
+                <p className="font-extrabold text-[#1F2937] dark:text-slate-100 text-base">
                   {vendeur?.nom || "Vendeur DJASSA Abidjan"}
                 </p>
-                <p className="text-xs text-[#94A3B8] mt-0.5">
+                <p className="text-xs text-gray-600 dark:text-slate-400 mt-0.5">
                   Zone : {annonce.commune}
                 </p>
                 {noteVendeur && (
@@ -471,7 +471,7 @@ function ContenuDetailAnnonce() {
             )}
           </div>
 
-          <div className="bg-amber-950/75 rounded-2xl border border-amber-500/40 p-5">
+          <div className="bg-amber-950/75 rounded-xl border border-amber-500/40 p-5">
             <h3 className="text-sm font-bold text-amber-300 flex items-center gap-1.5">
               <span>🛡️</span> Conseils de sécurité DJASSA
             </h3>
@@ -491,7 +491,7 @@ function ContenuDetailAnnonce() {
               type="button"
               onClick={signalerAnnonce}
               disabled={signale}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-xs font-semibold bg-[#111827] hover:bg-rose-950/50 border border-[#1F2937] hover:border-rose-500/50 text-[#94A3B8] hover:text-rose-300 px-4 py-2.5 rounded-xl transition cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-xs font-semibold bg-white dark:bg-[#111827] hover:bg-rose-950/50 border border-gray-200 dark:border-slate-800 hover:border-rose-500/50 text-gray-600 dark:text-slate-400 hover:text-rose-300 px-4 py-2.5 rounded-xl transition cursor-pointer"
             >
               {signale
                 ? "🚩 Annonce signalée à l'équipe DJASSA"
@@ -501,13 +501,13 @@ function ContenuDetailAnnonce() {
         </div>
       </div>
       {similaires.length > 0 && (
-        <section className="mt-14 pt-10 border-t border-[#1F2937]">
+        <section className="mt-14 pt-10 border-t border-gray-200 dark:border-slate-800">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#F8FAFC]">
+              <h2 className="text-xl sm:text-2xl font-black text-[#1F2937] dark:text-slate-100">
                 Annonces similaires à Abidjan
               </h2>
-              <p className="text-xs sm:text-sm text-[#94A3B8] mt-0.5">
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-400 mt-0.5">
                 Autres articles dans la même catégorie ou à {annonce.commune}
               </p>
             </div>
@@ -524,7 +524,7 @@ function ContenuDetailAnnonce() {
               <Link
                 key={sim.id}
                 href={`/annonces/${sim.id}`}
-                className="bg-white rounded-2xl border border-[#1F2937] overflow-hidden shadow-sm hover:shadow-md hover:border-emerald-400 transition flex flex-col"
+                className="bg-white rounded-xl border border-gray-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:border-emerald-400 transition flex flex-col"
               >
                 <div className="h-44 bg-[#1F2937] relative">
                   {Array.isArray(sim.photos) && sim.photos.length > 0 ? (
@@ -532,11 +532,11 @@ function ContenuDetailAnnonce() {
                       alt={sim.titre}
                       className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#94A3B8] text-xs">
+                    <div className="w-full h-full flex items-center justify-center text-gray-600 dark:text-slate-400 text-xs">
                       Aucune photo
                     </div>
                   )}
-                  <span className="absolute top-2.5 left-2.5 bg-white/95 text-[#F8FAFC] text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm">
+                  <span className="absolute top-2.5 left-2.5 bg-white/95 text-[#1F2937] dark:text-slate-100 text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm">
                     {sim.etat}
                   </span>
                 </div>
@@ -546,12 +546,12 @@ function ContenuDetailAnnonce() {
                     <p className="text-emerald-700 font-black text-base">
                       {formaterPrixFCFA(sim.prix)}
                     </p>
-                    <h3 className="font-bold text-[#F8FAFC] text-sm mt-1 line-clamp-2">
+                    <h3 className="font-bold text-[#1F2937] dark:text-slate-100 text-sm mt-1 line-clamp-2">
                       {sim.titre}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-[#94A3B8] mt-3 pt-2 border-t border-gray-100">
+                  <p className="text-xs text-gray-600 dark:text-slate-400 mt-3 pt-2 border-t border-gray-100">
                     📍 {sim.commune}
                     {sim.quartier ? ` (${sim.quartier})` : ""}
                   </p>
@@ -612,7 +612,7 @@ function ContenuDetailAnnonce() {
           >
                         <Image src={String(photos[photoActive] || photos[0])}
               alt={annonce.titre}
-              className="max-h-[78vh] max-w-full object-contain rounded-2xl shadow-2xl" width={160} height={160} />
+              className="max-h-[78vh] max-w-full object-contain rounded-xl shadow-2xl" width={160} height={160} />
             <span className="text-xs font-bold text-gray-200 bg-white/15 px-3.5 py-1 rounded-full">
               Photo {photoActive + 1} / {photos.length} • Touchez à côté pour fermer
             </span>
@@ -628,7 +628,7 @@ export default function DetailAnnoncePage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-5xl mx-auto px-4 py-16 text-center text-[#94A3B8]">
+        <div className="max-w-5xl mx-auto px-4 py-16 text-center text-gray-600 dark:text-slate-400">
           Chargement de la fiche produit...
         </div>
       }
