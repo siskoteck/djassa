@@ -208,3 +208,10 @@ body {
   background-color: var(--djassa-bg);
   color: var(--djassa-text);
 }
+
+
+/* Rendu sombre soigne DJASSA */
+html.dark body {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
