@@ -226,6 +226,16 @@ export default function PublierAnnonceDjassaPage() {
     setEtape((e) => Math.max(1, e - 1));
   }
 
+  function slugSeoDjassa(texte: string): string {
+    return texte
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 36);
+  }
+
   async function handlePublier() {
     const errTitreFinal = validerQualiteTitreDjassa(titre);
     if (errTitreFinal) {
@@ -271,7 +281,9 @@ export default function PublierAnnonceDjassaPage() {
           (fichierAEnvoyer as File).name?.split(".").pop() ||
           fichierOriginal.name.split(".").pop() ||
           "webp";
-        const chemin = `${userId}/${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}.${ext}`;
+        const slugCommune = slugSeoDjassa(commune || "abidjan") || "abidjan";
+        const slugTitre = slugSeoDjassa(titre || "annonce") || "annonce";
+        const chemin = `${userId}/${slugCommune}-${slugTitre}-${i + 1}-${Date.now().toString(36)}.${ext}`;
 
         const { error: uploadErr } = await supabase.storage
           .from("annonces-photos")

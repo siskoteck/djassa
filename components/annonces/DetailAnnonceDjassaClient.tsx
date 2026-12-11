@@ -298,9 +298,9 @@ function ContenuDetailAnnonce() {
             {photos.length > 0 ? (
               <button type="button" onClick={() => setVisionneuseOuverte(true)} title="Agrandir la photo" className="w-full h-full block cursor-zoom-in relative group">
                                 <Image src={String(photos[photoActive] || photos[0] || "")}
-                  alt={annonce.titre}
+                  alt={`${annonce.titre} à ${annonce.commune || "Abidjan"} — DJASSA Abidjan`}
                   className="w-full h-full object-contain bg-gray-900" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                  <span className="absolute top-3 right-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">🔍 Agrandir</span>
+                  <span className="absolute top-3 right-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">Agrandir</span>
                 </button>
             ) : (
               <div className="text-[#94A3B8] text-sm font-medium">
@@ -329,7 +329,7 @@ function ContenuDetailAnnonce() {
                   }`}
                 >
                                     <Image src={url}
-                    alt={`Miniature ${index + 1}`}
+                    alt={`${annonce.titre} à ${annonce.commune || "Abidjan"} — photo ${index + 1}`}
                     className="w-full h-full object-cover" fill sizes="96px" />
                 </button>
               ))}
@@ -338,7 +338,7 @@ function ContenuDetailAnnonce() {
           {annonce.video_url && (
             <div className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] p-5 shadow-sm mt-6">
               <h2 className="text-base font-extrabold text-[#F8FAFC] mb-3 flex items-center gap-2">
-                <span>🎥</span> Vidéo de démonstration de l&apos;article
+                Vidéo de démonstration de l&apos;article
               </h2>
               <video
                 src={annonce.video_url}
