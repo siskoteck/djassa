@@ -83,17 +83,17 @@ function NavbarDjassaContenu() {
   function styleLienDesktop(href: string) {
     return estActif(href)
       ? "bg-[#15803D] text-white font-semibold px-3.5 py-2 rounded-lg transition whitespace-nowrap"
-      : "text-[#1F2937] dark:text-slate-200 hover:text-[#15803D] dark:hover:text-emerald-400 hover:bg-[#FAFAF7] dark:hover:bg-slate-800 font-medium px-3.5 py-2 rounded-lg transition whitespace-nowrap";
+      : "text-[#F8FAFC] hover:text-[#34D399] hover:bg-[#111827] font-medium px-3.5 py-2 rounded-lg transition whitespace-nowrap";
   }
 
   function styleOngletMobile(href: string) {
     return estActif(href)
-      ? "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-[#15803D] dark:text-emerald-400 font-bold border border-emerald-200/80 dark:border-emerald-500/30 transition"
-      : "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg text-gray-600 dark:text-slate-300 hover:text-[#15803D] font-medium transition";
+      ? "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg bg-[#111827] text-[#34D399] font-bold border border-[#059669]/50 transition"
+      : "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg text-[#94A3B8] hover:text-[#34D399] font-medium transition";
   }
   return (
     <>
-      <header className="bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 sticky top-0 z-40">
+      <header className="bg-[#0B1220]/95 backdrop-blur-md border-b border-[#1F2937] sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 shrink-0">
             <Link href="/" onClick={handleClicAccueil} className="flex items-center gap-1.5">
@@ -203,7 +203,7 @@ function NavbarDjassaContenu() {
 
       <nav
         aria-label="Navigation principale mobile"
-        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-t border-gray-200 dark:border-slate-800 px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#0B1220] border-t border-[#1F2937] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
       >
         <div className="grid grid-cols-5 items-center text-[11px] gap-1">
           <Link href="/" onClick={handleClicAccueil} className={styleOngletMobile("/")}>

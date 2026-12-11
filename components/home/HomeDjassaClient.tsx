@@ -122,30 +122,30 @@ export function HomeDjassaClient({
     : COMMUNES_ABIDJAN.slice(0, 5);
 
   return (
-    <div className="bg-[#FAFAF7] dark:bg-[#FAFAF7] dark:bg-[#0B1220] text-[#1F2937] dark:text-[#1F2937] dark:text-slate-100 pb-20 overflow-x-clip">
+    <div className="bg-[#0B1220] text-[#F8FAFC] pb-20 overflow-x-clip">
       {/* 2. Hero Dark #0B1220 / #0F172A */}
-      <section className="bg-white dark:bg-white dark:bg-[#111827] border-b border-gray-200 dark:border-slate-800 pt-5 pb-6 px-4">
+      <section className="bg-gradient-to-b from-[#0B1220] to-[#0F172A] border-b border-[#1F2937] pt-5 pb-6 px-4">
         <div className="max-w-6xl mx-auto">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#15803D] dark:text-emerald-400">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#34D399]">
             ABIDJAN · {totalAnnonces >= 300 ? `${totalAnnonces} BONNES AFFAIRES ACTIVES` : "DE NOUVELLES ANNONCES CHAQUE JOUR"} · ZÉRO COMMISSION
           </p>
 
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight mt-1.5 leading-tight">
-            <span className="block text-[#1F2937] dark:text-slate-100">Le vrai djassa d&apos;Abidjan.</span>
-            <span className="block text-[#15803D] dark:text-emerald-400">Achetez et vendez sans palabres.</span>
+            <span className="block text-[#F8FAFC]">Le vrai djassa d&apos;Abidjan.</span>
+            <span className="block text-[#34D399]">Achetez et vendez sans palabres.</span>
           </h1>
 
-          <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mt-2 max-w-2xl line-clamp-2">
+          <p className="text-xs sm:text-sm text-[#94A3B8] mt-2 max-w-2xl line-clamp-2">
             De Treichville à Yopougon, Cocody et Marcory. Discussion directe sur WhatsApp et remise en main propre.
           </p>
 
           {/* 3. Bloc recherche dark #111827 bordure #1F2937 rounded-2xl */}
           <form
             onSubmit={soumettreRecherche}
-            className="mt-4 bg-[#FAFAF7] dark:bg-[#FAFAF7] dark:bg-[#0F172A] border border-gray-200 dark:border-slate-800 rounded-xl p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3"
+            className="mt-4 bg-[#111827] border border-[#1F2937] rounded-2xl p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3"
           >
             <div className="md:col-span-6 relative flex items-center">
-              <Search className="w-4 h-4 text-gray-600 dark:text-slate-400 absolute left-3.5 pointer-events-none stroke-[1.75]" />
+              <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 pointer-events-none stroke-[1.75]" />
               <label htmlFor="djassa-hero-search" className="sr-only">
                 Que cherchez-vous ?
               </label>
@@ -156,7 +156,7 @@ export function HomeDjassaClient({
                 value={requete}
                 onChange={(e) => setRequete(e.target.value)}
                 placeholder="Que cherchez-vous ? (iPhone, Split, ...)"
-                className="w-full h-12 pl-10 pr-8 rounded-xl bg-[#FAFAF7] dark:bg-[#0F172A] border border-gray-200 dark:border-slate-800 text-base sm:text-sm text-[#1F2937] dark:text-slate-100 placeholder:text-gray-600 dark:text-slate-400 focus:outline-none focus:border-[#059669]"
+                className="w-full h-12 pl-10 pr-8 rounded-xl bg-[#0F172A] border border-[#1F2937] text-base sm:text-sm text-[#F8FAFC] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#059669]"
               />
               {requete && (
                 <button
@@ -168,7 +168,7 @@ export function HomeDjassaClient({
                     }
                   }}
                   aria-label="Effacer la recherche"
-                  className="absolute right-2.5 text-gray-600 dark:text-slate-400 hover:text-[#1F2937] dark:text-slate-100 text-xs font-bold px-1.5 py-0.5 rounded-md bg-[#1F2937] cursor-pointer"
+                  className="absolute right-2.5 text-[#94A3B8] hover:text-[#F8FAFC] text-xs font-bold px-1.5 py-0.5 rounded-md bg-[#1F2937] cursor-pointer"
                 >
                   ✕
                 </button>
@@ -176,7 +176,7 @@ export function HomeDjassaClient({
             </div>
 
             <div className="md:col-span-4 relative flex items-center">
-              <MapPin className="w-4 h-4 text-gray-600 dark:text-slate-400 absolute left-3.5 pointer-events-none stroke-[1.75]" />
+              <MapPin className="w-4 h-4 text-[#94A3B8] absolute left-3.5 pointer-events-none stroke-[1.75]" />
               <label htmlFor="djassa-hero-commune" className="sr-only">
                 Toutes les communes d&apos;Abidjan
               </label>
@@ -185,7 +185,7 @@ export function HomeDjassaClient({
                 style={{ fontSize: "16px" }}
                 value={communeFiltre}
                 onChange={(e) => setCommuneFiltre(e.target.value)}
-                className="w-full h-12 pl-10 pr-3 rounded-xl bg-[#FAFAF7] dark:bg-[#0F172A] border border-gray-200 dark:border-slate-800 text-base sm:text-sm text-[#1F2937] dark:text-slate-100 focus:outline-none focus:border-[#059669]"
+                className="w-full h-12 pl-10 pr-3 rounded-xl bg-[#0F172A] border border-[#1F2937] text-base sm:text-sm text-[#F8FAFC] focus:outline-none focus:border-[#059669]"
               >
                 <option value="">Toutes les communes d&apos;Abidjan</option>
                 {COMMUNES_ABIDJAN.map((c) => (
@@ -199,7 +199,7 @@ export function HomeDjassaClient({
 
             <button
               type="submit"
-              className="md:col-span-2 w-full h-12 bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm rounded-xl transition flex items-center justify-center cursor-pointer"
+              className="md:col-span-2 w-full h-12 bg-[#047857] hover:bg-[#059669] text-[#F8FAFC] font-semibold text-sm rounded-xl transition flex items-center justify-center cursor-pointer"
             >
               Trouver
             </button>
@@ -212,8 +212,8 @@ export function HomeDjassaClient({
               onClick={() => setCommuneFiltre("")}
               className={`shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer ${
                 communeFiltre === ""
-                  ? "bg-[#15803D] text-white border-[#047857]"
-                  : "bg-white dark:bg-[#111827] text-[#1F2937] dark:text-slate-100 border-gray-200 dark:border-slate-800 hover:border-[#059669]"
+                  ? "bg-[#047857] text-[#F8FAFC] border-[#047857]"
+                  : "bg-[#111827] text-[#F8FAFC] border-[#1F2937] hover:border-[#059669]"
               }`}
             >
               Tout Abidjan
@@ -226,8 +226,8 @@ export function HomeDjassaClient({
                 onClick={() => setCommuneFiltre(communeFiltre === c ? "" : c)}
                 className={`shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg border transition cursor-pointer ${
                   communeFiltre === c
-                    ? "bg-[#15803D] text-white border-[#047857]"
-                    : "bg-white dark:bg-[#111827] text-[#1F2937] dark:text-slate-100 border-gray-200 dark:border-slate-800 hover:border-[#059669]"
+                    ? "bg-[#047857] text-[#F8FAFC] border-[#047857]"
+                    : "bg-[#111827] text-[#F8FAFC] border-[#1F2937] hover:border-[#059669]"
                 }`}
               >
                 {c}
@@ -237,7 +237,7 @@ export function HomeDjassaClient({
             <button
               type="button"
               onClick={() => setVoirToutesCommunes(!voirToutesCommunes)}
-              className="shrink-0 text-xs font-semibold text-[#15803D] dark:text-emerald-400 hover:text-[#6EE7B7] px-2 py-1.5 cursor-pointer"
+              className="shrink-0 text-xs font-semibold text-[#34D399] hover:text-[#6EE7B7] px-2 py-1.5 cursor-pointer"
             >
               {voirToutesCommunes ? "Réduire" : "+8 communes"}
             </button>
@@ -250,7 +250,7 @@ export function HomeDjassaClient({
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-xs bg-amber-500 shrink-0" />
-              <h2 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-slate-100">
+              <h2 className="text-sm sm:text-base font-bold text-[#F8FAFC]">
                 Rayons du marché
               </h2>
             </div>
@@ -270,7 +270,7 @@ export function HomeDjassaClient({
                 type="button"
                 onClick={() => defilerCarrousel("gauche")}
                 aria-label="Rayons précédents"
-                className="w-7 h-7 rounded-lg bg-white dark:bg-[#111827] hover:bg-[#1F2937] border border-gray-200 dark:border-slate-800 text-[#1F2937] dark:text-slate-100 flex items-center justify-center transition cursor-pointer"
+                className="w-7 h-7 rounded-lg bg-[#111827] hover:bg-[#1F2937] border border-[#1F2937] text-[#F8FAFC] flex items-center justify-center transition cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4 stroke-[1.75]" />
               </button>
@@ -279,7 +279,7 @@ export function HomeDjassaClient({
                 type="button"
                 onClick={() => defilerCarrousel("droite")}
                 aria-label="Rayons suivants"
-                className="w-7 h-7 rounded-lg bg-white dark:bg-[#111827] hover:bg-[#1F2937] border border-gray-200 dark:border-slate-800 text-[#1F2937] dark:text-slate-100 flex items-center justify-center transition cursor-pointer"
+                className="w-7 h-7 rounded-lg bg-[#111827] hover:bg-[#1F2937] border border-[#1F2937] text-[#F8FAFC] flex items-center justify-center transition cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4 stroke-[1.75]" />
               </button>
@@ -300,13 +300,13 @@ export function HomeDjassaClient({
                   onClick={() => setCategorieFiltre(actif ? null : Number(cat.id))}
                   className={`snap-start shrink-0 w-[44%] sm:w-44 h-11 px-3 rounded-xl border flex items-center gap-2.5 text-left transition cursor-pointer ${
                     actif
-                      ? "bg-[#15803D] text-white border-[#059669]"
-                      : "bg-white dark:bg-[#111827] hover:bg-[#162033] text-[#1F2937] dark:text-slate-100 border-gray-200 dark:border-slate-800"
+                      ? "bg-[#047857] text-[#F8FAFC] border-[#059669]"
+                      : "bg-[#111827] hover:bg-[#162033] text-[#F8FAFC] border-[#1F2937]"
                   }`}
                 >
                   <Icone
                     className={`w-4 h-4 shrink-0 stroke-[1.75] ${
-                      actif ? "text-amber-300" : "text-[#15803D] dark:text-emerald-400"
+                      actif ? "text-amber-300" : "text-[#34D399]"
                     }`}
                   />
                   <span className="text-xs font-medium truncate">
@@ -323,12 +323,12 @@ export function HomeDjassaClient({
       {annoncesALaUne.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 pt-6">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-slate-100">
+            <h2 className="text-sm sm:text-base font-bold text-[#F8FAFC]">
               Les bonnes affaires à la une
             </h2>
             <Link
               href="/annonces"
-              className="text-xs font-semibold text-[#15803D] dark:text-emerald-400 hover:text-[#6EE7B7]"
+              className="text-xs font-semibold text-[#34D399] hover:text-[#6EE7B7]"
             >
               Tout le marché →
             </Link>
@@ -345,20 +345,20 @@ export function HomeDjassaClient({
       {/* Annonces récentes */}
       <section className="max-w-6xl mx-auto px-4 pt-7">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 className="text-sm sm:text-base font-bold text-[#1F2937] dark:text-slate-100">
+          <h2 className="text-sm sm:text-base font-bold text-[#F8FAFC]">
             Annonces récentes ({annoncesRecentes.length})
           </h2>
 
           <div className="flex items-center gap-3">
             <Link
               href="/annonces"
-              className="text-xs font-semibold text-[#15803D] dark:text-emerald-400 hover:text-[#6EE7B7]"
+              className="text-xs font-semibold text-[#34D399] hover:text-[#6EE7B7]"
             >
               Catalogue →
             </Link>
             <Link
               href="/publier"
-              className="inline-flex items-center gap-1 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"
+              className="inline-flex items-center gap-1 bg-[#047857] hover:bg-[#059669] text-[#F8FAFC] text-xs font-semibold px-3 py-1.5 rounded-lg transition"
             >
               <Plus className="w-3.5 h-3.5 stroke-[1.75]" />
               <span>Vendre</span>
@@ -367,8 +367,8 @@ export function HomeDjassaClient({
         </div>
 
         {annoncesRecentes.length === 0 ? (
-          <div className="bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 p-8 text-center">
-            <p className="text-sm font-medium text-gray-600 dark:text-slate-400">
+          <div className="bg-[#111827] rounded-xl border border-[#1F2937] p-8 text-center">
+            <p className="text-sm font-medium text-[#94A3B8]">
               Aucune annonce ne correspond à ce filtre pour le moment.
             </p>
             <button
@@ -377,7 +377,7 @@ export function HomeDjassaClient({
                 setCommuneFiltre("");
                 setCategorieFiltre(null);
               }}
-              className="mt-3 bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold px-4 py-2 rounded-lg cursor-pointer"
+              className="mt-3 bg-[#047857] hover:bg-[#059669] text-[#F8FAFC] text-xs font-semibold px-4 py-2 rounded-lg cursor-pointer"
             >
               Réinitialiser les filtres
             </button>

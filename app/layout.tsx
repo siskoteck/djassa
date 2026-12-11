@@ -50,9 +50,9 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("djassa-theme");if(t==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();` }} />
+      <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("djassa-theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})();` }} />
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#FAFAF7] dark:bg-[#0B1220] text-[#1F2937] dark:text-slate-100 min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 text-gray-900 min-h-screen flex flex-col`}
       >
         <PwaManagerDjassa />
         <NavbarDjassa />
