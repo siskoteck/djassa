@@ -63,9 +63,9 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
   const lieuTexte = `${annonce.commune || "Abidjan"}${annonce.quartier ? ` · ${annonce.quartier}` : ""}`;
 
   return (
-    <article className="group bg-white dark:bg-[#111827] rounded-xl border border-gray-200 dark:border-slate-800 hover:border-[#15803D] dark:hover:border-emerald-500/60 overflow-hidden transition flex flex-col justify-between">
+    <article className="group bg-white dark:bg-[var(--djassa-surface)] rounded-xl border border-gray-200 dark:border-slate-800 hover:border-[#15803D] dark:hover:border-emerald-500/60 overflow-hidden transition flex flex-col justify-between">
       <Link href={`/annonces/${annonce.id}`} className="block flex-1">
-        <div className="relative aspect-[4/3] bg-[#FAFAF7] dark:bg-[#0F172A] overflow-hidden border-b border-gray-100 dark:border-slate-800">
+        <div className="relative aspect-[4/3] bg-[#FAFAF7] dark:bg-[var(--djassa-bg)] overflow-hidden border-b border-gray-100 dark:border-slate-800">
           {photoPrincipale ? (
             <Image
               unoptimized
@@ -92,7 +92,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
             type="button"
             onClick={toggleFavori}
             aria-label={estFavori ? "Retirer des favoris" : "Ajouter aux favoris"}
-            className="absolute top-2 right-2 w-7 h-7 rounded-lg bg-white/90 dark:bg-[#0B1220]/80 hover:bg-white text-[#1F2937] dark:text-slate-100 border border-gray-200/80 dark:border-slate-700 flex items-center justify-center transition cursor-pointer"
+            className="absolute top-2 right-2 w-7 h-7 rounded-lg bg-white/90 dark:bg-[var(--djassa-bg)]/80 hover:bg-white text-[#1F2937] dark:text-slate-100 border border-gray-200/80 dark:border-slate-700 flex items-center justify-center transition cursor-pointer"
           >
             <Heart
               className={`w-3.5 h-3.5 stroke-[1.75] ${

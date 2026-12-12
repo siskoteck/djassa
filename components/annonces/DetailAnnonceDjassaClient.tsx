@@ -232,7 +232,7 @@ function ContenuDetailAnnonce() {
   }
   if (loading) {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-[#94A3B8]">
+      <div className="max-w-5xl mx-auto px-4 py-16 text-center text-[var(--djassa-muted)]">
         Chargement de l&apos;annonce...
       </div>
     );
@@ -241,10 +241,10 @@ function ContenuDetailAnnonce() {
   if (!annonce) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-        <h1 className="text-2xl font-black text-[#F8FAFC] mb-2">
+        <h1 className="text-2xl font-black text-[var(--djassa-text)] mb-2">
           Annonce introuvable ou déjà vendue
         </h1>
-        <p className="text-sm text-[#94A3B8] mb-6">
+        <p className="text-sm text-[var(--djassa-muted)] mb-6">
           Cet article n&apos;est plus disponible sur DJASSA.
         </p>
         <Link
@@ -264,7 +264,7 @@ function ContenuDetailAnnonce() {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <Link
           href="/annonces"
-          className="text-sm font-bold text-[#94A3B8] hover:text-emerald-700 transition"
+          className="text-sm font-bold text-[var(--djassa-muted)] hover:text-emerald-700 transition"
         >
           ← Retour au catalogue
         </Link>
@@ -276,7 +276,7 @@ function ContenuDetailAnnonce() {
             className={`text-xs font-bold border px-3.5 py-2 rounded-xl transition ${
               estFavori
                 ? "bg-red-50 border-red-200 text-red-600"
-                : "bg-white border-gray-300 hover:bg-gray-50 text-[#F8FAFC]"
+                : "bg-white border-gray-300 hover:bg-gray-50 text-[var(--djassa-text)]"
             }`}
           >
             {estFavori ? "❤️ Sauvegardé" : "🤍 Favoris"}
@@ -285,7 +285,7 @@ function ContenuDetailAnnonce() {
           <button
             type="button"
             onClick={copierLienAnnonce}
-            className="text-xs font-bold bg-[#111827] border border-[#1F2937] hover:border-[#059669] text-[#F8FAFC] px-3.5 py-2 rounded-xl transition"
+            className="text-xs font-bold bg-[var(--djassa-surface)] border border-[var(--djassa-border)] hover:border-[#059669] text-[var(--djassa-text)] px-3.5 py-2 rounded-xl transition"
           >
             {copieLien ? "✅ Lien copié !" : "🔗 Partager"}
           </button>
@@ -294,7 +294,7 @@ function ContenuDetailAnnonce() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-7 space-y-3">
-          <div className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] overflow-hidden shadow-sm aspect-[4/3] relative flex items-center justify-center">
+          <div className="bg-[var(--djassa-surface)] rounded-2xl border border-[var(--djassa-border)] text-[var(--djassa-text)] overflow-hidden shadow-sm aspect-[4/3] relative flex items-center justify-center">
             {photos.length > 0 ? (
               <button type="button" onClick={() => setVisionneuseOuverte(true)} title="Agrandir la photo" className="w-full h-full block cursor-zoom-in relative group">
                                 <Image src={String(photos[photoActive] || photos[0] || "")}
@@ -303,7 +303,7 @@ function ContenuDetailAnnonce() {
                   <span className="absolute top-3 right-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">Agrandir</span>
                 </button>
             ) : (
-              <div className="text-[#94A3B8] text-sm font-medium">
+              <div className="text-[var(--djassa-muted)] text-sm font-medium">
                 Aucune photo fournie par le vendeur
               </div>
             )}
@@ -325,7 +325,7 @@ function ContenuDetailAnnonce() {
                   className={`relative aspect-square rounded-xl overflow-hidden border-2 transition ${
                     photoActive === index
                       ? "border-emerald-600 ring-2 ring-emerald-200"
-                      : "border-[#1F2937] opacity-75 hover:opacity-100"
+                      : "border-[var(--djassa-border)] opacity-75 hover:opacity-100"
                   }`}
                 >
                                     <Image src={url}
@@ -336,8 +336,8 @@ function ContenuDetailAnnonce() {
             </div>
           )}
           {annonce.video_url && (
-            <div className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] p-5 shadow-sm mt-6">
-              <h2 className="text-base font-extrabold text-[#F8FAFC] mb-3 flex items-center gap-2">
+            <div className="bg-[var(--djassa-surface)] rounded-2xl border border-[var(--djassa-border)] text-[var(--djassa-text)] p-5 shadow-sm mt-6">
+              <h2 className="text-base font-extrabold text-[var(--djassa-text)] mb-3 flex items-center gap-2">
                 Vidéo de démonstration de l&apos;article
               </h2>
               <video
@@ -350,18 +350,18 @@ function ContenuDetailAnnonce() {
             </div>
           )}
 
-          <div className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] p-6 shadow-sm mt-6">
-            <h2 className="text-lg font-extrabold text-[#F8FAFC] mb-3">
+          <div className="bg-[var(--djassa-surface)] rounded-2xl border border-[var(--djassa-border)] text-[var(--djassa-text)] p-6 shadow-sm mt-6">
+            <h2 className="text-lg font-extrabold text-[var(--djassa-text)] mb-3">
               Description de l&apos;article
             </h2>
-            <p className="text-sm text-[#94A3B8] leading-relaxed whitespace-pre-line">
+            <p className="text-sm text-[var(--djassa-muted)] leading-relaxed whitespace-pre-line">
               {annonce.description ||
                 "Aucune description supplémentaire renseignée par le vendeur."}
             </p>
           </div>
         </div>
         <div className="lg:col-span-5 space-y-5">
-          <div className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] p-6 shadow-sm">
+          <div className="bg-[var(--djassa-surface)] rounded-2xl border border-[var(--djassa-border)] text-[var(--djassa-text)] p-6 shadow-sm">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               {annonce.categories && (
                 <span className="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">
@@ -369,12 +369,12 @@ function ContenuDetailAnnonce() {
                   {annonce.categories.nom}
                 </span>
               )}
-              <span className="bg-[#1F2937] text-[#F8FAFC] text-xs font-bold px-3 py-1 rounded-full">
+              <span className="bg-[#1F2937] text-[var(--djassa-text)] text-xs font-bold px-3 py-1 rounded-full">
                 {annonce.etat}
               </span>
             </div>
 
-            <h1 className="text-2xl font-black text-[#F8FAFC] leading-snug">
+            <h1 className="text-2xl font-black text-[var(--djassa-text)] leading-snug">
               {annonce.titre}
             </h1>
 
@@ -382,12 +382,12 @@ function ContenuDetailAnnonce() {
               {formaterPrixFCFA(annonce.prix)}
             </p>
 
-            <div className="mt-4 pt-4 border-t border-gray-100 space-y-1.5 text-sm text-[#94A3B8]">
+            <div className="mt-4 pt-4 border-t border-gray-100 space-y-1.5 text-sm text-[var(--djassa-muted)]">
               <p>
-                📍 <strong className="text-[#F8FAFC]">{annonce.commune}</strong>
+                📍 <strong className="text-[var(--djassa-text)]">{annonce.commune}</strong>
                 {annonce.quartier ? ` (${annonce.quartier})` : ""}
               </p>
-              <p className="text-xs text-[#94A3B8] flex flex-wrap items-center gap-2">
+              <p className="text-xs text-[var(--djassa-muted)] flex flex-wrap items-center gap-2">
                 <span>
                   Publiée le{" "}
                   {new Date(annonce.created_at).toLocaleDateString("fr-FR", {
@@ -429,16 +429,16 @@ function ContenuDetailAnnonce() {
             )}
           </div>
 
-          <div className="bg-[#111827] rounded-2xl border border-[#1F2937] text-[#F8FAFC] p-6 shadow-sm">
-            <p className="text-xs font-bold uppercase text-[#94A3B8] mb-2">
+          <div className="bg-[var(--djassa-surface)] rounded-2xl border border-[var(--djassa-border)] text-[var(--djassa-text)] p-6 shadow-sm">
+            <p className="text-xs font-bold uppercase text-[var(--djassa-muted)] mb-2">
               Informations vendeur
             </p>
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="font-extrabold text-[#F8FAFC] text-base">
+                <p className="font-extrabold text-[var(--djassa-text)] text-base">
                   {vendeur?.nom || "Vendeur DJASSA Abidjan"}
                 </p>
-                <p className="text-xs text-[#94A3B8] mt-0.5">
+                <p className="text-xs text-[var(--djassa-muted)] mt-0.5">
                   Zone : {annonce.commune}
                 </p>
                 {noteVendeur && (
@@ -484,7 +484,7 @@ function ContenuDetailAnnonce() {
               type="button"
               onClick={signalerAnnonce}
               disabled={signale}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-xs font-semibold bg-[#111827] hover:bg-rose-950/50 border border-[#1F2937] hover:border-rose-500/50 text-[#94A3B8] hover:text-rose-300 px-4 py-2.5 rounded-xl transition cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-xs font-semibold bg-[var(--djassa-surface)] hover:bg-rose-950/50 border border-[var(--djassa-border)] hover:border-rose-500/50 text-[var(--djassa-muted)] hover:text-rose-300 px-4 py-2.5 rounded-xl transition cursor-pointer"
             >
               {signale
                 ? "🚩 Annonce signalée à l'équipe DJASSA"
@@ -494,13 +494,13 @@ function ContenuDetailAnnonce() {
         </div>
       </div>
       {similaires.length > 0 && (
-        <section className="mt-14 pt-10 border-t border-[#1F2937]">
+        <section className="mt-14 pt-10 border-t border-[var(--djassa-border)]">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#F8FAFC]">
+              <h2 className="text-xl sm:text-2xl font-black text-[var(--djassa-text)]">
                 Annonces similaires à Abidjan
               </h2>
-              <p className="text-xs sm:text-sm text-[#94A3B8] mt-0.5">
+              <p className="text-xs sm:text-sm text-[var(--djassa-muted)] mt-0.5">
                 Autres articles dans la même catégorie ou à {annonce.commune}
               </p>
             </div>
@@ -517,7 +517,7 @@ function ContenuDetailAnnonce() {
               <Link
                 key={sim.id}
                 href={`/annonces/${sim.id}`}
-                className="bg-white rounded-2xl border border-[#1F2937] overflow-hidden shadow-sm hover:shadow-md hover:border-emerald-400 transition flex flex-col"
+                className="bg-white rounded-2xl border border-[var(--djassa-border)] overflow-hidden shadow-sm hover:shadow-md hover:border-emerald-400 transition flex flex-col"
               >
                 <div className="h-44 bg-[#1F2937] relative">
                   {Array.isArray(sim.photos) && sim.photos.length > 0 ? (
@@ -525,11 +525,11 @@ function ContenuDetailAnnonce() {
                       alt={sim.titre}
                       className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#94A3B8] text-xs">
+                    <div className="w-full h-full flex items-center justify-center text-[var(--djassa-muted)] text-xs">
                       Aucune photo
                     </div>
                   )}
-                  <span className="absolute top-2.5 left-2.5 bg-white/95 text-[#F8FAFC] text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm">
+                  <span className="absolute top-2.5 left-2.5 bg-white/95 text-[var(--djassa-text)] text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm">
                     {sim.etat}
                   </span>
                 </div>
@@ -539,12 +539,12 @@ function ContenuDetailAnnonce() {
                     <p className="text-emerald-700 font-black text-base">
                       {formaterPrixFCFA(sim.prix)}
                     </p>
-                    <h3 className="font-bold text-[#F8FAFC] text-sm mt-1 line-clamp-2">
+                    <h3 className="font-bold text-[var(--djassa-text)] text-sm mt-1 line-clamp-2">
                       {sim.titre}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-[#94A3B8] mt-3 pt-2 border-t border-gray-100">
+                  <p className="text-xs text-[var(--djassa-muted)] mt-3 pt-2 border-t border-gray-100">
                     📍 {sim.commune}
                     {sim.quartier ? ` (${sim.quartier})` : ""}
                   </p>
@@ -621,7 +621,7 @@ export default function DetailAnnoncePage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-5xl mx-auto px-4 py-16 text-center text-[#94A3B8]">
+        <div className="max-w-5xl mx-auto px-4 py-16 text-center text-[var(--djassa-muted)]">
           Chargement de la fiche produit...
         </div>
       }

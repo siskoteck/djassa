@@ -159,7 +159,7 @@ export function CatalogueAnnoncesClient({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-      <div className="bg-[#111827] text-[#F8FAFC] rounded-2xl border border-[#1F2937] p-3 shadow-xs mb-4 space-y-2.5">
+      <div className="bg-[var(--djassa-surface)] text-[var(--djassa-text)] rounded-2xl border border-[var(--djassa-border)] p-3 shadow-xs mb-4 space-y-2.5">
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
             <input
@@ -167,14 +167,14 @@ export function CatalogueAnnoncesClient({
               value={recherche}
               onChange={(e) => setRecherche(e.target.value)}
               placeholder="Rechercher un article, quartier..."
-              className="w-full bg-[#0F172A] text-[#F8FAFC] placeholder:text-[#94A3B8] border border-[#1F2937] focus:border-[#059669] focus:outline-none rounded-xl px-3.5 py-2 text-sm pr-8"
+              className="w-full bg-[var(--djassa-bg)] text-[var(--djassa-text)] placeholder:text-[var(--djassa-muted)] border border-[var(--djassa-border)] focus:border-[#059669] focus:outline-none rounded-xl px-3.5 py-2 text-sm pr-8"
             />
             {recherche && (
               <button
                 type="button"
                 aria-label="Effacer la recherche"
                 onClick={() => setRecherche("")}
-                className="absolute right-2.5 top-2.5 text-[#94A3B8] hover:text-[#94A3B8]"
+                className="absolute right-2.5 top-2.5 text-[var(--djassa-muted)] hover:text-[var(--djassa-muted)]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -188,7 +188,7 @@ export function CatalogueAnnoncesClient({
               onChange={(e) =>
                 setCategorieId(e.target.value === "Toutes" ? "Toutes" : Number(e.target.value))
               }
-              style={{ fontSize: "16px" }} className="col-span-5 sm:w-44 w-full min-w-0 truncate border border-[#1F2937] focus:border-emerald-600 focus:outline-none rounded-xl px-2 py-2 text-base sm:text-sm bg-[#111827] text-[#F8FAFC]"
+              style={{ fontSize: "16px" }} className="col-span-5 sm:w-44 w-full min-w-0 truncate border border-[var(--djassa-border)] focus:border-emerald-600 focus:outline-none rounded-xl px-2 py-2 text-base sm:text-sm bg-[var(--djassa-surface)] text-[var(--djassa-text)]"
             >
               <option value="Toutes">Catégories</option>
               {categoriesInitiales.map((cat) => (
@@ -202,7 +202,7 @@ export function CatalogueAnnoncesClient({
               aria-label="Commune"
               value={commune}
               onChange={(e) => setCommune(e.target.value)}
-              style={{ fontSize: "16px" }} className="col-span-5 sm:w-40 w-full min-w-0 truncate border border-[#1F2937] focus:border-emerald-600 focus:outline-none rounded-xl px-2 py-2 text-base sm:text-sm bg-[#111827] text-[#F8FAFC]"
+              style={{ fontSize: "16px" }} className="col-span-5 sm:w-40 w-full min-w-0 truncate border border-[var(--djassa-border)] focus:border-emerald-600 focus:outline-none rounded-xl px-2 py-2 text-base sm:text-sm bg-[var(--djassa-surface)] text-[var(--djassa-text)]"
             >
               <option value="Toutes">Communes</option>
               {COMMUNES_ABIDJAN.map((c) => (
@@ -217,8 +217,8 @@ export function CatalogueAnnoncesClient({
               onClick={() => setFiltresOuverts((v) => !v)}
               className={`col-span-2 sm:w-auto w-full inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2.5 rounded-xl border text-xs font-extrabold transition ${
                 filtresOuverts || nbFiltresActifs > 0
-                  ? "bg-[#047857]/20 border-[#059669] text-[#34D399]"
-                  : "bg-[#0F172A] border-[#1F2937] text-[#94A3B8] hover:bg-[#1F2937]"
+                  ? "bg-[#047857]/20 border-[#059669] text-[var(--djassa-primary)]"
+                  : "bg-[var(--djassa-bg)] border-[var(--djassa-border)] text-[var(--djassa-muted)] hover:bg-[#1F2937]"
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -232,13 +232,13 @@ export function CatalogueAnnoncesClient({
           </div>
         </div>
         {filtresOuverts && (
-          <div className="pt-2.5 border-t border-[#1F2937] space-y-3">
+          <div className="pt-2.5 border-t border-[var(--djassa-border)] space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <select
                 aria-label="État de l'article"
                 value={etatFiltre}
                 onChange={(e) => setEtatFiltre(e.target.value)}
-                className="border border-[#1F2937] rounded-xl px-3 py-2 text-xs sm:text-sm bg-[#111827] text-[#F8FAFC]"
+                className="border border-[var(--djassa-border)] rounded-xl px-3 py-2 text-xs sm:text-sm bg-[var(--djassa-surface)] text-[var(--djassa-text)]"
               >
                 <option value="Tous">Tous les états</option>
                 {ETATS_ARTICLE.map((item) => (
@@ -255,16 +255,16 @@ export function CatalogueAnnoncesClient({
                   value={prixMin}
                   onChange={(e) => setPrixMin(e.target.value)}
                   placeholder="Prix min (F)"
-                  className="w-full bg-[#0F172A] text-[#F8FAFC] placeholder:text-[#94A3B8] border border-[#1F2937] focus:border-[#059669] focus:outline-none rounded-xl px-3 py-2 text-xs sm:text-sm"
+                  className="w-full bg-[var(--djassa-bg)] text-[var(--djassa-text)] placeholder:text-[var(--djassa-muted)] border border-[var(--djassa-border)] focus:border-[#059669] focus:outline-none rounded-xl px-3 py-2 text-xs sm:text-sm"
                 />
-                <span className="text-[#94A3B8] text-xs">—</span>
+                <span className="text-[var(--djassa-muted)] text-xs">—</span>
                 <input
                   type="number"
                   min={0}
                   value={prixMax}
                   onChange={(e) => setPrixMax(e.target.value)}
                   placeholder="Prix max (F)"
-                  className="w-full bg-[#0F172A] text-[#F8FAFC] placeholder:text-[#94A3B8] border border-[#1F2937] focus:border-[#059669] focus:outline-none rounded-xl px-3 py-2 text-xs sm:text-sm"
+                  className="w-full bg-[var(--djassa-bg)] text-[var(--djassa-text)] placeholder:text-[var(--djassa-muted)] border border-[var(--djassa-border)] focus:border-[#059669] focus:outline-none rounded-xl px-3 py-2 text-xs sm:text-sm"
                 />
               </div>
 
@@ -274,7 +274,7 @@ export function CatalogueAnnoncesClient({
                 onChange={(e) =>
                   setTri(e.target.value as "recentes" | "prix_asc" | "prix_desc")
                 }
-                className="border border-[#1F2937] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold bg-[#111827] text-[#F8FAFC]"
+                className="border border-[var(--djassa-border)] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold bg-[var(--djassa-surface)] text-[var(--djassa-text)]"
               >
                 <option value="recentes">Trier : Plus récentes</option>
                 <option value="prix_asc">Trier : Prix croissant</option>
@@ -306,7 +306,7 @@ export function CatalogueAnnoncesClient({
       </div>
 
       <div className="flex items-center justify-between gap-2 mb-3">
-        <h1 className="text-sm sm:text-base font-black text-[#F8FAFC]">
+        <h1 className="text-sm sm:text-base font-black text-[var(--djassa-text)]">
           {chargementFiltre
             ? "Recherche en cours..."
             : `${totalExact} annonce(s) disponible(s) à Abidjan`}
@@ -315,7 +315,7 @@ export function CatalogueAnnoncesClient({
           <button
             type="button"
             onClick={reinitialiserTout}
-            className="text-xs font-semibold text-[#34D399] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[var(--djassa-primary)] hover:underline cursor-pointer"
           >
             Réinitialiser
           </button>
@@ -334,14 +334,14 @@ export function CatalogueAnnoncesClient({
 
           {aPlusDAnnonces && (
             <div className="mt-8 flex flex-col items-center gap-2">
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[var(--djassa-muted)]">
                 Affichage de {annoncesListe.length} sur {totalExact} annonces
               </p>
               <button
                 type="button"
                 disabled={chargementSuite}
                 onClick={() => executerRequeteServeur(annoncesListe.length, true)}
-                className="px-6 py-3 rounded-2xl bg-[#111827] text-[#F8FAFC] border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 font-extrabold text-xs sm:text-sm shadow-xs transition disabled:opacity-50"
+                className="px-6 py-3 rounded-2xl bg-[var(--djassa-surface)] text-[var(--djassa-text)] border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 font-extrabold text-xs sm:text-sm shadow-xs transition disabled:opacity-50"
               >
                 {chargementSuite ? "Chargement en cours..." : "Charger plus d'annonces"}
               </button>
