@@ -422,7 +422,7 @@ export default function AdminDjassaPage() {
           className={`px-4 py-2.5 rounded-xl text-sm font-bold transition ${
             onglet === "annonces"
               ? "bg-emerald-600 text-white"
-              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
+              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 dark:hover:bg-slate-800"
           }`}
         >
           🛍️ Annonces ({annonces.length})
@@ -434,7 +434,7 @@ export default function AdminDjassaPage() {
           className={`px-4 py-2.5 rounded-xl text-sm font-bold transition ${
             onglet === "vendeurs"
               ? "bg-emerald-600 text-white"
-              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
+              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 dark:hover:bg-slate-800"
           }`}
         >
           👥 Vendeurs ({vendeurs.length})
@@ -446,7 +446,7 @@ export default function AdminDjassaPage() {
           className={`px-4 py-2.5 rounded-xl text-sm font-bold transition ${
             onglet === "messages"
               ? "bg-emerald-600 text-white"
-              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
+              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 dark:hover:bg-slate-800"
           }`}
         >
           📩 Messages ({messages.length})
@@ -463,7 +463,7 @@ export default function AdminDjassaPage() {
           className={`px-4 py-2.5 rounded-xl text-sm font-bold transition ${
             onglet === "bannieres"
               ? "bg-emerald-600 text-white"
-              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
+              : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 dark:hover:bg-slate-800"
           }`}
         >
           🖼️ Bannières ({bannieres.length})
@@ -511,7 +511,7 @@ export default function AdminDjassaPage() {
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {annoncesFiltrees.map((a) => (
-                  <tr key={a.id} className="hover:bg-gray-50">
+                  <tr key={a.id} className="hover:bg-gray-50 dark:hover:bg-slate-800 dark:hover:bg-slate-800/70 transition">
                     <td className="py-3 px-2 font-bold text-gray-900">
                       <Link
                         href={`/annonces/${a.id}`}
@@ -577,7 +577,7 @@ export default function AdminDjassaPage() {
             </thead>
             <tbody className="divide-y divide-gray-100">
               {vendeurs.map((v) => (
-                <tr key={v.id} className="hover:bg-gray-50">
+                <tr key={v.id} className="hover:bg-gray-50 dark:hover:bg-slate-800 dark:hover:bg-slate-800/70 transition">
                   <td className="py-3 px-2 font-bold text-gray-900">{v.nom}</td>
                   <td className="py-3 px-2 text-xs text-gray-600">
                     {v.telephone || "—"} • {v.email || "—"}
@@ -658,14 +658,14 @@ export default function AdminDjassaPage() {
                     <button
                       type="button"
                       onClick={() => toggleMessageLu(m.id, m.lu)}
-                      className="text-xs font-bold px-3 py-1.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 transition"
+                      className="text-xs font-bold px-3 py-1.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 dark:hover:bg-slate-800 transition"
                     >
                       {m.lu ? "Marquer non lu" : "✓ Marquer lu"}
                     </button>
                     <button
                       type="button"
                       onClick={() => supprimerMessage(m.id)}
-                      className="text-xs font-bold text-red-600 px-3 py-1.5 rounded-xl hover:bg-red-50 transition"
+                      className="text-xs font-bold text-red-600 px-3 py-1.5 rounded-xl hover:bg-red-50 dark:hover:bg-red-500/15 transition"
                     >
                       Supprimer
                     </button>
@@ -812,14 +812,14 @@ export default function AdminDjassaPage() {
                     <button
                       type="button"
                       onClick={() => toggleBanniereActive(b.id, b.active)}
-                      className="text-xs font-bold px-3 py-1.5 rounded-xl border border-gray-300 hover:bg-gray-50"
+                      className="text-xs font-bold px-3 py-1.5 rounded-xl border border-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800"
                     >
                       {b.active ? "Désactiver" : "Activer"}
                     </button>
                     <button
                       type="button"
                       onClick={() => supprimerBanniere(b.id)}
-                      className="text-xs font-bold text-red-600 px-3 py-1.5 rounded-xl hover:bg-red-50"
+                      className="text-xs font-bold text-red-600 px-3 py-1.5 rounded-xl hover:bg-red-50 dark:hover:bg-red-500/15"
                     >
                       Supprimer
                     </button>
