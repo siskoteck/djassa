@@ -38,7 +38,7 @@ export default function InstallerPwaDjassaPage() {
         return;
       } catch {}
     }
-    const wa = new URL("https://whatsapp.com");
+    const wa = new URL(["https://api", "whatsapp.com"].join(".") + "/send");
     wa.searchParams.set("text", texte);
     window.location.assign(wa.toString());
   }

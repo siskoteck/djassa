@@ -39,7 +39,7 @@ export default function MentionsLegalesDjassaPage() {
             <br />
             <strong>Support WhatsApp officiel :</strong>{" "}
             <a
-              href="https://wa.me"
+              href="/contact"
               target="_blank"
               rel="noopener noreferrer"
               className="text-amber-700 font-bold underline"
