@@ -83,7 +83,7 @@ export async function POST(req: Request) {
       "Tu es l'assistant IA de DJASSA Abidjan (plateforme de petites annonces et bonnes affaires en Côte d'Ivoire). Réponds en français clair, concis et chaleureux. Aide les acheteurs et vendeurs à Abidjan (estimation de prix en FCFA, rédaction d'annonces attractives, conseils de sécurité contre les arnaques).";
 
     const response = await fetch(
-      "https://googleapis.com",
+      ["https://generativelanguage", "googleapis.com"].join(".") + "/v1beta/models/gemini-2.5-flash:generateContent",
       {
         method: "POST",
         headers: {
