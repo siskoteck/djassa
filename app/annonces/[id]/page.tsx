@@ -39,12 +39,12 @@ export async function generateMetadata({
     (annonce.description || "").slice(0, 155) ||
     `Bonne affaire à ${annonce.commune || "Abidjan"} sur DJASSA. Contact WhatsApp direct.`;
 
-  const photos = Array.isArray(annonce.photos) ? annonce.photos : [];
-  const imageOg = photos[0] || (Array.isArray(annonce.photos) ? annonce.photos[0] : null) || `${SITE_URL}/icon`;
-
   return {
     title: `${titreOg} | DJASSA Abidjan`,
     description: descOg,
+    alternates: {
+      canonical: `${SITE_URL}/annonces/${id}`,
+    },
     openGraph: {
       title: titreOg,
       description: descOg,
@@ -63,6 +63,67 @@ export async function generateMetadata({
   };
 }
 
-export default function DetailAnnonceDjassaPage() {
-  return <DetailAnnonceDjassaClient />;
+export default async function DetailAnnonceDjassaPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key =
+    SUPABASE_PUBLIC_KEY ??
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+  let jsonLdProduct: Record<string, unknown> | null = null;
+
+  if (url && key) {
+    const sb = createClient(url, key);
+    const { data: annonce } = await sb
+      .from("annonces")
+      .select("id, titre, description, prix, etat, commune, photos, statut")
+      .eq("id", id)
+      .maybeSingle();
+
+    if (annonce) {
+      const photos = Array.isArray(annonce.photos) ? annonce.photos.filter(Boolean) : [];
+      const estNeuf = String(annonce.etat || "").toLowerCase().includes("neuf") &&
+        !String(annonce.etat || "").toLowerCase().includes("quasi");
+
+      jsonLdProduct = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: annonce.titre,
+        description:
+          annonce.description ||
+          `${annonce.titre} disponible à ${annonce.commune || "Abidjan"} sur DJASSA.`,
+        image: photos.length > 0 ? photos : [`${SITE_URL}/api/og-annonce/${id}`],
+        itemCondition: estNeuf ? ["https://schema", "org/NewCondition"].join(".") : ["https://schema", "org/UsedCondition"].join("."),
+        offers: {
+          "@type": "Offer",
+          url: `${SITE_URL}/annonces/${id}`,
+          priceCurrency: "XOF",
+          price: typeof annonce.prix === "number" && annonce.prix > 0 ? annonce.prix : 0,
+          availability: annonce.statut === "active" ? ["https://schema", "org/InStock"].join(".") : ["https://schema", "org/OutOfStock"].join("."),
+          areaServed: {
+            "@type": "City",
+            name: annonce.commune || "Abidjan",
+          },
+        },
+      };
+    }
+  }
+
+  return (
+    <>
+      {jsonLdProduct && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLdProduct).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
+      <DetailAnnonceDjassaClient />
+    </>
+  );
 }

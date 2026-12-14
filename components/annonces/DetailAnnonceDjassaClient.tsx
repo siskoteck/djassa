@@ -440,6 +440,9 @@ function ContenuDetailAnnonce() {
                 </p>
                 <p className="text-xs text-[var(--djassa-muted)] mt-0.5">
                   Zone : {annonce.commune}
+                  {vendeur?.created_at
+                    ? ` · Membre depuis ${new Date(vendeur.created_at).toLocaleDateString("fr-FR", { month: "short", year: "numeric" })}`
+                    : ""}
                 </p>
                 {noteVendeur && (
                   <p className="text-xs font-extrabold text-amber-700 mt-1">
@@ -464,11 +467,11 @@ function ContenuDetailAnnonce() {
             )}
           </div>
 
-          <div className="bg-amber-950/75 rounded-2xl border border-amber-500/40 p-5">
-            <h3 className="text-sm font-bold text-amber-300 flex items-center gap-1.5">
+          <div className="bg-amber-50 dark:bg-amber-950/75 rounded-2xl border border-amber-200 dark:border-amber-500/40 p-5">
+            <h3 className="text-sm font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
               <span>🛡️</span> Conseils de sécurité DJASSA
             </h3>
-            <ul className="text-xs leading-relaxed text-amber-100 space-y-1.5 mt-2 list-disc pl-4">
+            <ul className="text-xs leading-relaxed text-amber-800 dark:text-amber-100 space-y-1.5 mt-2 list-disc pl-4">
               <li>
                 Ne versez jamais d&apos;acompte (Wave, Orange Money, MTN) avant
                 d&apos;avoir vu et testé l&apos;article en main propre.
