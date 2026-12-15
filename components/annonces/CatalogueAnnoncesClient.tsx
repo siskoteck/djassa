@@ -1,5 +1,7 @@
 "use client";
 
+import { TiroirFiltresCatalogueMobile } from "@/components/annonces/TiroirFiltresCatalogueMobile";
+
 import { useState, useEffect, useRef, useCallback } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import { COMMUNES_ABIDJAN, ETATS_ARTICLE } from "@/lib/constantes";
@@ -161,6 +163,7 @@ export function CatalogueAnnoncesClient({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
       <div className="bg-[var(--djassa-surface)] text-[var(--djassa-text)] rounded-2xl border border-[var(--djassa-border)] p-3 shadow-xs mb-4 space-y-2.5">
         <div className="flex flex-col sm:flex-row gap-2">
+          <div className="flex items-center gap-2 flex-1">
           <div className="relative flex-1">
             <input
               type="text"
@@ -181,7 +184,29 @@ export function CatalogueAnnoncesClient({
             )}
           </div>
 
-          <div className="grid grid-cols-12 gap-1.5 sm:flex sm:items-center sm:gap-2 w-full">
+          <TiroirFiltresCatalogueMobile
+              categories={categoriesInitiales}
+              categorieId={categorieId}
+              setCategorieId={setCategorieId}
+              communes={COMMUNES_ABIDJAN}
+              commune={commune}
+              setCommune={setCommune}
+              etats={ETATS_ARTICLE}
+              etatFiltre={etatFiltre}
+              setEtatFiltre={setEtatFiltre}
+              prixMin={prixMin}
+              setPrixMin={setPrixMin}
+              prixMax={prixMax}
+              setPrixMax={setPrixMax}
+              tri={tri}
+              setTri={setTri}
+              nbActifs={nbFiltresActifs}
+              totalResultats={totalExact}
+              onReinitialiser={reinitialiserTout}
+            />
+          </div>
+
+          <div className="hidden sm:flex sm:items-center sm:gap-2">
             <select
               aria-label="Catégorie"
               value={categorieId}
