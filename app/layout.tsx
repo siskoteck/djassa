@@ -5,13 +5,16 @@ import { Analytics } from "@vercel/analytics/next";
 import { TrackerVisite } from "@/components/TrackerVisite";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
 import { NavbarDjassa } from "@/components/NavbarDjassa";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -52,12 +55,13 @@ export default function RootLayout({
       </head>
       <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("djassa-theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})();` }} />
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 text-gray-900 min-h-screen flex flex-col`}
+        className={`${plusJakarta.variable} font-sans ${geistMono.variable} antialiased bg-gray-50 text-gray-900 min-h-screen flex flex-col`}
       >
         <PwaManagerDjassa />
         <NavbarDjassa />
         <main className="flex-1">{children}</main>
         <BandeauCookiesDjassa />
+        <Toaster position="top-center" richColors closeButton />
         <footer className="bg-gray-900 text-gray-600 text-xs py-8 mt-16">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="font-bold text-white">

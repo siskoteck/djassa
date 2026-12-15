@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 "use client";
 
 import { useEffect, useState } from "react";
@@ -46,7 +47,7 @@ export function AnnonceCard({ annonce }: { annonce: Annonce }) {
       if (res.ok && data?.url) {
         window.open(data.url, "_blank", "noopener,noreferrer");
       } else if (res.status === 429) {
-        alert("Vous avez effectué trop de demandes de contact. Patientez 1 minute.");
+        toast.error("Vous avez effectué trop de demandes de contact. Patientez 1 minute.");
       } else {
         window.location.href = `/annonces/${annonce.id}`;
       }
