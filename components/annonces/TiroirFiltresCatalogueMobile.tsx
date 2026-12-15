@@ -18,8 +18,8 @@ interface Props {
   setPrixMin: (v: string) => void;
   prixMax: string;
   setPrixMax: (v: string) => void;
-  tri: string;
-  setTri: (v: string) => void;
+  tri: "recentes" | "prix_asc" | "prix_desc";
+  setTri: (v: "recentes" | "prix_asc" | "prix_desc") => void;
   nbActifs: number;
   totalResultats: number;
   onReinitialiser: () => void;
@@ -179,7 +179,7 @@ export function TiroirFiltresCatalogueMobile({
               </label>
               <select
                 value={tri}
-                onChange={(e) => setTri(e.target.value)}
+                onChange={(e) => setTri(e.target.value as "recentes" | "prix_asc" | "prix_desc")}
                 style={{ fontSize: "16px" }}
                 className="w-full border border-[var(--djassa-border)] rounded-xl px-3 py-2.5 bg-[var(--djassa-bg)] text-[var(--djassa-text)]"
               >
