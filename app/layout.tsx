@@ -45,7 +45,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" suppressHydrationWarning>
-            <head>
+      <head>
         {process.env.NEXT_PUBLIC_SUPABASE_URL && (
           <>
             <link rel="preconnect" href={process.env.NEXT_PUBLIC_SUPABASE_URL} crossOrigin="anonymous" />
@@ -61,7 +61,15 @@ export default function RootLayout({
         <NavbarDjassa />
         <main className="flex-1">{children}</main>
         <BandeauCookiesDjassa />
-        <Toaster position="top-center" richColors closeButton />
+        <Toaster
+          position="top-center"
+          richColors
+          closeButton
+          toastOptions={{
+            className:
+              "!bg-white !text-gray-900 !border !border-gray-200 dark:!bg-slate-900 dark:!text-white dark:!border-slate-700 shadow-lg",
+          }}
+        />
         <footer className="bg-gray-900 text-gray-600 text-xs py-8 mt-16">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="font-bold text-white">
@@ -89,7 +97,7 @@ export default function RootLayout({
             <p>© 2026 DJASSA. Tous droits réservés.</p>
           </div>
         </footer>
-              <Analytics />
+        <Analytics />
         <Suspense fallback={null}><TrackerVisite /></Suspense>
       </body>
     </html>
