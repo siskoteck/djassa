@@ -9,6 +9,7 @@ import { supabase } from "@/lib/supabase";
 import { formaterPrixFCFA } from "@/lib/utils";
 import { ProfilVendeurForm } from "@/components/compte/ProfilVendeurForm";
 import { GestionAlertesPush } from "@/components/GestionAlertesPush";
+import { PreferencesNotifications } from "@/components/PreferencesNotifications";
 import { SecuriteCompteVendeur } from "@/components/compte/SecuriteCompteVendeur";
 import { BanniereRelanceVendeur } from "@/components/compte/BanniereRelanceVendeur";
 
@@ -247,7 +248,10 @@ export default function MonCompteDjassaPage() {
         )}
       </div>
 
-      <GestionAlertesPush userId={userId ?? undefined} />
+      <div>
+        <GestionAlertesPush userId={userId ?? undefined} />
+        <PreferencesNotifications userId={userId ?? undefined} />
+      </div>
 
       <SecuriteCompteVendeur emailUser={emailUser} />
     </div>
