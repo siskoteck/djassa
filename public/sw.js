@@ -1,5 +1,5 @@
-const CACHE_NAME = "djassa-abidjan-v4";
-const CACHE_IMAGES = "djassa-images-v4";
+const CACHE_NAME = "djassa-abidjan-v5";
+const CACHE_IMAGES = "djassa-images-v5";
 const ASSETS_ESSENTIELS = ["/", "/annonces", "/offline.html", "/logo-djassa.png"];
 
 self.addEventListener("install", (event) => {
@@ -32,7 +32,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
-  // 1. Cache Stale-While-Revalidate pour les photos d'annonces Supabase Storage (chargement instantané)
+  // 1. Cache Stale-While-Revalidate pour les photos d'annonces Supabase Storage
   if (
     url.hostname.endsWith("supabase.co") &&
     url.pathname.includes("/storage/v1/object/public/")
@@ -130,4 +130,33 @@ self.addEventListener("fetch", (event) => {
       })
     );
   }
+});
+
+// --- WEB PUSH DJASSA ---
+self.addEventListener("push", (event) => {
+  const data = event.data ? event.data.json() : {};
+  event.waitUntil(
+    self.registration.showNotification(data.title || "DJASSA", {
+      body: data.body || "",
+      icon: "/logo-djassa.png",
+      badge: "/logo-djassa.png",
+      tag: data.tag || "djassa-alert",
+      renotify: true,
+      requireInteraction: data.priority === "P0",
+      data: { url: data.url || "/" },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = event.notification.data?.url || "/";
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then((windowClients) => {
+      for (const client of windowClients) {
+        if (client.url.includes(targetUrl) && "focus" in client) return client.focus();
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
+    })
+  );
 });

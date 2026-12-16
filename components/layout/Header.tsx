@@ -4,18 +4,20 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { NotificationBell } from "@/components/NotificationBell";
 
 export function Header() {
   const router = useRouter();
-  const [connecte, setConnecte] = useState(false);
+  const [userId, setUserId] = useState<string | undefined>(undefined);
+  const connecte = Boolean(userId);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      setConnecte(Boolean(data.session?.user));
+      setUserId(data.session?.user?.id);
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setConnecte(Boolean(session?.user));
+      setUserId(session?.user?.id);
     });
 
     return () => {
@@ -54,6 +56,7 @@ export function Header() {
 
           {connecte ? (
             <>
+              <NotificationBell userId={userId} />
               <Link
                 href="/mon-profil"
                 className="text-gray-800 hover:text-emerald-600 font-semibold"
