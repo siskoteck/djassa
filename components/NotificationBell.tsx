@@ -117,7 +117,7 @@ export function NotificationBell({ userId }: { userId?: string }) {
         href="/connexion"
         aria-label="Notifications"
         title="Connectez-vous pour voir vos notifications"
-        className="relative inline-flex items-center justify-center w-9 h-9 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] hover:bg-emerald-50 dark:hover:bg-slate-800 text-gray-600 dark:text-slate-300 hover:text-[#15803D] transition"
+        className="relative inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] hover:bg-emerald-50 dark:hover:bg-slate-800 text-gray-600 dark:text-slate-300 hover:text-[#15803D] transition"
       >
         <Bell className="w-4 h-4" />
       </Link>
@@ -125,7 +125,7 @@ export function NotificationBell({ userId }: { userId?: string }) {
   }
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div className="relative shrink-0" ref={dropdownRef}>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -141,7 +141,7 @@ export function NotificationBell({ userId }: { userId?: string }) {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] shadow-xl z-50 overflow-hidden">
+        <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-96 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] shadow-xl z-50 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-slate-700 bg-gray-50 dark:bg-[#111827]">
             <span className="font-bold text-sm text-gray-900 dark:text-slate-100">
               Notifications {unreadCount > 0 && `(${unreadCount})`}
@@ -174,7 +174,7 @@ export function NotificationBell({ userId }: { userId?: string }) {
             </div>
           )}
 
-          <div className="max-h-96 overflow-y-auto divide-y divide-gray-100 dark:divide-slate-700/70">
+          <div className="max-h-[70vh] sm:max-h-96 overflow-y-auto divide-y divide-gray-100 dark:divide-slate-700/70">
             {notifs.length === 0 ? (
               <div className="py-10 text-center text-sm text-gray-500 dark:text-slate-400">
                 Aucune notification pour le moment.
