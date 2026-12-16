@@ -111,7 +111,18 @@ export function NotificationBell({ userId }: { userId?: string }) {
     }
   }
 
-  if (!userId) return null;
+  if (!userId) {
+    return (
+      <Link
+        href="/auth/login"
+        aria-label="Notifications"
+        title="Connectez-vous pour voir vos notifications"
+        className="relative inline-flex items-center justify-center w-9 h-9 rounded-xl border border-gray-200 bg-white hover:bg-emerald-50 text-gray-500 hover:text-emerald-600 transition"
+      >
+        <Bell className="w-4 h-4" />
+      </Link>
+    );
+  }
 
   return (
     <div className="relative" ref={dropdownRef}>

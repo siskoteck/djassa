@@ -54,9 +54,10 @@ export function Header() {
             + Publier
           </Link>
 
+          <NotificationBell userId={userId} />
+
           {connecte ? (
             <>
-              <NotificationBell userId={userId} />
               <Link
                 href="/mon-profil"
                 className="text-gray-800 hover:text-emerald-600 font-semibold"
@@ -84,3 +85,5 @@ export function Header() {
     </header>
   );
 }
+
+export default Header;
