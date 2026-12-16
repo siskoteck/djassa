@@ -1,4 +1,6 @@
 "use client";
+import { AlertesRechercheDjassa } from "@/components/AlertesRechercheDjassa";
+
 import Image from "next/image";
 
 import { useEffect, useState } from "react";
@@ -249,6 +251,7 @@ export default function MonCompteDjassaPage() {
       </div>
 
       <div>
+        <AlertesRechercheDjassa userId={userId ?? undefined} />
         <GestionAlertesPush userId={userId ?? undefined} />
         <PreferencesNotifications userId={userId ?? undefined} />
       </div>
