@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Home, LayoutGrid, Plus, Heart, Package, User } from "lucide-react";
-import { BoutonInstallerApp } from "@/components/BoutonInstallerApp";
+import { BanniereInstallationPWA } from "@/components/BanniereInstallationPWA";
 import { BoutonTheme } from "@/components/BoutonTheme";
 import { NotificationBell } from "@/components/NotificationBell";
 import { usePathname } from "next/navigation";
@@ -93,7 +93,6 @@ function NavbarDjassaContenu() {
       ? "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg bg-emerald-50 dark:bg-[#111827] text-[#15803D] dark:text-[#34D399] font-bold border border-emerald-200 dark:border-[#059669]/50 transition"
       : "flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg text-gray-600 dark:text-[#94A3B8] hover:text-[#15803D] dark:hover:text-[#34D399] font-medium transition";
   }
-
   return (
     <>
       <header className="bg-white/95 dark:bg-[#0B1220]/95 backdrop-blur-md border-b border-gray-200 dark:border-[#1F2937] sticky top-0 z-40">
@@ -124,7 +123,6 @@ function NavbarDjassaContenu() {
                 Abidjan
               </span>
             </Link>
-            <BoutonInstallerApp />
           </div>
 
           <nav aria-label="Navigation principale" className="hidden md:flex items-center gap-1 text-sm">
@@ -200,6 +198,8 @@ function NavbarDjassaContenu() {
         </div>
         <div className="djassa-bande-pagne" aria-hidden="true" />
       </header>
+      <BanniereInstallationPWA />
+
       <nav
         aria-label="Navigation principale mobile"
         className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-[#0B1220] border-t border-gray-200 dark:border-[#1F2937] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]"
