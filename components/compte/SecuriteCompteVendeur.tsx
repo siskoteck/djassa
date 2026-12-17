@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -47,7 +47,7 @@ export function SecuriteCompteVendeur({ emailUser }: { emailUser: string }) {
     }
     setVerifEnCours(false);
   }
-// --- FIN PARTIE 1 / 3 — PARTIE 1 OK ---
+
   async function handleSupprimerCompte() {
     const ok1 = confirm(
       "⚠️ ATTENTION : Voulez-vous vraiment supprimer définitivement votre compte DJASSA ainsi que toutes vos annonces ?"
@@ -121,7 +121,7 @@ export function SecuriteCompteVendeur({ emailUser }: { emailUser: string }) {
               />
             </div>
           </div>
-// --- FIN PARTIE 2 / 3 — PARTIE 2 OK ---
+
           {msgMdp && (
             <p className="text-xs font-bold text-emerald-700">{msgMdp}</p>
           )}
@@ -158,4 +158,3 @@ export function SecuriteCompteVendeur({ emailUser }: { emailUser: string }) {
     </div>
   );
 }
-// --- FIN PARTIE 3 / 3 — PARTIE 3 OK ---
