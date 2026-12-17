@@ -2,8 +2,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 
-export const revalidate = 1800;
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://vercel.app";
