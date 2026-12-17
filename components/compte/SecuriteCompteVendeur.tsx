@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { supabase } from "@/lib/supabase";
 
 export function SecuriteCompteVendeur({ emailUser }: { emailUser: string }) {
@@ -46,7 +47,7 @@ export function SecuriteCompteVendeur({ emailUser }: { emailUser: string }) {
     }
     setVerifEnCours(false);
   }
-
+// --- FIN PARTIE 1 / 3 — PARTIE 1 OK ---
   async function handleSupprimerCompte() {
     const ok1 = confirm(
       "⚠️ ATTENTION : Voulez-vous vraiment supprimer définitivement votre compte DJASSA ainsi que toutes vos annonces ?"
@@ -57,7 +58,7 @@ export function SecuriteCompteVendeur({ emailUser }: { emailUser: string }) {
       "Pour confirmer la suppression définitive, tapez SUPPRIMER en majuscules :"
     );
     if (saisie !== "SUPPRIMER") {
-      console.warn("Suppression annulée.");
+      toast.info("Suppression annulée.");
       return;
     }
 
@@ -65,13 +66,13 @@ export function SecuriteCompteVendeur({ emailUser }: { emailUser: string }) {
     const { error } = await supabase.rpc("supprimer_mon_compte");
 
     if (error) {
-      console.warn("Erreur lors de la suppression du compte : " + error.message);
+      toast.error("Erreur lors de la suppression du compte : " + error.message);
       setSuppressionEnCours(false);
       return;
     }
 
     await supabase.auth.signOut();
-    console.warn("Votre compte DJASSA et toutes vos annonces ont été supprimés.");
+    toast.success("Votre compte DJASSA et toutes vos annonces ont été supprimés.");
     router.push("/");
     router.refresh();
   }
@@ -120,7 +121,7 @@ export function SecuriteCompteVendeur({ emailUser }: { emailUser: string }) {
               />
             </div>
           </div>
-
+// --- FIN PARTIE 2 / 3 — PARTIE 2 OK ---
           {msgMdp && (
             <p className="text-xs font-bold text-emerald-700">{msgMdp}</p>
           )}
@@ -157,3 +158,4 @@ export function SecuriteCompteVendeur({ emailUser }: { emailUser: string }) {
     </div>
   );
 }
+// --- FIN PARTIE 3 / 3 — PARTIE 3 OK ---
