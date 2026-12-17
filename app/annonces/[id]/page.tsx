@@ -2,7 +2,9 @@ import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/siteUrl";
-import DetailAnnonceDjassaClient from "@/components/annonces/DetailAnnonceDjassaClient";
+import DetailAnnonceDjassaClient, {
+  type AnnonceDetailInitiale,
+} from "@/components/annonces/DetailAnnonceDjassaClient";
 
 export async function generateMetadata({
   params,
@@ -68,22 +70,38 @@ export default async function DetailAnnonceDjassaPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const decodedId = decodeURIComponent(String(id || ""));
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
     SUPABASE_PUBLIC_KEY ??
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
   let jsonLdProduct: Record<string, unknown> | null = null;
+  let annonceInitiale: AnnonceDetailInitiale | null = null;
 
-  if (url && key) {
+  if (url && key && decodedId) {
     const sb = createClient(url, key);
-    const { data: annonce } = await sb
+    let { data: annonce, error } = await sb
       .from("annonces")
-      .select("id, titre, description, prix, etat, commune, categorie, photos, statut")
-      .eq("id", id)
+      .select("*, categories(nom, icone)")
+      .eq("id", decodedId)
       .maybeSingle();
 
+    if (error) {
+      const resSimple = await sb
+        .from("annonces")
+        .select("*")
+        .eq("id", decodedId)
+        .maybeSingle();
+      annonce = resSimple.data;
+    }
+
     if (annonce) {
+      annonceInitiale = {
+        ...annonce,
+        id: String(annonce.id),
+      } as AnnonceDetailInitiale;
+
       const photos = Array.isArray(annonce.photos) ? annonce.photos.filter(Boolean) : [];
       const estNeuf =
         String(annonce.etat || "").toLowerCase().includes("neuf") &&
@@ -98,19 +116,19 @@ export default async function DetailAnnonceDjassaPage({
         description:
           annonce.description ||
           `${annonce.titre} disponible à ${annonce.commune || "Abidjan"} sur DJASSA.`,
-        image: photos.length > 0 ? photos : [`${SITE_URL}/api/og-annonce/${id}`],
-        sku: `DJASSA-${id}`,
-        mpn: `DJASSA-${id}`,
+        image: photos.length > 0 ? photos : [`${SITE_URL}/api/og-annonce/${decodedId}`],
+        sku: `DJASSA-${decodedId}`,
+        mpn: `DJASSA-${decodedId}`,
         brand: {
           "@type": "Brand",
-          name: annonce.categorie || "DJASSA Abidjan",
+          name: annonce.categories?.nom || annonce.categorie || "DJASSA Abidjan",
         },
         itemCondition: estNeuf
           ? `${schemaDomain}/NewCondition`
           : `${schemaDomain}/UsedCondition`,
         offers: {
           "@type": "Offer",
-          url: `${SITE_URL}/annonces/${id}`,
+          url: `${SITE_URL}/annonces/${decodedId}`,
           priceCurrency: "XOF",
           price: typeof annonce.prix === "number" && annonce.prix > 0 ? annonce.prix : 0,
           availability:
@@ -168,7 +186,7 @@ export default async function DetailAnnonceDjassaPage({
           }}
         />
       )}
-      <DetailAnnonceDjassaClient />
+      <DetailAnnonceDjassaClient annonceInitiale={annonceInitiale} />
     </>
   );
 }

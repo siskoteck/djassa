@@ -4,11 +4,10 @@ import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { genererLienWhatsApp8ChiffresDjassa } from "@/lib/whatsapp";
 import { supabase } from "@/lib/supabase";
 import { basculerFavoriId, obtenirFavorisIds } from "@/lib/favoris";
 
-interface AnnonceDetail {
+export interface AnnonceDetailInitiale {
   id: string;
   created_at: string;
   user_id: string;
@@ -45,58 +44,78 @@ interface AnnonceSimilaire {
   quartier: string | null;
   photos: string[];
 }
-
-function ContenuDetailAnnonce() {
+function ContenuDetailAnnonce({
+  annonceInitiale,
+}: {
+  annonceInitiale?: AnnonceDetailInitiale | null;
+}) {
   const params = useParams();
   const rawId = params?.id;
   const id = decodeURIComponent(
-    String(Array.isArray(rawId) ? rawId : rawId ?? "")
+    String(Array.isArray(rawId) ? rawId : rawId ?? annonceInitiale?.id ?? "")
   );
 
-  const [annonce, setAnnonce] = useState<AnnonceDetail | null>(null);
+  const [annonce, setAnnonce] = useState<AnnonceDetailInitiale | null>(
+    annonceInitiale ?? null
+  );
   const [vendeur, setVendeur] = useState<VendeurInfo | null>(null);
   const [noteVendeur, setNoteVendeur] = useState<{
     moyenne: string;
     total: number;
   } | null>(null);
   const [similaires, setSimilaires] = useState<AnnonceSimilaire[]>([]);
-  const [lienCopie, setLienCopie] = useState(false);
-  const [nbVues, setNbVues] = useState<number>(0);
+  const [nbVues, setNbVues] = useState<number>(annonceInitiale?.vues || 0);
   const [photoActive, setPhotoActive] = useState<number>(0);
   const [visionneuseOuverte, setVisionneuseOuverte] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!annonceInitiale);
   const [copieLien, setCopieLien] = useState(false);
   const [estFavori, setEstFavori] = useState(false);
   const [signale, setSignale] = useState(false);
+
   useEffect(() => {
+    let actif = true;
+
     async function chargerAnnonce() {
       if (!id || id === "undefined" || id === "null") {
-        setLoading(false);
+        if (actif) setLoading(false);
         return;
       }
 
       setEstFavori(obtenirFavorisIds().includes(id));
 
-      let { data, error } = await supabase
-        .from("annonces")
-        .select("*, categories(nom, icone)")
-        .eq("id", id)
-        .maybeSingle();
+      let detail: AnnonceDetailInitiale | null =
+        annonceInitiale && String(annonceInitiale.id) === id
+          ? annonceInitiale
+          : null;
 
-      if (error) {
-        const resSimple = await supabase
+      if (!detail) {
+        let { data, error } = await supabase
           .from("annonces")
-          .select("*")
+          .select("*, categories(nom, icone)")
           .eq("id", id)
           .maybeSingle();
-        data = resSimple.data;
-        error = resSimple.error;
+
+        if (error) {
+          const resSimple = await supabase
+            .from("annonces")
+            .select("*")
+            .eq("id", id)
+            .maybeSingle();
+          data = resSimple.data;
+          error = resSimple.error;
+        }
+
+        if (!error && data) {
+          detail = { ...data, id: String(data.id) } as AnnonceDetailInitiale;
+        }
       }
 
-      if (!error && data) {
-        const detail = data as AnnonceDetail;
+      if (!actif) return;
+
+      if (detail) {
         setAnnonce(detail);
         setNbVues(detail.vues || 0);
+        setLoading(false);
 
         const cleVue = `djassa_vu_${detail.id}`;
         if (typeof window !== "undefined" && !sessionStorage.getItem(cleVue)) {
@@ -104,7 +123,7 @@ function ContenuDetailAnnonce() {
           supabase
             .rpc("incrementer_vue_annonce", { annonce_uuid: detail.id })
             .then(({ data: vuesMaj }) => {
-              if (typeof vuesMaj === "number") {
+              if (actif && typeof vuesMaj === "number") {
                 setNbVues(vuesMaj);
               }
             });
@@ -144,6 +163,8 @@ function ContenuDetailAnnonce() {
           promesseSimilaires,
         ]);
 
+        if (!actif) return;
+
         if (resVendeur.data) {
           setVendeur(resVendeur.data as VendeurInfo);
         }
@@ -162,40 +183,37 @@ function ContenuDetailAnnonce() {
         if (resSim.data) {
           const triees = [...resSim.data].sort((a, b) => {
             const scoreA =
-              (a.categorie_id === detail.categorie_id ? 2 : 0) +
-              (a.commune === detail.commune ? 1 : 0);
+              (a.categorie_id === detail!.categorie_id ? 2 : 0) +
+              (a.commune === detail!.commune ? 1 : 0);
             const scoreB =
-              (b.categorie_id === detail.categorie_id ? 2 : 0) +
-              (b.commune === detail.commune ? 1 : 0);
+              (b.categorie_id === detail!.categorie_id ? 2 : 0) +
+              (b.commune === detail!.commune ? 1 : 0);
             return scoreB - scoreA;
           });
           setSimilaires(triees.slice(0, 4) as AnnonceSimilaire[]);
         }
+      } else {
+        setLoading(false);
       }
-
-      setLoading(false);
     }
 
     chargerAnnonce();
-  }, [id]);
-
+    return () => {
+      actif = false;
+    };
+  }, [id, annonceInitiale]);
   function formaterPrixFCFA(prix: number) {
     if (!prix || prix <= 0) return "Prix à débattre";
     return prix.toLocaleString("fr-FR") + " FCFA";
   }
 
-  function genererLienWhatsApp(tel: string | null, titreAnnonce: string) {
+  function genererLienWhatsApp(tel: string | null) {
     let chiffres = (tel || "").replace(/\D/g, "");
     if (chiffres.length === 10 && chiffres.startsWith("0")) {
       chiffres = "225" + chiffres;
     } else if (chiffres.startsWith("00225")) {
       chiffres = chiffres.slice(2);
     }
-    const urlActuelle =
-      typeof window !== "undefined" ? window.location.href : "";
-    const texte = encodeURIComponent(
-      `Bonjour, j'ai vu votre annonce "${titreAnnonce}" sur DJASSA Abidjan et je suis intéressé(e).\nLien : ${urlActuelle}`
-    );
     return "https://wa.me/" + chiffres;
   }
 
@@ -228,8 +246,8 @@ function ContenuDetailAnnonce() {
       },
     ]);
     setSignale(true);
-    console.warn("Merci ! Votre signalement a été transmis à l'administrateur DJASSA.");
   }
+
   if (loading) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-16 text-center text-[var(--djassa-muted)]">
@@ -258,7 +276,6 @@ function ContenuDetailAnnonce() {
   }
 
   const photos = Array.isArray(annonce.photos) ? annonce.photos : [];
-
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -297,11 +314,11 @@ function ContenuDetailAnnonce() {
           <div className="bg-[var(--djassa-surface)] rounded-2xl border border-[var(--djassa-border)] text-[var(--djassa-text)] overflow-hidden shadow-sm aspect-[4/3] relative flex items-center justify-center">
             {photos.length > 0 ? (
               <button type="button" onClick={() => setVisionneuseOuverte(true)} title="Agrandir la photo" className="w-full h-full block cursor-zoom-in relative group">
-                                <Image src={String(photos[photoActive] || photos[0] || "")}
+                <Image src={String(photos[photoActive] || photos[0] || "")}
                   alt={`${annonce.titre} à ${annonce.commune || "Abidjan"} — DJASSA Abidjan`}
                   className="w-full h-full object-contain bg-gray-900" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                  <span className="absolute top-3 right-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">Agrandir</span>
-                </button>
+                <span className="absolute top-3 right-3 bg-black/65 text-white text-xs font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:scale-105 transition">Agrandir</span>
+              </button>
             ) : (
               <div className="text-[var(--djassa-muted)] text-sm font-medium">
                 Aucune photo fournie par le vendeur
@@ -328,13 +345,14 @@ function ContenuDetailAnnonce() {
                       : "border-[var(--djassa-border)] opacity-75 hover:opacity-100"
                   }`}
                 >
-                                    <Image src={url}
+                  <Image src={url}
                     alt={`${annonce.titre} à ${annonce.commune || "Abidjan"} — photo ${index + 1}`}
                     className="w-full h-full object-cover" fill sizes="96px" />
                 </button>
               ))}
             </div>
           )}
+
           {annonce.video_url && (
             <div className="bg-[var(--djassa-surface)] rounded-2xl border border-[var(--djassa-border)] text-[var(--djassa-text)] p-5 shadow-sm mt-6">
               <h2 className="text-base font-extrabold text-[var(--djassa-text)] mb-3 flex items-center gap-2">
@@ -406,7 +424,7 @@ function ContenuDetailAnnonce() {
             {annonce.telephone && (
               <div className="mt-6 space-y-2.5">
                 <a
-                  href={genererLienWhatsApp(annonce.telephone, annonce.titre)}
+                  href={genererLienWhatsApp(annonce.telephone)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-2xl text-sm flex items-center justify-center gap-2 transition shadow-sm"
@@ -524,7 +542,7 @@ function ContenuDetailAnnonce() {
               >
                 <div className="h-44 bg-[#1F2937] relative">
                   {Array.isArray(sim.photos) && sim.photos.length > 0 ? (
-                                        <Image src={String(sim.photos[0])}
+                    <Image src={String(sim.photos[0])}
                       alt={sim.titre}
                       className="w-full h-full object-cover" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   ) : (
@@ -557,8 +575,7 @@ function ContenuDetailAnnonce() {
           </div>
         </section>
       )}
-    
-      {/* Visionneuse plein écran (Lightbox) */}
+
       {visionneuseOuverte && photos.length > 0 && (
         <div
           role="dialog"
@@ -606,7 +623,7 @@ function ContenuDetailAnnonce() {
             onClick={(e) => e.stopPropagation()}
             className="max-w-5xl max-h-[88vh] flex flex-col items-center gap-3"
           >
-                        <Image src={String(photos[photoActive] || photos[0])}
+            <Image src={String(photos[photoActive] || photos[0])}
               alt={annonce.titre}
               className="max-h-[78vh] max-w-full object-contain rounded-2xl shadow-2xl" width={160} height={160} />
             <span className="text-xs font-bold text-gray-200 bg-white/15 px-3.5 py-1 rounded-full">
@@ -615,12 +632,15 @@ function ContenuDetailAnnonce() {
           </div>
         </div>
       )}
-
     </div>
   );
 }
 
-export default function DetailAnnoncePage() {
+export default function DetailAnnoncePage({
+  annonceInitiale,
+}: {
+  annonceInitiale?: AnnonceDetailInitiale | null;
+}) {
   return (
     <Suspense
       fallback={
@@ -629,7 +649,7 @@ export default function DetailAnnoncePage() {
         </div>
       }
     >
-      <ContenuDetailAnnonce />
+      <ContenuDetailAnnonce annonceInitiale={annonceInitiale} />
     </Suspense>
   );
 }
