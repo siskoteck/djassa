@@ -1,6 +1,4 @@
 "use client";
-import { AlertesRechercheDjassa } from "@/components/AlertesRechercheDjassa";
-
 import Image from "next/image";
 
 import { useEffect, useState } from "react";
@@ -10,8 +8,10 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { formaterPrixFCFA } from "@/lib/utils";
 import { ProfilVendeurForm } from "@/components/compte/ProfilVendeurForm";
+import { AlertesRechercheDjassa } from "@/components/AlertesRechercheDjassa";
 import { GestionAlertesPush } from "@/components/GestionAlertesPush";
 import { PreferencesNotifications } from "@/components/PreferencesNotifications";
+import { ExporterDonneesButton } from "@/components/ExporterDonneesButton";
 import { SecuriteCompteVendeur } from "@/components/compte/SecuriteCompteVendeur";
 import { BanniereRelanceVendeur } from "@/components/compte/BanniereRelanceVendeur";
 
@@ -76,7 +76,7 @@ export default function MonCompteDjassaPage() {
 
     chargerEspaceVendeur();
   }, [router]);
-
+// --- FIN PARTIE 1 / 3 — PARTIE 1 OK ---
   async function toggleStatutAnnonce(id: string, statutActuel: string) {
     const nouveauStatut = statutActuel === "active" ? "vendue" : "active";
     const { error } = await supabase
@@ -149,6 +149,7 @@ export default function MonCompteDjassaPage() {
       </div>
 
       <BanniereRelanceVendeur nom={nom} commune={commune} annonces={mesAnnonces} />
+
       {userId && (
         <ProfilVendeurForm
           userId={userId}
@@ -158,7 +159,7 @@ export default function MonCompteDjassaPage() {
           communeInitiale={commune}
         />
       )}
-
+// --- FIN PARTIE 2 / 3 — PARTIE 2 OK ---
       <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-extrabold text-gray-900">
@@ -250,13 +251,17 @@ export default function MonCompteDjassaPage() {
         )}
       </div>
 
+      <AlertesRechercheDjassa userId={userId ?? undefined} />
+
       <div>
-        <AlertesRechercheDjassa userId={userId ?? undefined} />
         <GestionAlertesPush userId={userId ?? undefined} />
         <PreferencesNotifications userId={userId ?? undefined} />
       </div>
+
+      <ExporterDonneesButton />
 
       <SecuriteCompteVendeur emailUser={emailUser} />
     </div>
   );
 }
+// --- FIN PARTIE 3 / 3 — PARTIE 3 OK ---
