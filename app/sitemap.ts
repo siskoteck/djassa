@@ -1,36 +1,44 @@
-import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
-import type { MetadataRoute } from "next";
+﻿import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
-import { SITE_URL } from "@/lib/siteUrl";
+import { SUPABASE_PUBLIC_KEY } from "@/lib/supabaseConfig";
 
-const DATE_REFERENCE = new Date("2026-04-01T00:00:00.000Z");
+export const revalidate = 1800;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const routesStatiques: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/`, lastModified: DATE_REFERENCE, changeFrequency: "daily", priority: 1 },
-    { url: `${SITE_URL}/annonces`, lastModified: DATE_REFERENCE, changeFrequency: "daily", priority: 0.9 },
-    { url: `${SITE_URL}/publier`, lastModified: DATE_REFERENCE, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/contact`, lastModified: DATE_REFERENCE, changeFrequency: "monthly", priority: 0.5 },
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://vercel.app";
+
+  const pagesStatiques: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/`, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
+    { url: `${baseUrl}/annonces`, lastModified: new Date(), changeFrequency: "hourly", priority: 0.95 },
+    { url: `${baseUrl}/cgu`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.4 },
+    { url: `${baseUrl}/confidentialite`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.4 },
+    { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
   ];
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = SUPABASE_PUBLIC_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return routesStatiques;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!supabaseUrl || !SUPABASE_PUBLIC_KEY) {
+    return pagesStatiques;
+  }
 
-  const sb = createClient(url, key);
-  const { data: annonces } = await sb
-    .from("annonces")
-    .select("id, created_at")
-    .or("statut.eq.active,statut.is.null")
-    .order("created_at", { ascending: false })
-    .limit(500);
+  try {
+    const supabase = createClient(supabaseUrl, SUPABASE_PUBLIC_KEY);
+    const { data: annonces } = await supabase
+      .from("annonces")
+      .select("id, created_at")
+      .eq("statut", "active")
+      .order("created_at", { ascending: false })
+      .limit(5000);
 
-  const routesAnnonces: MetadataRoute.Sitemap = (annonces || []).map((a) => ({
-    url: `${SITE_URL}/annonces/${a.id}`,
-    lastModified: a.created_at ? new Date(a.created_at) : DATE_REFERENCE,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+    const pagesAnnonces: MetadataRoute.Sitemap = (annonces || []).map((a) => ({
+      url: `${baseUrl}/annonces/${a.id}`,
+      lastModified: a.created_at ? new Date(a.created_at) : new Date(),
+      changeFrequency: "daily",
+      priority: 0.85,
+    }));
 
-  return [...routesStatiques, ...routesAnnonces];
+    return [...pagesStatiques, ...pagesAnnonces];
+  } catch {
+    return pagesStatiques;
+  }
 }

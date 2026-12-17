@@ -1,15 +1,17 @@
-import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/siteUrl";
+﻿import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://vercel.app";
+
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/admin/", "/mon-compte/", "/mes-annonces/", "/favoris/", "/connexion/", "/auth/"],
+        allow: ["/", "/annonces", "/annonces/", "/cgu", "/confidentialite", "/contact"],
+        disallow: ["/admin", "/api/", "/auth/", "/connexion", "/mon-compte", "/mes-annonces", "/favoris", "/publier"],
       },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: `${baseUrl}/sitemap.xml`,
   };
 }
