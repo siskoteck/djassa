@@ -70,6 +70,8 @@ export default function AdminDjassaPage() {
   const [vendeurs, setVendeurs] = useState<VendeurAdmin[]>([]);
   const [messages, setMessages] = useState<MessageContactAdmin[]>([]);
   const [bannieres, setBannieres] = useState<BanniereAdmin[]>([]);
+  const [nbPushActifs, setNbPushActifs] = useState<number>(0);
+  const [filtreSignalements, setFiltreSignalements] = useState<boolean>(false);
   const [recherche, setRecherche] = useState("");
   const [annoncePhotosActive, setAnnoncePhotosActive] = useState<AnnonceAdmin | null>(null);
 
@@ -111,7 +113,7 @@ export default function AdminDjassaPage() {
 
       setAutorise(true);
 
-      const [resAnn, resVend, resMsg, resBan] = await Promise.all([
+      const [resAnn, resVend, resMsg, resBan, resPush] = await Promise.all([
         supabase
           .from("annonces")
           .select("id, created_at, titre, prix, commune, telephone, statut, booste, photos")
@@ -128,12 +130,16 @@ export default function AdminDjassaPage() {
           .from("bannieres")
           .select("*")
           .order("created_at", { ascending: false }),
+        supabase
+          .from("push_subscriptions")
+          .select("id", { count: "exact", head: true }),
       ]);
 
       if (resAnn.data) setAnnonces(resAnn.data as AnnonceAdmin[]);
       if (resVend.data) setVendeurs(resVend.data as VendeurAdmin[]);
       if (resMsg.data) setMessages(resMsg.data as MessageContactAdmin[]);
       if (resBan.data) setBannieres(resBan.data as BanniereAdmin[]);
+      if (typeof resPush.count === "number") setNbPushActifs(resPush.count);
       setLoading(false);
     }
 
@@ -285,7 +291,7 @@ export default function AdminDjassaPage() {
     const texte = encodeURIComponent(
       `Bonjour ${nomClient}, ici l'équipe DJASSA Abidjan suite à votre message.`
     );
-    return "https://wa.me/" + chiffres;
+    return `https://wa.me{chiffres}?text=${texte}`;
   }
 
   async function handleChangerMdp(e: React.FormEvent) {
@@ -352,6 +358,23 @@ export default function AdminDjassaPage() {
   });
 
   const nbMessagesNonLus = messages.filter((m) => !m.lu).length;
+  const nbSignalementsNonLus = messages.filter(
+    (m) => !m.lu && (m.sujet || "").toLowerCase().includes("signaler")
+  ).length;
+
+  const messagesAffiches = filtreSignalements
+    ? messages.filter((m) => (m.sujet || "").toLowerCase().includes("signaler"))
+    : messages;
+
+  const repartitionCommunes = Object.entries(
+    annonces
+      .filter((a) => a.statut === "active")
+      .reduce<Record<string, number>>((acc, item) => {
+        const c = (item.commune || "Abidjan").trim();
+        acc[c] = (acc[c] || 0) + 1;
+        return acc;
+      }, {})
+  ).sort((a, b) => b[1] - a[1]);
 
   return (
     <GardeMfaAdmin>
@@ -363,21 +386,21 @@ export default function AdminDjassaPage() {
         <h1 className="text-3xl font-black text-gray-900 mt-2">
           Tableau de bord Administrateur
         </h1>
-      <div className="mt-3 mb-4">
-        <Link
-          href="/qr-inscription"
-          className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition"
-        >
-          <span>📱 Ouvrir &amp; télécharger le QR Code d&apos;inscription</span>
-        </Link>
-      </div>
-      <AdminResetPasswordBox />
-      <AdminAjoutRapideAnnonce />
-      <div className="my-6"><StatistiquesVisiteursAdmin couleur="emerald" /></div>
-      <RelanceVendeursInactifsAdmin />
+        <div className="mt-3 mb-4">
+          <Link
+            href="/qr-inscription"
+            className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition"
+          >
+            <span>📱 Ouvrir &amp; télécharger le QR Code d&apos;inscription</span>
+          </Link>
+        </div>
+        <AdminResetPasswordBox />
+        <AdminAjoutRapideAnnonce />
+        <div className="my-6"><StatistiquesVisiteursAdmin couleur="emerald" /></div>
+        <RelanceVendeursInactifsAdmin />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
         <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
           <p className="text-xs font-bold text-gray-500 uppercase">
             Total Annonces
@@ -398,11 +421,16 @@ export default function AdminDjassaPage() {
 
         <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
           <p className="text-xs font-bold text-gray-500 uppercase">
-            Messages reçus ({nbMessagesNonLus} non lu{nbMessagesNonLus > 1 ? "s" : ""})
+            Messages ({nbMessagesNonLus} non lu{nbMessagesNonLus > 1 ? "s" : ""})
           </p>
           <p className="text-3xl font-black text-emerald-700 mt-1">
             {messages.length}
           </p>
+          {nbSignalementsNonLus > 0 && (
+            <p className="text-xs font-bold text-red-600 mt-1">
+              🚩 {nbSignalementsNonLus} signalement(s)
+            </p>
+          )}
         </div>
 
         <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
@@ -413,8 +441,42 @@ export default function AdminDjassaPage() {
             {bannieres.filter((b) => b.active).length}
           </p>
         </div>
+
+        <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm col-span-2 sm:col-span-1">
+          <p className="text-xs font-bold text-gray-500 uppercase">
+            Alertes Push
+          </p>
+          <p className="text-3xl font-black text-emerald-700 mt-1">
+            {nbPushActifs}
+          </p>
+          <p className="text-xs text-gray-500 font-medium mt-1">
+            appareil(s) abonné(s)
+          </p>
+        </div>
       </div>
 
+      {repartitionCommunes.length > 0 && (
+        <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
+          <p className="text-xs font-bold uppercase text-gray-500 mb-2.5">
+            📍 Annonces actives par commune d&apos;Abidjan
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {repartitionCommunes.map(([communeNom, total]) => (
+              <button
+                key={communeNom}
+                type="button"
+                onClick={() => {
+                  setOnglet("annonces");
+                  setRecherche(communeNom);
+                }}
+                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition cursor-pointer"
+              >
+                {communeNom} : <strong>{total}</strong>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -442,9 +504,12 @@ export default function AdminDjassaPage() {
 
         <button
           type="button"
-          onClick={() => setOnglet("messages")}
+          onClick={() => {
+            setOnglet("messages");
+            setFiltreSignalements(false);
+          }}
           className={`px-4 py-2.5 rounded-xl text-sm font-bold transition ${
-            onglet === "messages"
+            onglet === "messages" && !filtreSignalements
               ? "bg-emerald-600 text-white"
               : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 dark:hover:bg-slate-800"
           }`}
@@ -456,6 +521,23 @@ export default function AdminDjassaPage() {
             </span>
           )}
         </button>
+
+        {nbSignalementsNonLus > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              setOnglet("messages");
+              setFiltreSignalements(true);
+            }}
+            className={`px-4 py-2.5 rounded-xl text-sm font-bold transition ${
+              onglet === "messages" && filtreSignalements
+                ? "bg-red-600 text-white"
+                : "bg-red-50 border border-red-200 text-red-700 hover:bg-red-100"
+            }`}
+          >
+            🚩 Signalements ({nbSignalementsNonLus})
+          </button>
+        )}
 
         <button
           type="button"
@@ -472,7 +554,7 @@ export default function AdminDjassaPage() {
 
       {onglet === "annonces" && (
         <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-          <div className="mb-4">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <input
               type="text"
               value={recherche}
@@ -480,6 +562,15 @@ export default function AdminDjassaPage() {
               placeholder="Rechercher un article, une commune ou un numéro..."
               className="w-full sm:w-96 border border-gray-300 rounded-xl px-4 py-2 text-sm"
             />
+            {recherche && (
+              <button
+                type="button"
+                onClick={() => setRecherche("")}
+                className="text-xs font-bold text-emerald-700 hover:underline"
+              >
+                Effacer le filtre
+              </button>
+            )}
           </div>
 
           {annoncePhotosActive && (
@@ -511,7 +602,7 @@ export default function AdminDjassaPage() {
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {annoncesFiltrees.map((a) => (
-                  <tr key={a.id} className="hover:bg-gray-50 dark:hover:bg-slate-800 dark:hover:bg-slate-800/70 transition">
+                  <tr key={a.id} className="hover:bg-gray-50 dark:hover:bg-slate-800/70 transition">
                     <td className="py-3 px-2 font-bold text-gray-900">
                       <Link
                         href={`/annonces/${a.id}`}
@@ -577,7 +668,7 @@ export default function AdminDjassaPage() {
             </thead>
             <tbody className="divide-y divide-gray-100">
               {vendeurs.map((v) => (
-                <tr key={v.id} className="hover:bg-gray-50 dark:hover:bg-slate-800 dark:hover:bg-slate-800/70 transition">
+                <tr key={v.id} className="hover:bg-gray-50 dark:hover:bg-slate-800/70 transition">
                   <td className="py-3 px-2 font-bold text-gray-900">{v.nom}</td>
                   <td className="py-3 px-2 text-xs text-gray-600">
                     {v.telephone || "—"} • {v.email || "—"}
@@ -605,12 +696,12 @@ export default function AdminDjassaPage() {
 
       {onglet === "messages" && (
         <div className="space-y-4">
-          {messages.length === 0 ? (
+          {messagesAffiches.length === 0 ? (
             <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-sm text-gray-500">
               Aucun message reçu depuis la page Contact pour le moment.
             </div>
           ) : (
-            messages.map((m) => (
+            messagesAffiches.map((m) => (
               <div
                 key={m.id}
                 className={`rounded-2xl border p-5 shadow-sm transition ${
@@ -692,7 +783,8 @@ export default function AdminDjassaPage() {
                   <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
                     Titre principal de la bannière *
                   </label>
-                  <input id="field-page-1"
+                  <input
+                    id="field-page-1"
                     type="text"
                     required
                     value={banTitre}
@@ -706,7 +798,8 @@ export default function AdminDjassaPage() {
                   <label htmlFor="field-page-2" className="block text-xs font-bold text-gray-700 mb-1">
                     Sous-titre (optionnel)
                   </label>
-                  <input id="field-page-2"
+                  <input
+                    id="field-page-2"
                     type="text"
                     value={banSousTitre}
                     onChange={(e) => setBanSousTitre(e.target.value)}
@@ -721,14 +814,14 @@ export default function AdminDjassaPage() {
                   <label htmlFor="field-page-3" className="block text-xs font-bold text-gray-700 mb-1">
                     Image de la bannière *
                   </label>
-                  <input id="field-page-3"
+                  <input
+                    id="field-page-3"
                     type="file"
                     accept="image/*"
                     required
-                                        onChange={(e) =>
+                    onChange={(e) =>
                       setBanFichier(e.target.files?.[0] ?? null)
                     }
-
                     className="block w-full text-xs text-gray-700 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white cursor-pointer"
                   />
                 </div>
@@ -737,7 +830,8 @@ export default function AdminDjassaPage() {
                   <label htmlFor="field-page-4" className="block text-xs font-bold text-gray-700 mb-1">
                     Lien de redirection
                   </label>
-                  <input id="field-page-4"
+                  <input
+                    id="field-page-4"
                     type="text"
                     value={banLien}
                     onChange={(e) => setBanLien(e.target.value)}
@@ -750,7 +844,8 @@ export default function AdminDjassaPage() {
                   <label htmlFor="field-page-5" className="block text-xs font-bold text-gray-700 mb-1">
                     Texte du bouton
                   </label>
-                  <input id="field-page-5"
+                  <input
+                    id="field-page-5"
                     type="text"
                     value={banTexteBtn}
                     onChange={(e) => setBanTexteBtn(e.target.value)}
@@ -779,9 +874,13 @@ export default function AdminDjassaPage() {
                 className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm flex flex-col"
               >
                 <div className="h-36 bg-gray-900 relative">
-                                    <Image src={b.image_url}
+                  <Image
+                    src={b.image_url}
                     alt={b.titre}
-                    className="w-full h-full object-cover opacity-80" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+                    className="w-full h-full object-cover opacity-80"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
                   <span
                     className={`absolute top-2.5 left-2.5 text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
                       b.active
