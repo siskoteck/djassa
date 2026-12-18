@@ -1,8 +1,9 @@
-﻿"use client";
+"use client";
 import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { TutorielInAppDjassa } from "@/components/TutorielInAppDjassa";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -76,18 +77,36 @@ export default function MonCompteDjassaPage() {
 
     chargerEspaceVendeur();
   }, [router]);
-
   async function toggleStatutAnnonce(id: string, statutActuel: string) {
     const nouveauStatut = statutActuel === "active" ? "vendue" : "active";
+    const miseAJour: { statut: string; created_at?: string } = {
+      statut: nouveauStatut,
+    };
+
+    if (statutActuel === "expiree") {
+      miseAJour.created_at = new Date().toISOString();
+    }
+
     const { error } = await supabase
       .from("annonces")
-      .update({ statut: nouveauStatut })
+      .update(miseAJour)
       .eq("id", id);
 
     if (!error) {
       setMesAnnonces((prev) =>
-        prev.map((a) => (a.id === id ? { ...a, statut: nouveauStatut } : a))
+        prev.map((a) =>
+          a.id === id
+            ? {
+                ...a,
+                statut: nouveauStatut,
+                created_at: miseAJour.created_at || a.created_at,
+              }
+            : a
+        )
       );
+      if (statutActuel === "expiree") {
+        toast.success("Annonce republiée en tête du catalogue DJASSA !");
+      }
     }
   }
 
@@ -159,7 +178,6 @@ export default function MonCompteDjassaPage() {
           communeInitiale={commune}
         />
       )}
-
       <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-extrabold text-gray-900">
@@ -205,10 +223,16 @@ export default function MonCompteDjassaPage() {
                         className={`text-xs font-extrabold px-2 py-0.5 rounded-full ${
                           ann.statut === "active"
                             ? "bg-emerald-100 text-emerald-800"
+                            : ann.statut === "expiree"
+                            ? "bg-amber-100 text-amber-800"
                             : "bg-gray-200 text-gray-700"
                         }`}
                       >
-                        {ann.statut === "active" ? "En ligne" : "Vendu"}
+                        {ann.statut === "active"
+                          ? "En ligne"
+                          : ann.statut === "expiree"
+                          ? "Archivée (60j)"
+                          : "Vendu"}
                       </span>
                       <span className="text-xs text-gray-500">
                         📍 {ann.commune}
@@ -231,10 +255,16 @@ export default function MonCompteDjassaPage() {
                   <button
                     type="button"
                     onClick={() => toggleStatutAnnonce(ann.id, ann.statut)}
-                    className="text-xs font-bold px-3 py-2 rounded-xl border border-gray-300 hover:bg-gray-50 transition"
+                    className={`text-xs font-bold px-3 py-2 rounded-xl border transition ${
+                      ann.statut === "expiree"
+                        ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                        : "border-gray-300 hover:bg-gray-50"
+                    }`}
                   >
                     {ann.statut === "active"
                       ? "Marquer vendu"
+                      : ann.statut === "expiree"
+                      ? "Republier"
                       : "Remettre en ligne"}
                   </button>
                   <button
