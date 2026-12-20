@@ -113,6 +113,13 @@ export default function ConnexionDjassaPage() {
       );
     }
   }
+  const lienWhatsAppSecours = secoursWhatsAppReset
+    ? `https://wa.me{encodeURIComponent(
+        "Bonjour équipe DJASSA Abidjan, j'ai besoin de réinitialiser le mot de passe de mon compte : " +
+          secoursWhatsAppReset
+      )}`
+    : "";
+
   return (
     <div className="max-w-md mx-auto px-4 py-14">
       <div className="bg-white rounded-3xl border border-emerald-100 p-6 sm:p-8 shadow-sm">
@@ -185,10 +192,10 @@ export default function ConnexionDjassaPage() {
             </div>
           )}
 
-          {secoursWhatsAppReset && (
+          {lienWhatsAppSecours && (
             <div className="mt-3">
               <a
-                href={`https://wa.me{encodeURIComponent("Bonjour équipe DJASSA Abidjan, j'ai besoin de réinitialiser le mot de passe de mon compte : " + secoursWhatsAppReset)}`}
+                href={lienWhatsAppSecours}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition shadow-xs"
