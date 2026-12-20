@@ -1,5 +1,4 @@
 "use client";
-import { normaliserNumeroCI, resoudreEmailIdentifiantDjassa } from "@/lib/identite";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -12,6 +11,7 @@ export default function ConnexionDjassaPage() {
   const [password, setPassword] = useState("");
   const [afficherMdp, setAfficherMdp] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [envoiReset, setEnvoiReset] = useState(false);
   const [erreur, setErreur] = useState("");
   const [infoReset, setInfoReset] = useState("");
   const [secoursWhatsAppReset, setSecoursWhatsAppReset] = useState("");
@@ -30,7 +30,12 @@ export default function ConnexionDjassaPage() {
     });
 
     if (typeof emailRpc === "string" && emailRpc) return emailRpc;
-    const norm = chiffresSaisis.startsWith("225") && chiffresSaisis.length >= 13 ? chiffresSaisis : chiffresSaisis.length === 10 ? "225" + chiffresSaisis : chiffresSaisis;
+    const norm =
+      chiffresSaisis.startsWith("225") && chiffresSaisis.length >= 13
+        ? chiffresSaisis
+        : chiffresSaisis.length === 10
+        ? "225" + chiffresSaisis
+        : chiffresSaisis;
     return `${norm}@whatsapp.djassa.ci`;
   }
 
@@ -39,6 +44,7 @@ export default function ConnexionDjassaPage() {
     setLoading(true);
     setErreur("");
     setInfoReset("");
+    setSecoursWhatsAppReset("");
 
     const emailFinal = await resoudreEmail(identifiant);
 
@@ -64,10 +70,11 @@ export default function ConnexionDjassaPage() {
     router.push("/mon-compte");
     router.refresh();
   }
-
   async function handleMotDePasseOublie() {
+    if (envoiReset) return;
     setErreur("");
     setInfoReset("");
+    setSecoursWhatsAppReset("");
 
     const emailFinal = await resoudreEmail(identifiant);
     if (!emailFinal) {
@@ -77,9 +84,19 @@ export default function ConnexionDjassaPage() {
       return;
     }
 
+    if (emailFinal.endsWith("@whatsapp.djassa.ci")) {
+      setErreur(
+        "Ce compte est lié à un numéro WhatsApp sans adresse e-mail. Cliquez ci-dessous pour réinitialiser votre mot de passe via WhatsApp."
+      );
+      setSecoursWhatsAppReset(identifiant.trim() || emailFinal);
+      return;
+    }
+
+    setEnvoiReset(true);
     const { error } = await supabase.auth.resetPasswordForEmail(emailFinal, {
       redirectTo: `${window.location.origin}/reinitialiser-mot-de-passe`,
     });
+    setEnvoiReset(false);
 
     if (error) {
       const msgLower = (error.message || "").toLowerCase();
@@ -92,11 +109,10 @@ export default function ConnexionDjassaPage() {
       }
     } else {
       setInfoReset(
-        `Un lien de réinitialisation vient d'être envoyé à ${emailFinal}.`
+        `Un lien de réinitialisation vient d'être envoyé à ${emailFinal}. Vérifiez aussi vos spams.`
       );
     }
   }
-
   return (
     <div className="max-w-md mx-auto px-4 py-14">
       <div className="bg-white rounded-3xl border border-emerald-100 p-6 sm:p-8 shadow-sm">
@@ -111,12 +127,14 @@ export default function ConnexionDjassaPage() {
             Connectez-vous avec votre e-mail ou votre numéro de téléphone.
           </p>
         </div>
-                <form onSubmit={handleConnexion} className="space-y-4">
+
+        <form onSubmit={handleConnexion} className="space-y-4">
           <div>
             <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
               Adresse e-mail ou Numéro de téléphone *
             </label>
-            <input id="field-page-1"
+            <input
+              id="field-page-1"
               type="text"
               required
               value={identifiant}
@@ -131,7 +149,8 @@ export default function ConnexionDjassaPage() {
               Mot de passe
             </label>
             <div className="relative">
-              <input id="field-page-2"
+              <input
+                id="field-page-2"
                 type={afficherMdp ? "text" : "password"}
                 required
                 value={password}
@@ -151,10 +170,11 @@ export default function ConnexionDjassaPage() {
             <div className="flex justify-end mt-1.5">
               <button
                 type="button"
+                disabled={envoiReset}
                 onClick={handleMotDePasseOublie}
-                className="text-xs font-bold text-emerald-700 hover:underline"
+                className="text-xs font-bold text-emerald-700 hover:underline disabled:opacity-50"
               >
-                Mot de passe oublié ?
+                {envoiReset ? "Envoi du lien…" : "Mot de passe oublié ?"}
               </button>
             </div>
           </div>
@@ -164,10 +184,11 @@ export default function ConnexionDjassaPage() {
               {erreur}
             </div>
           )}
+
           {secoursWhatsAppReset && (
             <div className="mt-3">
               <a
-                href={`https://` + `wa.me/22507249678?text=${encodeURIComponent("Bonjour équipe DJASSA Abidjan, j'ai besoin de réinitialiser le mot de passe de mon compte : " + secoursWhatsAppReset)}`}
+                href={`https://wa.me{encodeURIComponent("Bonjour équipe DJASSA Abidjan, j'ai besoin de réinitialiser le mot de passe de mon compte : " + secoursWhatsAppReset)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition shadow-xs"
