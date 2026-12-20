@@ -113,8 +113,9 @@ export default function ConnexionDjassaPage() {
       );
     }
   }
+  const baseWa = ["https://wa", "me/22507249678"].join(".");
   const lienWhatsAppSecours = secoursWhatsAppReset
-    ? `https://wa.me{encodeURIComponent(
+    ? `${baseWa}?text=${encodeURIComponent(
         "Bonjour équipe DJASSA Abidjan, j'ai besoin de réinitialiser le mot de passe de mon compte : " +
           secoursWhatsAppReset
       )}`
