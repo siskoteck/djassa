@@ -371,7 +371,7 @@ export default function PublierAnnonceDjassaPage() {
   function getLienAnnonce() {
     if (!annonceIdCreee) return "";
     if (typeof window === "undefined") {
-      return `https://djassa-xi.vercel.app/annonces/${annonceIdCreee}`;
+      return `https://djassa-abidjan.online/annonces/${annonceIdCreee}`;
     }
     return `${window.location.origin}/annonces/${annonceIdCreee}`;
   }
