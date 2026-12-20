@@ -1,13 +1,11 @@
 "use client";
-import { normaliserNumeroCI, resoudreEmailIdentifiantDjassa } from "@/lib/identite";
+import { normaliserNumeroCI } from "@/lib/identite";
 
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { COMMUNES_ABIDJAN } from "@/lib/constantes";
-
-
 
 export default function RegisterDjassaPage() {
   const router = useRouter();
@@ -17,20 +15,13 @@ export default function RegisterDjassaPage() {
   const [commune, setCommune] = useState("Treichville");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const [afficherMdp, setAfficherMdp] = useState(false);
-  const [afficherConfirmMdp, setAfficherConfirmMdp] = useState(false);
   const [loading, setLoading] = useState(false);
   const [erreur, setErreur] = useState("");
 
   async function handleRegister(e: React.FormEvent) {
     e.preventDefault();
     setErreur("");
-
-    if (password !== confirmPassword) {
-      setErreur("Les deux mots de passe ne correspondent pas. Vérifiez votre saisie.");
-      return;
-    }
 
     const telNettoye = telephone.trim();
     const digits = normaliserNumeroCI(telNettoye);
@@ -83,7 +74,10 @@ export default function RegisterDjassaPage() {
       );
     }
 
-    try { localStorage.setItem("djassa-tuto-post-inscription", "vendeur"); window.dispatchEvent(new Event("djassa-ouvrir-tuto")); } catch {}
+    try {
+      localStorage.setItem("djassa-tuto-post-inscription", "vendeur");
+      window.dispatchEvent(new Event("djassa-ouvrir-tuto"));
+    } catch {}
     router.push("/mon-compte");
     router.refresh();
   }
@@ -97,16 +91,26 @@ export default function RegisterDjassaPage() {
           <h1 className="text-2xl font-black text-gray-900 mt-2">
             Créer mon compte <span className="text-emerald-600">DJASSA</span>
           </h1>
-          <div className="mt-2"><Link href="/qr-inscription" className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1 rounded-full transition">📱 Afficher le QR Code d&apos;inscription</Link></div><p className="text-xs sm:text-sm text-gray-600 mt-2">
+          <div className="mt-2">
+            <Link
+              href="/qr-inscription"
+              className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1 rounded-full transition"
+            >
+              📱 Afficher le QR Code d&apos;inscription
+            </Link>
+          </div>
+          <p className="text-xs sm:text-sm text-gray-600 mt-2">
             Inscrivez-vous avec votre numéro WhatsApp ou votre adresse e-mail.
           </p>
         </div>
-                <form onSubmit={handleRegister} className="space-y-4">
+
+        <form onSubmit={handleRegister} className="space-y-4">
           <div>
             <label htmlFor="field-page-1" className="block text-xs font-bold text-gray-700 mb-1">
               Nom ou nom de boutique *
             </label>
-            <input id="field-page-1"
+            <input
+              id="field-page-1"
               type="text"
               required
               value={nom}
@@ -121,7 +125,8 @@ export default function RegisterDjassaPage() {
               <label htmlFor="field-page-2" className="block text-xs font-bold text-gray-700 mb-1">
                 Numéro WhatsApp *
               </label>
-              <input id="field-page-2"
+              <input
+                id="field-page-2"
                 type="tel"
                 required
                 value={telephone}
@@ -135,7 +140,8 @@ export default function RegisterDjassaPage() {
               <label htmlFor="field-page-3" className="block text-xs font-bold text-gray-700 mb-1">
                 Commune *
               </label>
-              <select id="field-page-3"
+              <select
+                id="field-page-3"
                 value={commune}
                 onChange={(e) => setCommune(e.target.value)}
                 className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm bg-white"
@@ -163,13 +169,13 @@ export default function RegisterDjassaPage() {
               {modeIdentifiant === "whatsapp" ? "+ Ajouter un e-mail" : "WhatsApp seul"}
             </button>
           </div>
-
           {modeIdentifiant === "email" && (
             <div>
               <label htmlFor="field-page-4" className="block text-xs font-bold text-gray-700 mb-1">
                 Adresse e-mail *
               </label>
-              <input id="field-page-4"
+              <input
+                id="field-page-4"
                 type="email"
                 required
                 value={email}
@@ -185,7 +191,8 @@ export default function RegisterDjassaPage() {
               Mot de passe (6 caractères min.) *
             </label>
             <div className="relative">
-              <input id="field-page-5"
+              <input
+                id="field-page-5"
                 type={afficherMdp ? "text" : "password"}
                 required
                 minLength={6}
@@ -196,34 +203,11 @@ export default function RegisterDjassaPage() {
               />
               <button
                 type="button"
+                aria-label={afficherMdp ? "Masquer le mot de passe" : "Afficher le mot de passe"}
                 onClick={() => setAfficherMdp((v) => !v)}
                 className="absolute inset-y-0 right-0 px-3.5 flex items-center text-xs font-bold text-gray-500 hover:text-emerald-700"
               >
                 {afficherMdp ? "🙈" : "👁️"}
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="field-page-6" className="block text-xs font-bold text-gray-700 mb-1">
-              Confirmer le mot de passe *
-            </label>
-            <div className="relative">
-              <input id="field-page-6"
-                type={afficherConfirmMdp ? "text" : "password"}
-                required
-                minLength={6}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Retapez le même mot de passe"
-                className="w-full border border-gray-300 focus:border-emerald-600 focus:outline-none rounded-xl pl-4 pr-12 py-2.5 text-sm"
-              />
-              <button
-                type="button"
-                onClick={() => setAfficherConfirmMdp((v) => !v)}
-                className="absolute inset-y-0 right-0 px-3.5 flex items-center text-xs font-bold text-gray-500 hover:text-emerald-700"
-              >
-                {afficherConfirmMdp ? "🙈" : "👁️"}
               </button>
             </div>
           </div>
